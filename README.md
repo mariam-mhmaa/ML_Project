@@ -171,6 +171,25 @@ The scripts below follow the order of our data analysis and preparation. Run the
    for feature justification, parameter choices, full leakage audit, cluster
    profiles, limitations, and the Milestone 2 experiment plan.
 
+12. **Run Ridge and Random Forest regression with tuning and PCA (Milestone 2).**
+   `src/regression/ridge_random_forest.py` runs baseline and tuned Ridge, Ridge
+   on PCA features, and baseline and tuned Random Forest. It uses the same rows,
+   pipeline and grouped five folds as the regression Milestone 1 baseline, and
+   `GridSearchCV` picks the settings with the lowest mean CV RMSE.
+
+   ```powershell
+   python src/regression/ridge_random_forest.py
+   ```
+
+   Mean CV RMSE / R2 are **21.05 / 0.703** for Ridge (tuning kept the default
+   alpha 1), **21.32 / 0.696** for Ridge + PCA (200 components, 99.8% of the
+   variance), and **15.00 / 0.849** for the tuned Random Forest (16.03 / 0.828
+   untuned). The run takes about 40 minutes. Tables and figures are in
+   `outputs/regression/ridge_rf/`, and the three tuned pipelines are saved
+   locally in `artifacts/regression/`. The script never opens `test.csv`. See
+   [the Milestone 2 regression note](docs/regression_milestone2.md) for search
+   spaces, results, the PCA comparison and interpretation.
+
 ## Task folder convention
 
 | Content | Location |
@@ -194,6 +213,8 @@ shared CSVs by hand or refit learned preprocessing on test data.
   folder conventions, and current status.
 - [Regression Milestone 1](docs/regression_milestone1.md) contains the regression
   feature decisions, leakage audit, experiment protocol, results, and remaining plan.
+- [Regression Milestone 2](docs/regression_milestone2.md) covers the Ridge and
+  Random Forest experiments, their tuning, the PCA comparison and the saved pipelines.
 - [Classification Milestone 1](docs/classification_milestone1.md) documents that
   task's current preparation and assumptions.
 - [Member 5 Clustering Milestone 1](docs/clustering_milestone1_explanation.md)
