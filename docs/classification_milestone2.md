@@ -1,0 +1,57 @@
+# Member 2 — Milestone 2 classification experiments
+
+## Scope and experimental contract
+
+Extend the existing Milestone 1 classification pipeline without editing its code, data or outputs. The target is IsCanceled (1 = canceled). Retain the 23 booking-creation-oriented predictors and documented snapshot limitation. The final test set is not opened during model development. The outer split groups complete source rows, not selected inputs; the final audit reports selected-input overlap without silently changing the shared holdout.
+
+The loader verifies the normalized SHA-256 of data/preprocessed/classification/train_classification.csv, schema, row order, predictor-only group IDs and the existing five folds in outputs/classification/cv_fold_assignments.csv. Stop and coordinate with the team if these checks fail. Do not regenerate folds silently. All learned transformations are fitted on each fold's training data. Deterministic cleanup reuses the Milestone 1 missing-value and whitespace rules and is checked against the prepared development data. Pass category identifiers as strings. Fitted pipelines accept ordinary booking fields, not encoded columns or components.
+
+## Running in VS Code
+
+From the repository root, use the pinned environment (see root README). Windows PowerShell:
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py -m pip check
+& $py -m unittest discover -s tests -p test_classification_milestone2.py -v
+& $py -m src.classification.tune_random_forest --trials 40
+& $py -m src.classification.train_logistic_regression
+& $py -m src.classification.compare_pca_lda --representation pca
+& $py -m src.classification.compare_pca_lda --representation lda
+& $py -m src.classification.compare_classifiers
+```
+
+On macOS/Linux use .venv/bin/python. The LogisticRegression l1_ratio API requires scikit-learn >=1.8 (the repository pins 1.9.1). l1_ratio=0 means L2, 1 means L1. Do not silently change dependencies.
+
+Each training command accepts --quick for a small candidate set on the same five full-data folds. Quick outputs and artifacts have separate milestone2_quick folders; do not report quick runs as full optimization. RF --jobs 4 limits estimator workers; search is serial to avoid nested parallelism. PCA/LDA use dense features and temporary fold-local disk caching. Run individually with sufficient RAM and several GB free disk. Optional --cache-dir points to an existing folder. Caches are removed after search.
+
+## Experiment settings and reasoning
+
+- RF baseline: original Milestone 1 encoder, default 100 trees, seed 42. The deterministic cleanup wrapper must preserve prepared features. Historical validation F1 = 0.8047604074.
+- RF tuned: 40 random candidate configurations by default; all nine learning parameters are listed in RF_SPACE in model_pipelines.py (tree count, depth, split size, leaf size, feature subset, criterion, bootstrap sample fraction, class weighting, pruning). Keep bootstrap enabled; seed and worker count are execution controls. Select highest mean validation F1, not merely smallest train-validation gap.
+- Logistic baseline: liblinear, C=1, L2, unweighted, 2000 iteration cap. Numeric features standardized; one-hot indicators remain binary.
+- Logistic tuned: grid search of six C values, L1/L2 and class weights (24 configurations).
+- Logistic + PCA: same grid plus 10, 25, 50, 100, 200 components (120 configurations). Randomized SVD with seed 42. Select component count and regularization jointly on development CV, record cumulative explained variance.
+- Logistic + LDA: same LR grid; SVD-based supervised transformation fitted within training folds, one component for two classes.
+
+Default prediction threshold 0.5; no threshold optimization. Primary metric: cancellation-class F1. Tuned CV scores use the same folds that selected hyperparameters and may be optimistic. They are not independent final test scores. Tuning does not guarantee a smaller gap or better performance.
+
+## Results and artifacts
+
+Each experiment writes fold_metrics.csv, oof_predictions.csv, summary.csv, metadata.json, confusion matrix, ROC and PR plots. Tuned experiments also write search_results.csv and search_summary.json. PCA additionally writes pca_explained_variance.csv and its plot. Summary contains fold mean/std, pooled OOF metrics, fit time, search time, and train-validation F1 gap. Average precision summarizes the PR curve. Complete pipelines are fitted on all development data, saved in artifacts/classification/milestone2/ and checked after reload. Do not commit fitted models; the existing .gitignore excludes them.
+
+Output root: outputs/classification/milestone2/. Subdirectories: random_forest/baseline, random_forest/tuned, logistic_regression/baseline, logistic_regression/tuned, dimensionality_reduction/pca, dimensionality_reduction/lda, comparison. The comparison command combines all six runs and generates plots. Share comparison CSVs, best settings and PCA variance with Member 3. These are only Member 2's experiments; Decision Tree and Ridge PCA are teammates' tasks.
+
+## Final holdout — coordinate with Member 3
+
+After freezing candidates, selection criterion, preprocessing, settings and threshold, coordinate team-wide selection and final evaluation. The explicit command evaluates all six frozen pipelines without tuning (replace lr_tuned with the actual preselected candidate):
+
+```powershell
+& $py -m src.classification.evaluate_frozen --confirm-final-test --selected lr_tuned
+```
+
+Do not run this command during development. It writes freeze_manifest.json, test_metrics.csv, predictions, plots and the selected-predictor overlap audit. It refuses an existing final_test directory. If interrupted, preserve partial evidence and coordinate recovery; never use test scores to change settings. Member 3 may instead use a shared evaluation backend.
+
+## Verification status
+
+Source implementation and tests are on the fork development branch. The earlier patch was checked in an isolated synthetic environment with recreated helper functions. This GitHub version has not yet been run on the actual H2 dataset or verified locally with the pinned dependencies. Run the tests and the full experiments before interpreting results. No Milestone 2 metrics or holdout scores have been generated here.
