@@ -58,10 +58,12 @@ calculating the internal evaluation metrics.
 
 All model-dependent preprocessing is inside the sklearn pipeline:
 
-1. The source fields are parsed as nonnegative numeric values.
-2. `TotalNights` and `TotalGuests` are derived deterministically.
-3. The four records with missing `Children` produce missing `TotalGuests`; the
-   fitted pipeline replaces these with the training median. No row is removed.
+1. Source counts are parsed as nonnegative whole numbers; missing Children stay unknown.
+2. `ClusteringFeatureBuilder` fits the shared training-median imputer on Children.
+3. Missing Children are estimated first, then `TotalNights` and `TotalGuests` are
+   derived. Known Adults and Babies are preserved. TotalGuests is never imputed.
+   This corrects the previous total-imputation rule, which changed one booking
+   with 3 known adults into 2 total guests. No row is removed.
 4. `log1p` is applied to the long-tailed nonnegative counts `LeadTime`,
    `TotalNights`, `PreviousCancellations`, and `PreviousBookingsNotCanceled`.
 5. Every model feature is standardized. This is essential because K-Means uses
@@ -92,11 +94,18 @@ the fixed seed makes the result reproducible.
 | Silhouette Score | 0.2122 | Positive but modest separation; clusters overlap in the selected feature space. |
 | Silhouette sample | 10,000 | Fixed random sample with seed 42; avoids the exact metric's quadratic all-pairs cost. |
 | Davies-Bouldin Index | 1.3107 | Moderate within/between-cluster separation; lower values will be preferred in later comparisons. |
-| Inertia | 290,877.7761 | Baseline within-cluster squared distance; meaningful mainly when compared with other K values on the same representation. |
+| Inertia | 290,876.4913 | Baseline within-cluster squared distance; meaningful mainly when compared with other K values on the same representation. |
 
 These are internal descriptive metrics, not supervised accuracy and not final test
 results. The modest Silhouette Score is evidence against overstating that the data
 contains four sharply separated natural populations.
+
+The baseline was rerun after fixing child imputation. Updated unrounded scores are
+in `baseline_metrics.csv`; rounded silhouette and Davies-Bouldin values remain
+0.2122 and 1.3107. Previous outputs are retained under
+`outputs/clustering/archive/before_shared_children_median/`. The four affected
+bookings are listed in `children_imputation_audit.csv`, including the corrected
+3-adult booking with TotalGuests 3. Cluster assignment counts did not change.
 
 ## Cluster sizes and profiles
 
@@ -121,10 +130,16 @@ Running the baseline writes the following reproducible outputs:
 - `cluster_assignments.csv`: training-record-to-cluster mapping;
 - `cluster_sizes.csv`: counts and shares;
 - `cluster_profiles.csv`: original-unit means and medians;
+- `children_imputation_audit.csv`: estimated child counts and guest totals for the four incomplete records;
 - `leakage_audit.csv`: a decision for every H2 source column;
 - `cluster_profile_heatmap.png`: relative profile comparison;
 - `experiment_metadata.json`: input hash, package versions, features, parameters,
   transformations, and confirmation that test data was not used.
+
+The complete ordinary-input pipeline, including child estimation and derived
+features, is saved locally as `artifacts/clustering/kmeans_baseline_pipeline.joblib`.
+Reloaded predictions are checked against the in-memory pipeline. Fitted artifacts
+are excluded from Git and the submission ZIP.
 
 ## Reproduction
 

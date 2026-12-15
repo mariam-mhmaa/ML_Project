@@ -68,6 +68,16 @@ regression run.
 
 The scripts below follow the order of our data analysis and preparation. Run them from the project folder.
 
+Current refactors and the proposed common preprocessing/evaluation protocol are
+tracked in [workflow decisions](docs/workflow_decisions.md). Classification now
+builds its current training view directly from the shared training split; its
+prepared CSV is optional for inspection. Child-count estimation now shares one
+training-median implementation across all three tasks. Regression/classification
+inputs were verified unchanged in all five validation folds, so their existing
+scores remain applicable. Clustering was rerun after correcting guest totals;
+previous clustering outputs were archived. See
+`outputs/preprocessing/child_imputation_impact.json` for the compatibility checks.
+
 1. **Inspect the raw data.** `src/data/explore_data.py` shows the dataset size, column names, data types, missing values, duplicate rows, and examples of the original text values. It does not change the data.
 
    ```powershell

@@ -6,7 +6,7 @@ ArrivalDateDayOfMonth,int64
 StaysInWeekendNights,int64
 StaysInWeekNights,int64
 Adults,int64
-Children,int64
+Children,float64
 Babies,int64
 IsRepeatedGuest,int64
 PreviousCancellations,int64

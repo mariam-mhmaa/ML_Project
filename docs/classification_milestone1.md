@@ -2,6 +2,17 @@
 
 This note documents the **booking-cancellation classification** data preparation used before any model training.
 
+Implementation update: experiments now prepare the task view directly from the
+shared `train.csv`; the prepared classification CSV is optional for inspection.
+The saved pipeline now includes predictor-only cleaning before encoding, so new
+inputs do not need an `IsCanceled` field. Missing Children now remain unknown
+until a shared training-median imputer is fitted inside the pipeline. The original
+experiment used fixed zero. A training-only compatibility audit verified identical
+processed inputs in all five folds and on the full training data, with unchanged
+fold assignments, so the reported supervised results do not need a rerun for this
+change. See `outputs/preprocessing/child_imputation_impact.json` and
+[workflow_decisions.md](workflow_decisions.md). No final test data was used.
+
 ## Prediction scenario and snapshot limitation
 
 The intended prediction time is **booking creation** and the target is `IsCanceled` (`1` = canceled, positive class).  
@@ -59,7 +70,9 @@ Classification predictors exclude:
 Applied before any fold-based learning:
 
 - Strip leading/trailing whitespace from text values (keep internal spaces).
-- `Children`: marker-like missing values are replaced with `0` (assumption: zero is common, missingness is rare).
+- `Children`: marker-like missing values are normalized to missing numeric values,
+  retained in inspection outputs, and estimated using the training median inside
+  each fitted pipeline. No median is learned during dataset preparation.
 - `Country`: marker-like missing values are replaced with `Unknown`.
 - `Agent`, `Company`: `NULL` is replaced with `NotApplicable`.
 - Non-missing `Agent`/`Company` values are treated as category IDs.
@@ -76,7 +89,8 @@ Applied before any fold-based learning:
 - `handle_unknown="ignore"` is used so unseen categories do not fail transform.
 - No numeric scaling is applied for the planned Random Forest baseline.
 - Preprocessing is provided as reusable scikit-learn `ColumnTransformer`/`Pipeline` code.
-- Learned transformations are intended to be fitted inside each training fold during later cross-validation.
+- Encoding and median imputation are fitted independently inside each training fold.
+- The original 23 input features are retained; this change adds no new classification indicator feature.
 
 The preparation scripts do not create a globally fitted encoded dataset.
 Milestone 1 now includes a completed training-only grouped cross-validation
@@ -128,7 +142,8 @@ The dummy model ignores booking characteristics and predicts using only class pr
 
 ### Validation and grouping strategy
 
-- Data used: `data/preprocessed/classification/train_classification.csv` only.
+- Historical results used `data/preprocessed/classification/train_classification.csv`.
+  New runs build the same current task view directly from `data/preprocessed/train.csv`.
 - Five-fold `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)`.
 - Group rule: rows with identical cleaned selected predictors (target excluded) stay in one fold, including conflicting-label groups.
 - Fold assignments are generated once and reused for both models.
@@ -182,6 +197,10 @@ Random-forest training scores are substantially higher than validation scores (f
 After cross-validation, a fresh unchanged pipeline is fitted on all training rows and saved to:
 
 - `artifacts/classification/random_forest_baseline_pipeline.joblib`
+
+Newly generated pipelines include cleaning, encoding, and the classifier. Older
+artifacts contain encoding and the classifier only; regenerate or explicitly wrap
+and verify them before using ordinary GUI inputs.
 
 Artifact reload check confirms identical predictions and probabilities on a held sample after reload (`outputs/classification/artifact_reload_check_sample.csv`).
 

@@ -14,13 +14,13 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.preprocessing.classification.preprocessing import (
-    CLASSIFICATION_OUTPUT,
     EXCLUDED_PREDICTORS,
     NUMERIC_COLUMNS,
     OHE_CATEGORICAL_COLUMNS,
     PREDICTOR_COLUMNS,
     TARGET_COLUMN,
     load_training_frame,
+    prepare_training_frame,
 )
 
 
@@ -36,14 +36,6 @@ CANCELLATION_SUMMARY_FEATURES = [
 ]
 
 
-def _check_prepared_data_exists():
-    if not CLASSIFICATION_OUTPUT.is_file():
-        raise FileNotFoundError(
-            "Prepared dataset not found. Run "
-            "python src/preprocessing/classification/prepare_classification_data.py first."
-        )
-
-
 def _column_inventory(df: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for column in df.columns:
@@ -51,6 +43,8 @@ def _column_inventory(df: pd.DataFrame) -> pd.DataFrame:
         transform = "numeric passthrough"
         if column in OHE_CATEGORICAL_COLUMNS:
             transform = "one-hot encoding"
+        elif column == "Children":
+            transform = "training-fold median imputation; numeric passthrough after imputation"
         rows.append({
             "column": column,
             "role": role,
@@ -82,7 +76,7 @@ def _cardinality_table(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def _repeated_input_groups(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+def _repeated_input_groups(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     predictors_only = df[PREDICTOR_COLUMNS]
     grouped = (
         df.groupby(PREDICTOR_COLUMNS, dropna=False, sort=False)[TARGET_COLUMN]
@@ -92,6 +86,9 @@ def _repeated_input_groups(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
     )
     repeated = grouped[grouped["group_rows"] > 1].copy()
     conflicting = repeated[repeated["distinct_target_labels"] > 1].copy()
+    # Audits describe observed counts, so preserve integer text and blank unknowns.
+    repeated["Children"] = repeated["Children"].astype("Int64")
+    conflicting["Children"] = conflicting["Children"].astype("Int64")
 
     repeated_rows_count = int(predictors_only.duplicated(keep=False).sum())
     summary = pd.DataFrame([{
@@ -119,10 +116,8 @@ def _cancellation_summary(df: pd.DataFrame, column: str) -> pd.DataFrame:
 
 
 def main():
-    _check_prepared_data_exists()
-
     raw_train = load_training_frame()
-    prepared = pd.read_csv(CLASSIFICATION_OUTPUT)
+    prepared = prepare_training_frame(raw_train)
     prepared_labels = prepared[TARGET_COLUMN].astype("string").tolist()
     raw_labels = raw_train[TARGET_COLUMN].astype("string").str.strip().tolist()
 
@@ -170,6 +165,7 @@ def main():
         "columns": len(prepared.columns),
         "predictor_columns": len(PREDICTOR_COLUMNS),
         "target_column": TARGET_COLUMN,
+        "missing_children_before_pipeline": int(prepared["Children"].isna().sum()),
         "canceled_rows": int(target_counts.get(1, 0)),
         "not_canceled_rows": int(target_counts.get(0, 0)),
         "canceled_pct": round(float((prepared[TARGET_COLUMN] == 1).mean() * 100), 3),

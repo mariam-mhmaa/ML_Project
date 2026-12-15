@@ -11,6 +11,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.utils.validation import check_is_fitted
 
+from src.preprocessing.shared import TrainingMedianImputer, parse_child_counts
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 TRAIN_INPUT = PROJECT_ROOT / "data/preprocessed/train.csv"
@@ -75,7 +77,8 @@ def clean_predictors(frame: pd.DataFrame, *, require_positive_nights=True) -> pd
         if column not in {"Children", "Country"} and absent.any():
             raise ValueError(f"Unexpected missing values in {column}: {int(absent.sum())}")
         if column in NUMERIC_COLUMNS:
-            parsed = pd.to_numeric(text.mask(absent), errors="coerce").astype(float)
+            parsed = (parse_child_counts(text) if column == "Children" else
+                      pd.to_numeric(text.mask(absent), errors="coerce").astype(float))
             invalid = (~absent & parsed.isna()) | (parsed.notna() & ~np.isfinite(parsed))
             if invalid.any():
                 raise ValueError(f"Invalid numeric values in {column}")
@@ -133,7 +136,7 @@ class RegressionInputCleaner(TransformerMixin, BaseEstimator):
 def build_preprocessor() -> ColumnTransformer:
     """All learned quantities are fitted by Pipeline.fit within a training fold."""
     numeric = Pipeline([
-        ("imputer", SimpleImputer(strategy="median", add_indicator=True)),
+        ("imputer", TrainingMedianImputer(add_indicator=True)),
         ("scaler", StandardScaler()),
     ])
     categorical = Pipeline([

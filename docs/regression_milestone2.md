@@ -6,6 +6,13 @@ Ridge is also run on PCA features to see if PCA helps.
 
 Script: `src/regression/ridge_random_forest.py`
 
+Maintenance update: numeric imputation now uses the shared TrainingMedianImputer
+implementation. The existing regression missingness indicator and feature order
+are preserved. The training-only impact audit found exactly identical processed
+training/validation matrices in every fold and on the full training data, so no
+regression search rerun is required for this implementation change. Evidence:
+`outputs/preprocessing/child_imputation_impact.json`.
+
 ## How the experiments are compared
 
 - Same 63,125 training bookings, 23 inputs and preprocessing pipeline as the

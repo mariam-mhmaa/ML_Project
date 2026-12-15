@@ -1,0 +1,90 @@
+{
+  "policy": "Training median of Children, shared implementation; no new predictive features.",
+  "training_input": "data/preprocessed/train.csv",
+  "training_sha256": "37e383e8ae9f723bdaffcacd27c2da93542d430ea5dc6a055f498933a3446511",
+  "test_data_used": false,
+  "models_trained": false,
+  "regression": {
+    "rows": 63125,
+    "folds": [
+      {
+        "fold": 1,
+        "training_representation_identical": true,
+        "validation_representation_identical": true,
+        "children_median": 0.0
+      },
+      {
+        "fold": 2,
+        "training_representation_identical": true,
+        "validation_representation_identical": true,
+        "children_median": 0.0
+      },
+      {
+        "fold": 3,
+        "training_representation_identical": true,
+        "validation_representation_identical": true,
+        "children_median": 0.0
+      },
+      {
+        "fold": 4,
+        "training_representation_identical": true,
+        "validation_representation_identical": true,
+        "children_median": 0.0
+      },
+      {
+        "fold": 5,
+        "training_representation_identical": true,
+        "validation_representation_identical": true,
+        "children_median": 0.0
+      }
+    ],
+    "full_training_representation_identical": true
+  },
+  "classification": {
+    "rows": 63329,
+    "folds": [
+      {
+        "fold": 1,
+        "training_representation_identical": true,
+        "validation_representation_identical": true,
+        "children_median": 0.0
+      },
+      {
+        "fold": 2,
+        "training_representation_identical": true,
+        "validation_representation_identical": true,
+        "children_median": 0.0
+      },
+      {
+        "fold": 3,
+        "training_representation_identical": true,
+        "validation_representation_identical": true,
+        "children_median": 0.0
+      },
+      {
+        "fold": 4,
+        "training_representation_identical": true,
+        "validation_representation_identical": true,
+        "children_median": 0.0
+      },
+      {
+        "fold": 5,
+        "training_representation_identical": true,
+        "validation_representation_identical": true,
+        "children_median": 0.0
+      }
+    ],
+    "old_and_new_fold_assignments_identical": true,
+    "matches_saved_historical_fold_assignments": true,
+    "full_training_representation_identical": true
+  },
+  "source_sha256": {
+    "src\\preprocessing\\shared.py": "ec306fa8ab09218f6f5f461d39e0e9e03913fe10d733119fa261f4110f664a97",
+    "src\\preprocessing\\regression\\preprocessing.py": "c070b02c598de533c638b99f2f67e81bfb7b59cf4ad8523b10e8501c6e73043c",
+    "src\\preprocessing\\classification\\preprocessing.py": "b0f7ae08eb7a29f92c9d5f1e95d459b0dcbe2406c2ab4bddae0ae0034bdf51a9"
+  },
+  "supervised_full_rerun_needed_for_this_change": {
+    "regression": false,
+    "classification": false
+  }
+}
