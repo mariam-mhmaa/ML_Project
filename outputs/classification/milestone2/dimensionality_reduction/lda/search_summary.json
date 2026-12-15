@@ -1,0 +1,32 @@
+{
+  "method": "grid",
+  "scoring": "f1 (positive class 1)",
+  "search_space": {
+    "model__C": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "model__l1_ratio": [
+      0.0,
+      1.0
+    ],
+    "model__class_weight": [
+      null,
+      "balanced"
+    ]
+  },
+  "candidates": 24,
+  "folds": 5,
+  "best_params": {
+    "model__C": 0.001,
+    "model__class_weight": "balanced",
+    "model__l1_ratio": 1.0
+  },
+  "best_cv_f1": 0.7698608129953632,
+  "search_seconds": 575.3296078999992,
+  "seed": 42
+}
