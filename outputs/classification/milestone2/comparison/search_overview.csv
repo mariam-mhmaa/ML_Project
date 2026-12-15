@@ -1,0 +1,5 @@
+id,candidates,folds,search_fits,best_f1,search_seconds,best_params
+rf_tuned,40,5,200,0.8185593241684266,1315.6974800000025,"{'model__n_estimators': 300, 'model__min_samples_split': 5, 'model__min_samples_leaf': 2, 'model__max_samples': 0.85, 'model__max_features': 0.1, 'model__max_depth': 32, 'model__criterion': 'gini', 'model__class_weight': 'balanced', 'model__ccp_alpha': 0.0}"
+lr_tuned,24,5,120,0.7740941865101252,1081.8251494000142,"{'model__C': 0.1, 'model__class_weight': 'balanced', 'model__l1_ratio': 0.0}"
+lr_pca,120,5,600,0.7729381631661862,5600.777632400015,"{'model__C': 0.1, 'model__class_weight': 'balanced', 'model__l1_ratio': 0.0, 'reduction__n_components': 200}"
+lr_lda,24,5,120,0.7698608129953632,575.3296078999992,"{'model__C': 0.001, 'model__class_weight': 'balanced', 'model__l1_ratio': 1.0}"
