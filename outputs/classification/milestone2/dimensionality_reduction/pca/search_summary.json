@@ -1,0 +1,40 @@
+{
+  "method": "grid",
+  "scoring": "f1 (positive class 1)",
+  "search_space": {
+    "model__C": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "model__l1_ratio": [
+      0.0,
+      1.0
+    ],
+    "model__class_weight": [
+      null,
+      "balanced"
+    ],
+    "reduction__n_components": [
+      10,
+      25,
+      50,
+      100,
+      200
+    ]
+  },
+  "candidates": 120,
+  "folds": 5,
+  "best_params": {
+    "model__C": 0.1,
+    "model__class_weight": "balanced",
+    "model__l1_ratio": 0.0,
+    "reduction__n_components": 200
+  },
+  "best_cv_f1": 0.7729381631661862,
+  "search_seconds": 5600.777632400015,
+  "seed": 42
+}
