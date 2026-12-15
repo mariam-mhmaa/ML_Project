@@ -1,0 +1,73 @@
+{
+  "method": "randomized",
+  "scoring": "f1 (positive class 1)",
+  "search_space": {
+    "model__n_estimators": [
+      100,
+      150,
+      200,
+      300
+    ],
+    "model__max_depth": [
+      8,
+      12,
+      16,
+      24,
+      32,
+      null
+    ],
+    "model__min_samples_leaf": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "model__min_samples_split": [
+      2,
+      5,
+      10,
+      20
+    ],
+    "model__max_features": [
+      "sqrt",
+      "log2",
+      0.1,
+      0.2
+    ],
+    "model__criterion": [
+      "gini",
+      "entropy"
+    ],
+    "model__max_samples": [
+      null,
+      0.65,
+      0.85
+    ],
+    "model__class_weight": [
+      null,
+      "balanced"
+    ],
+    "model__ccp_alpha": [
+      0.0,
+      1e-05,
+      0.0001
+    ]
+  },
+  "candidates": 40,
+  "folds": 5,
+  "best_params": {
+    "model__n_estimators": 300,
+    "model__min_samples_split": 5,
+    "model__min_samples_leaf": 2,
+    "model__max_samples": 0.85,
+    "model__max_features": 0.1,
+    "model__max_depth": 32,
+    "model__criterion": "gini",
+    "model__class_weight": "balanced",
+    "model__ccp_alpha": 0.0
+  },
+  "best_cv_f1": 0.8185593241684266,
+  "search_seconds": 1315.6974800000025,
+  "seed": 42
+}
