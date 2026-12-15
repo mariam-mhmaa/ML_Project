@@ -54,4 +54,4 @@ Do not run this command during development. It writes freeze_manifest.json, test
 
 ## Verification status
 
-Source implementation and tests are on the fork development branch. The earlier patch was checked in an isolated synthetic environment with recreated helper functions. This GitHub version has not yet been run on the actual H2 dataset or verified locally with the pinned dependencies. Run the tests and the full experiments before interpreting results. No Milestone 2 metrics or holdout scores have been generated here.
+The user successfully ran all three synthetic tests and all six full development experiments on Python 3.14.4 with the pinned dependencies. All six recorded data/fold hashes match. See the [complete findings and diagrams](classification_milestone2_results.md) for the measured results and limitations. The reserved test remains untouched; Member 3 coordinates the final evaluation. The report generator reads recorded development outputs only.
