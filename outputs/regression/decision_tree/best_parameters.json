@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "selected_grid_parameters": {},
+    "all_model_parameters": {
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    },
+    "fitted_depth": 63,
+    "fitted_leaves": 26868,
+    "full_training_refit_seconds": 19.50694513320923
+  },
+  "tuned": {
+    "selected_grid_parameters": {
+      "model__max_depth": 20,
+      "model__min_samples_leaf": 5,
+      "model__min_samples_split": 2
+    },
+    "all_model_parameters": {
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": 20,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 5,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    },
+    "fitted_depth": 20,
+    "fitted_leaves": 5113,
+    "full_training_refit_seconds": 9.888515949249268
+  }
+}

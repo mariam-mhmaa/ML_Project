@@ -1,0 +1,31 @@
+{
+  "method": "grid",
+  "scoring": "f1 (positive class 1)",
+  "search_space": {
+    "model__max_depth": [
+      5,
+      10,
+      20,
+      null
+    ],
+    "model__min_samples_leaf": [
+      1,
+      5,
+      20
+    ],
+    "model__class_weight": [
+      null,
+      "balanced"
+    ]
+  },
+  "candidates": 24,
+  "folds": 5,
+  "best_params": {
+    "model__class_weight": "balanced",
+    "model__max_depth": 10,
+    "model__min_samples_leaf": 1
+  },
+  "best_cv_f1": 0.7961465963589317,
+  "search_seconds": 589.3781772999791,
+  "seed": 42
+}

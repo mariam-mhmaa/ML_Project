@@ -1,0 +1,161 @@
+{
+  "status": "complete",
+  "target": "IsCanceled",
+  "positive_class": 1,
+  "training_rows": 63329,
+  "class_counts": {
+    "0": 36867,
+    "1": 26462
+  },
+  "predictors": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateMonth",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "Meal",
+    "Country",
+    "MarketSegment",
+    "DistributionChannel",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "ReservedRoomType",
+    "Agent",
+    "Company",
+    "CustomerType",
+    "RequiredCarParkingSpaces",
+    "TotalOfSpecialRequests"
+  ],
+  "excluded_predictors": {
+    "ReservationStatus": "Reveals the eventual outcome",
+    "ReservationStatusDate": "Outcome-related timing information",
+    "AssignedRoomType": "Assignment may occur after booking creation",
+    "BookingChanges": "Cumulative changes after creation",
+    "DaysInWaitingList": "Completed waiting duration may be unavailable at creation",
+    "DepositType": "Transaction-derived category with uncertain booking-time availability",
+    "ADR": "Transaction-derived rate with uncertain booking-time availability"
+  },
+  "prediction_point": "booking_creation_oriented_proxy; source snapshot timing is not fully verified",
+  "folds": 5,
+  "predictor_groups": 41140,
+  "cv": "Existing stratified grouped classification folds, replayed without resplitting",
+  "selection_metric": "highest mean cancellation-class F1",
+  "fold_std_ddof": 0,
+  "decision_rule": "estimator.predict; no threshold tuning; exact binary probability ties select class 0",
+  "test_data_used": false,
+  "search_grid": {
+    "model__max_depth": [
+      5,
+      10,
+      20,
+      null
+    ],
+    "model__min_samples_leaf": [
+      1,
+      5,
+      20
+    ],
+    "model__class_weight": [
+      null,
+      "balanced"
+    ]
+  },
+  "tuning_candidates": 24,
+  "parallel_search_workers": 2,
+  "seed": 42,
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.0"
+  },
+  "requirements_sha256": "b013a11a2b46c11d4b5699cc544b4c78b034e620fccda12251ff950622304c1f",
+  "source_sha256": {
+    "src/classification/train_decision_tree.py": "061f2c51234ce8cdeb36f91870f0c2ee4d4d9a4e87b377fefc81dea5e3bb013a",
+    "src/classification/model_pipelines.py": "a12d41a44a98744bb336c94b00bb45a45e74e094c74518391607a32bc4fd7487",
+    "src/classification/experiment_utils.py": "c2c3cde2f7def2386c8f1d00c73f9e11cd3b891df1b4b0983f05e8e5f3226fc2",
+    "src/preprocessing/classification/preprocessing.py": "b0f7ae08eb7a29f92c9d5f1e95d459b0dcbe2406c2ab4bddae0ae0034bdf51a9",
+    "src/preprocessing/shared.py": "ec306fa8ab09218f6f5f461d39e0e9e03913fe10d733119fa261f4110f664a97"
+  },
+  "data_sha256": "37e383e8ae9f723bdaffcacd27c2da93542d430ea5dc6a055f498933a3446511",
+  "historical_fold_sha256": "f055fdfd6d8ea87181efc6ae86e9eb05be97be976c7858401e6eada6e34fa70e",
+  "interpretation": "Tuned CV/OOF reuse selection folds, not nested CV or independent final test estimates.",
+  "inference_checks": {
+    "baseline": {
+      "checked_rows": 27,
+      "raw_and_canonical_predictions_match": true,
+      "missing_children_and_unseen_categories_pass": true,
+      "predictor_only_fields": [
+        "LeadTime",
+        "ArrivalDateYear",
+        "ArrivalDateMonth",
+        "ArrivalDateWeekNumber",
+        "ArrivalDateDayOfMonth",
+        "StaysInWeekendNights",
+        "StaysInWeekNights",
+        "Adults",
+        "Children",
+        "Babies",
+        "Meal",
+        "Country",
+        "MarketSegment",
+        "DistributionChannel",
+        "IsRepeatedGuest",
+        "PreviousCancellations",
+        "PreviousBookingsNotCanceled",
+        "ReservedRoomType",
+        "Agent",
+        "Company",
+        "CustomerType",
+        "RequiredCarParkingSpaces",
+        "TotalOfSpecialRequests"
+      ],
+      "artifact_sha256": "7a760a25c16e5ab67dee85461bee2525e4e54318905bccdc5b7ba964dee8c7de"
+    },
+    "tuned": {
+      "checked_rows": 27,
+      "raw_and_canonical_predictions_match": true,
+      "missing_children_and_unseen_categories_pass": true,
+      "predictor_only_fields": [
+        "LeadTime",
+        "ArrivalDateYear",
+        "ArrivalDateMonth",
+        "ArrivalDateWeekNumber",
+        "ArrivalDateDayOfMonth",
+        "StaysInWeekendNights",
+        "StaysInWeekNights",
+        "Adults",
+        "Children",
+        "Babies",
+        "Meal",
+        "Country",
+        "MarketSegment",
+        "DistributionChannel",
+        "IsRepeatedGuest",
+        "PreviousCancellations",
+        "PreviousBookingsNotCanceled",
+        "ReservedRoomType",
+        "Agent",
+        "Company",
+        "CustomerType",
+        "RequiredCarParkingSpaces",
+        "TotalOfSpecialRequests"
+      ],
+      "artifact_sha256": "0be01d179a2ef4c896dbbbe12509ddde678feef1e994bb23e2f19301653d80f4"
+    }
+  },
+  "selected_grid_parameters": {
+    "model__class_weight": "balanced",
+    "model__max_depth": 10,
+    "model__min_samples_leaf": 1
+  },
+  "selection_cv_f1": 0.7961465963589317,
+  "total_seconds": 734.1726583999698
+}
