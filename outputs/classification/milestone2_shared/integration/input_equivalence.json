@@ -10,10 +10,10 @@
   "proof": "Identical feature names and numerical matrices before RF/LR/PCA/LDA across every train/validation fold and full development fit; reduction settings/labels unchanged.",
   "test_data_used": false,
   "classifiers_trained": false,
-  "python": "3.12.16",
-  "sklearn": "1.8.0",
-  "pandas": "2.2.3",
-  "numpy": "2.3.5",
+  "python": "3.14.4",
+  "sklearn": "1.9.1",
+  "pandas": "3.0.3",
+  "numpy": "2.4.6",
   "records": [
     {
       "representation": "random_forest",
