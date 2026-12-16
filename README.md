@@ -306,6 +306,14 @@ Python/environment/cache folders and serialized fitted pipelines from the submis
 regeneration commands, task notes, result tables, figures, and metadata. Fitted
 artifacts remain available locally for later development and the final discussion.
 
-### Member 2 classification — shared preprocessing integration
+## Milestone 2 — Member 2 classification
 
-The historical Milestone 2 search results are retained. See the [results and comparisons](docs/classification_milestone2_results.md), [reproduction guide](docs/classification_milestone2.md), and [integration audit](docs/classification_preprocessing_integration.md). Run `python -m src.classification.refit_frozen --jobs 4` in the pinned environment to replay only the six selected configurations and build verified new artifacts; do not repeat hyperparameter searches for the numerically equivalent preprocessing change. The reserved test remains closed until team approval.
+Six classification configurations are trained, validated and refitted: RF baseline/tuned, LR baseline/tuned, LR + PCA and LR + LDA. The final five-fold validation F1 is **0.818559** for tuned RF, the best Member 2 candidate. All 26 unit tests passed; all six fitted pipelines passed reload checks. The reserved test remains unevaluated pending coordinated team selection.
+
+- [Methodology and reproduction](docs/classification_milestone2.md)
+- [Results, comparison diagrams and findings](docs/classification_milestone2_results.md)
+- [Discussion guide](docs/classification_discussion_guide.md)
+- [Verified final fold scores, timing and reload status](outputs/classification/milestone2/comparison/verified_refit_metrics.csv)
+- [Refit manifest and technical audit](docs/classification_preprocessing_integration.md)
+
+Local artifacts are excluded from Git. If regeneration is necessary, run `python -m src.classification.refit_frozen --jobs 4` in the pinned environment. This replays the six fixed configurations and recreates the full-development pipelines without repeating the hyperparameter search or reading the reserved test set.

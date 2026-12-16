@@ -22,7 +22,7 @@ The shared training split has 63,329 rows, including 26,462 canceled bookings an
 
 **Decision:** reuse the six historical model search results rather than repeating 1,040 search CV fits. Their means, pooled confusion matrices, and findings remain unchanged. Population standard deviation (ddof=0) is now recalculated from saved five-fold scores for the comparison tables/figures; the original per-run files preserve the historical sample SD values and timing measurements.
 
-The integration audit was executed in the available Python 3.12 / sklearn 1.8 environment. The recorded original experiments used Python 3.14.4 / sklearn 1.9.1, so the final frozen artifact refit and prediction replay must run using the repository's pinned dependency versions, on the user's machine. Do not claim the updated artifacts have been trained until the new manifest passes.
+The initial integration audit was executed in Python 3.12 / sklearn 1.8. The final audit and refit were successfully repeated in the pinned Python 3.14.4 / sklearn 1.9.1 environment. All 26 unit tests passed. The [refit manifest](../outputs/classification/milestone2_shared/integration/refit_manifest.json) records six successful full-development fits and reload checks. Across 30 validation fits, every one of the 379,974 predicted classes matched the recorded out-of-fold predictions; the maximum probability difference was 4.44e-16. Mean F1 and population SD match all six recorded fold sets. No search was repeated and no reserved test data was evaluated. Source, data, fold and freeze hashes were checked against the final branch.
 
 ## Refit and replay (no hyperparameter search)
 
@@ -42,4 +42,4 @@ This is 30 fixed CV fits plus six full fits, not a search. Runtime depends on th
 
 ## Reporting
 
-[Member 2 findings](classification_milestone2_results.md) and [comparison files](../outputs/classification/milestone2/comparison/) contain the original measured results and the corrected population SD reporting. The proposed Member 2 candidate remains tuned Random Forest (development F1 = 0.818559). It is not yet a team-wide or test-set winner.
+[Member 2 findings](classification_milestone2_results.md) and [comparison files](../outputs/classification/milestone2/comparison/) contain the measured search/evaluation results, verified final F1 and population SD, and measured final full-development fit times. The generated [refit table](../outputs/classification/milestone2/comparison/verified_refit_metrics.csv) records the five measured fold F1 values per model and prediction/reload checks. The proposed Member 2 candidate remains tuned Random Forest (development F1 = 0.818559). It is not yet a team-wide or test-set winner.
