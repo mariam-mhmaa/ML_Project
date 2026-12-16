@@ -1,0 +1,32 @@
+source_column,decision,reason
+LeadTime,included,Advance planning
+StaysInWeekendNights,included,Weekend part of stay
+StaysInWeekNights,included,Weekday part of stay
+Adults,included,Adult guests
+Children,included,Child guests
+Babies,included,Infant guests
+IsRepeatedGuest,included,Repeat visit indicator
+PreviousCancellations,included,Prior cancellations
+PreviousBookingsNotCanceled,included,Prior successful bookings
+RequiredCarParkingSpaces,included,Parking demand
+TotalOfSpecialRequests,included,Requested services
+IsCanceled,leakage risk,Final cancellation outcome.
+ReservationStatus,leakage risk,Final reservation outcome.
+ReservationStatusDate,leakage risk,Date on which the final status was recorded.
+AssignedRoomType,leakage risk,Ultimate room assignment can occur after booking creation.
+BookingChanges,leakage risk,Cumulative amendments before check-in or cancellation.
+DaysInWaitingList,leakage risk,Completed waiting duration is not known at booking creation.
+ADR,leakage risk,Price/outcome field reserved for regression; it could dominate segment identity.
+DepositType,leakage risk,Payment-related state and timing are not verified at booking creation.
+ArrivalDateYear,outside scope,Calendar field omitted from the compact behavioural baseline.
+ArrivalDateMonth,outside scope,Calendar field omitted from the compact behavioural baseline.
+ArrivalDateWeekNumber,outside scope,Calendar field omitted from the compact behavioural baseline.
+ArrivalDateDayOfMonth,outside scope,Calendar field omitted from the compact behavioural baseline.
+Meal,outside scope,Categorical preference deferred to later mixed-feature experiments.
+Country,outside scope,High-cardinality geography deferred to later experiments.
+MarketSegment,outside scope,Business-source category deferred to later mixed-feature experiments.
+DistributionChannel,outside scope,Business-source category deferred to later experiments.
+ReservedRoomType,outside scope,Room category deferred to later mixed-feature experiments.
+Agent,outside scope,High-cardinality identifier-like field excluded from this baseline.
+Company,outside scope,High-cardinality identifier-like field excluded from this baseline.
+CustomerType,outside scope,Categorical field deferred to later mixed-feature experiments.

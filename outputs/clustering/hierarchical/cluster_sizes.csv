@@ -1,0 +1,7 @@
+configuration,cluster,bookings,share
+baseline,0,4476,0.8952
+baseline,1,330,0.066
+baseline,2,106,0.0212
+baseline,3,88,0.0176
+optimized,0,4894,0.9788
+optimized,1,106,0.0212

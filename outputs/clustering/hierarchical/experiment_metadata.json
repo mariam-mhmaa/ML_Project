@@ -1,0 +1,41 @@
+{
+  "algorithm": "Agglomerative hierarchical clustering",
+  "choices": {
+    "baseline": [
+      "ward",
+      "euclidean",
+      4
+    ],
+    "optimized": [
+      "ward",
+      "euclidean",
+      2
+    ]
+  },
+  "input_sha256": "37e383e8ae9f723bdaffcacd27c2da93542d430ea5dc6a055f498933a3446511",
+  "features": [
+    "LeadTime",
+    "TotalNights",
+    "TotalGuests",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "RequiredCarParkingSpaces",
+    "TotalOfSpecialRequests"
+  ],
+  "seed": 42,
+  "test_data_used": false,
+  "python": "3.13.18",
+  "versions": {
+    "scipy": "1.18.1",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.0"
+  },
+  "pca_variance_ratio": [
+    0.241512266248338,
+    0.17195508684234848
+  ],
+  "selection": "Minimum share >= 1%, then max Euclidean silhouette, max ARI, min DB, min k"
+}

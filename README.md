@@ -305,3 +305,21 @@ submission copy of the README (obtain it with `git rev-parse HEAD`). Exclude loc
 Python/environment/cache folders and serialized fitted pipelines from the submission ZIP. Include source,
 regeneration commands, task notes, result tables, figures, and metadata. Fitted
 artifacts remain available locally for later development and the final discussion.
+
+## Milestone 2 | Member 5 hierarchical clustering
+
+With the Python 3.13 environment above active and the shared training split at
+`data/preprocessed/train.csv`, run from the repository root.
+
+```powershell
+python -m pip install -r requirements.txt
+python src/clustering/run_hierarchical.py
+python -m unittest discover -s tests -v
+```
+
+The runner regenerates [results and figures](outputs/clustering/hierarchical/)
+for 5,000 training bookings and 63 cuts. Start with
+[model comparison](outputs/clustering/hierarchical/model_comparison.csv)
+and the [dendrogram](outputs/clustering/hierarchical/figures/dendrogram.png).
+See the [experiment explanation](docs/hierarchical_milestone2_explanation.md)
+and [discussion guide](docs/hierarchical_discussion_guide.md).
