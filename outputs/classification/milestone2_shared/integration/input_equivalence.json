@@ -1,0 +1,181 @@
+{
+  "status": "PASS",
+  "rows": 63329,
+  "positive_rows": 26462,
+  "missing_children": 4,
+  "legacy_training_hash": "38928ce36b1a77d4906664294f5bb8ecdc7947bb554703951ec256ce9146e7d2",
+  "shared_training_hash": "9dd854e3697de114dec9de5efa98087c57665330cf4f6b6d3c54d82ef88ef0ba",
+  "fold_hash": "7a1ee50db03be318ace0149d5f12421797845cc5c94b9f3d1cc47ed94c5e8eac",
+  "same_historical_row_order_labels_and_folds": true,
+  "proof": "Identical feature names and numerical matrices before RF/LR/PCA/LDA across every train/validation fold and full development fit; reduction settings/labels unchanged.",
+  "test_data_used": false,
+  "classifiers_trained": false,
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "records": [
+    {
+      "representation": "random_forest",
+      "fold": "1",
+      "features": 574,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "random_forest",
+      "fold": "2",
+      "features": 570,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "random_forest",
+      "fold": "3",
+      "features": 568,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "random_forest",
+      "fold": "4",
+      "features": 568,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "random_forest",
+      "fold": "5",
+      "features": 574,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "random_forest",
+      "fold": "full",
+      "features": 605,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": null,
+      "children_median": 0.0
+    },
+    {
+      "representation": "logistic_sparse",
+      "fold": "1",
+      "features": 574,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "logistic_sparse",
+      "fold": "2",
+      "features": 570,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "logistic_sparse",
+      "fold": "3",
+      "features": 568,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "logistic_sparse",
+      "fold": "4",
+      "features": 568,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "logistic_sparse",
+      "fold": "5",
+      "features": 574,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "logistic_sparse",
+      "fold": "full",
+      "features": 605,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": null,
+      "children_median": 0.0
+    },
+    {
+      "representation": "pca_lda_dense",
+      "fold": "1",
+      "features": 574,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "pca_lda_dense",
+      "fold": "2",
+      "features": 570,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "pca_lda_dense",
+      "fold": "3",
+      "features": 568,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "pca_lda_dense",
+      "fold": "4",
+      "features": 568,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "pca_lda_dense",
+      "fold": "5",
+      "features": 574,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": true,
+      "children_median": 0.0
+    },
+    {
+      "representation": "pca_lda_dense",
+      "fold": "full",
+      "features": 605,
+      "feature_names_identical": true,
+      "training_identical": true,
+      "validation_identical": null,
+      "children_median": 0.0
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 {
   "milestone": 1,
+  "revision": "shared_training_median_children_before_total_guests",
   "purpose": "Discover training-set booking behaviour segments without outcome labels.",
   "training_input": "data\\preprocessed\\train.csv",
   "training_input_sha256": "37e383e8ae9f723bdaffcacd27c2da93542d430ea5dc6a055f498933a3446511",
@@ -32,7 +33,9 @@
     "TotalGuests": "Adults + Children + Babies"
   },
   "preprocessing": {
-    "missing_values": "Median imputation inside the fitted pipeline; affects four missing Children values.",
+    "missing_values": "Training median of Children, fitted before TotalGuests is calculated; never impute TotalGuests.",
+    "children_median": 0.0,
+    "missing_children_rows": 4,
     "skew": "log1p for LeadTime, TotalNights, PreviousCancellations, and PreviousBookingsNotCanceled.",
     "scaling": "StandardScaler on all eight model features before Euclidean K-Means."
   },
@@ -52,17 +55,25 @@
     "parameter_status": "Initial untuned baseline; k=4 chosen a priori for a compact interpretable segmentation."
   },
   "metrics": {
-    "silhouette_score": 0.21216489710047062,
+    "silhouette_score": 0.21218090875825873,
     "silhouette_sample_rows": 10000,
     "silhouette_sampling": "Fixed random sample from all training rows, random_state=42.",
-    "davies_bouldin_index": 1.3107392655879582,
-    "inertia": 290877.77605494077
+    "davies_bouldin_index": 1.3107264495675897,
+    "inertia": 290876.4912845211
   },
   "versions": {
-    "python": "3.11.11",
+    "python": "3.14.0",
     "pandas": "3.0.3",
     "numpy": "2.4.6",
     "scikit_learn": "1.9.1",
-    "matplotlib": "3.11.0"
+    "matplotlib": "3.11.0",
+    "joblib": "1.6.0"
+  },
+  "artifact": "artifacts\\clustering\\kmeans_baseline_pipeline.joblib",
+  "artifact_reload_verified": true,
+  "source_sha256": {
+    "src\\clustering\\run_milestone1_baseline.py": "c8eb9445abf23e5305db94391d728e08679e1c01af2e4b05bd71e6f373a913cd",
+    "src\\preprocessing\\shared.py": "ec306fa8ab09218f6f5f461d39e0e9e03913fe10d733119fa261f4110f664a97",
+    "src\\preprocessing\\clustering\\preprocessing.py": "7368311a420f24b2cb81a1c19cb940db4d465d1d610b78f3a438c18fd2707bb0"
   }
 }

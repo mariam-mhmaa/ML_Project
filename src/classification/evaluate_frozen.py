@@ -1,17 +1,12 @@
 """Explicit final holdout evaluation for Member 3 after team freeze; NOT for tuning."""
 import argparse
-import json
 import joblib
 import pandas as pd
-from src.classification.experiment_utils import ROOT,DATA,artifact_dir,score,plot_oof,json_write,text_hash
+from src.classification.experiment_utils import ROOT,artifact_dir,score,plot_oof,json_write,load_development
 from src.classification.model_pipelines import BookingCleanup
 from src.preprocessing.classification.preprocessing import PREDICTOR_COLUMNS,TARGET_COLUMN
 
-EXPERIMENTS={
-    'rf_baseline':'random_forest/baseline','rf_tuned':'random_forest/tuned',
-    'lr_baseline':'logistic_regression/baseline','lr_tuned':'logistic_regression/tuned',
-    'lr_pca':'dimensionality_reduction/pca','lr_lda':'dimensionality_reduction/lda',
-}
+from src.classification.refit_frozen import EXPERIMENTS, verify_refit_manifest
 
 
 def main():
@@ -19,23 +14,22 @@ def main():
     p.add_argument('--confirm-final-test',action='store_true',required=True)
     p.add_argument('--selected',choices=EXPERIMENTS,required=True,help='Member 2 candidate selected by CV before opening holdout.')
     args=p.parse_args()
-    base=ROOT/'outputs/classification/milestone2'
+    base=ROOT/'outputs/classification/milestone2_shared'
     dest=base/'final_test'
-    if dest.exists():
+    if dest.exists() or (ROOT / "outputs/classification/milestone2/final_test").exists():
         raise SystemExit('Final test directory already exists. Do not repeat test-driven selection.')
-    # Require every full experiment and its original data hash before opening holdout.
-    for key,path in EXPERIMENTS.items():
-        meta=json.loads((base/path/'metadata.json').read_text(encoding='utf-8'))
-        if meta['data_hash']!=text_hash(DATA) or not (artifact_dir(False)/f'{key}.joblib').is_file():
-            raise SystemExit('Missing or inconsistent full-run artifacts/metadata.')
+    # Require the compatible, verified six-artifact refit manifest before opening holdout.
+    verify_refit_manifest()
+    train, _, _, _ = load_development()
     dest.mkdir(parents=True)
     json_write(dest/'freeze_manifest.json',{'selected_member2_candidate':args.selected,'evaluated':list(EXPERIMENTS),
         'selection_basis':'development CV before holdout','threshold':0.5,'note':'Member 3 coordinates team-wide selection; not necessarily deployed model.'})
     raw=pd.read_csv(ROOT/'data/preprocessed/test.csv',dtype=str,keep_default_na=False)
     X=raw[PREDICTOR_COLUMNS]
     y=pd.to_numeric(raw[TARGET_COLUMN],errors='raise').to_numpy(dtype=int)
-    train=BookingCleanup().fit_transform(pd.read_csv(DATA)[PREDICTOR_COLUMNS])
     test=BookingCleanup().fit_transform(X)
+    train=train.assign(Children=train.Children.fillna(0))
+    test=test.assign(Children=test.Children.fillna(0))
     # Outer split groups complete rows; identical selected inputs may still cross it.
     seen=train.drop_duplicates().assign(_seen=1)
     overlap=test.merge(seen,how='left',on=PREDICTOR_COLUMNS)['_seen'].notna()

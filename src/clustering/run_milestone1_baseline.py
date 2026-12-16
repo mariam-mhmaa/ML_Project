@@ -16,6 +16,7 @@ import os
 import platform
 import sys
 import tempfile
+import joblib
 from pathlib import Path
 from time import perf_counter
 
@@ -36,6 +37,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.preprocessing.clustering.preprocessing import (  # noqa: E402
     FOCUS_EXCLUSIONS,
+    ClusteringFeatureBuilder,
     LEAKAGE_EXCLUSIONS,
     MODEL_FEATURES,
     RANDOM_STATE,
@@ -43,11 +45,12 @@ from src.preprocessing.clustering.preprocessing import (  # noqa: E402
     TRAIN_INPUT,
     build_preprocessor,
     load_training_frame,
-    prepare_clustering_features,
+    prepare_clustering_inputs,
 )
 
 
 OUTPUT = PROJECT_ROOT / "outputs/clustering"
+ARTIFACT = PROJECT_ROOT / "artifacts/clustering/kmeans_baseline_pipeline.joblib"
 N_CLUSTERS = 4
 N_INIT = 10
 SILHOUETTE_SAMPLE_SIZE = 10_000
@@ -56,6 +59,7 @@ SILHOUETTE_SAMPLE_SIZE = 10_000
 def build_pipeline() -> Pipeline:
     """Create the full reusable preprocessing-plus-clustering pipeline."""
     return Pipeline([
+        ("features", ClusteringFeatureBuilder()),
         ("preprocessor", build_preprocessor()),
         ("model", KMeans(
             n_clusters=N_CLUSTERS,
@@ -126,12 +130,12 @@ def _save_profile_figure(profiles: pd.DataFrame) -> None:
 def main() -> None:
     """Fit the baseline, validate it, and write every required result."""
     raw = load_training_frame()
-    features = prepare_clustering_features(raw)
     pipeline = build_pipeline()
 
     started = perf_counter()
-    labels = pipeline.fit_predict(features)
+    labels = pipeline.fit_predict(raw)
     fit_seconds = perf_counter() - started
+    features = pipeline.named_steps["features"].transform(raw)
     transformed = pipeline.named_steps["preprocessor"].transform(features)
 
     if len(labels) != len(features) or np.unique(labels).size != N_CLUSTERS:
@@ -151,6 +155,14 @@ def main() -> None:
     davies_bouldin = davies_bouldin_score(transformed, labels)
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    numeric = prepare_clustering_inputs(raw)
+    missing_children = numeric["Children"].isna()
+    child_median = float(pipeline.named_steps["features"].child_imputer_.statistics_[0])
+    child_audit = numeric.loc[missing_children, ["Adults", "Children", "Babies"]].copy()
+    child_audit.insert(0, "shared_train_record_number", np.flatnonzero(missing_children) + 1)
+    child_audit["estimated_Children"] = child_median
+    child_audit["TotalGuests"] = features.loc[missing_children, "TotalGuests"]
+    child_audit.to_csv(OUTPUT / "children_imputation_audit.csv", index=False)
     assignments = pd.DataFrame({
         "shared_train_record_number": np.arange(1, len(features) + 1),
         "cluster": labels,
@@ -193,8 +205,14 @@ def main() -> None:
     audit.to_csv(OUTPUT / "leakage_audit.csv", index=False)
     _save_profile_figure(profiles)
 
+    ARTIFACT.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(pipeline, ARTIFACT, compress=3)
+    reloaded = joblib.load(ARTIFACT)
+    np.testing.assert_array_equal(reloaded.predict(raw.iloc[:25]), pipeline.predict(raw.iloc[:25]))
+
     metadata = {
         "milestone": 1,
+        "revision": "shared_training_median_children_before_total_guests",
         "purpose": "Discover training-set booking behaviour segments without outcome labels.",
         "training_input": str(TRAIN_INPUT.relative_to(PROJECT_ROOT)),
         "training_input_sha256": hashlib.sha256(TRAIN_INPUT.read_bytes()).hexdigest(),
@@ -206,7 +224,9 @@ def main() -> None:
             "TotalGuests": "Adults + Children + Babies",
         },
         "preprocessing": {
-            "missing_values": "Median imputation inside the fitted pipeline; affects four missing Children values.",
+            "missing_values": "Training median of Children, fitted before TotalGuests is calculated; never impute TotalGuests.",
+            "children_median": child_median,
+            "missing_children_rows": int(missing_children.sum()),
             "skew": "log1p for LeadTime, TotalNights, PreviousCancellations, and PreviousBookingsNotCanceled.",
             "scaling": "StandardScaler on all eight model features before Euclidean K-Means.",
         },
@@ -228,6 +248,14 @@ def main() -> None:
             "numpy": np.__version__,
             "scikit_learn": sklearn.__version__,
             "matplotlib": matplotlib.__version__,
+            "joblib": joblib.__version__,
+        },
+        "artifact": str(ARTIFACT.relative_to(PROJECT_ROOT)),
+        "artifact_reload_verified": True,
+        "source_sha256": {
+            str(path.relative_to(PROJECT_ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in [Path(__file__), PROJECT_ROOT / "src/preprocessing/shared.py",
+                         PROJECT_ROOT / "src/preprocessing/clustering/preprocessing.py"]
         },
     }
     (OUTPUT / "experiment_metadata.json").write_text(

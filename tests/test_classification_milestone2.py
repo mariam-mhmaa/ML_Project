@@ -32,10 +32,13 @@ class TestClassificationMilestone2(unittest.TestCase):
         X,_=example()
         a=BookingCleanup().fit_transform(X)
         self.assertEqual(a.loc[0,'Country'],'CHN')
-        self.assertEqual(a.loc[0,'Children'],0)
+        self.assertTrue(pd.isna(a.loc[0,'Children']))
         self.assertEqual(a.loc[0,'Company'],'NotApplicable')
         self.assertEqual(list(a.columns),PREDICTOR_COLUMNS)
         pd.testing.assert_frame_equal(a,BookingCleanup().fit_transform(a))
+        raw = X.copy()
+        raw.loc[1, 'Country'] = 'NA'
+        self.assertEqual(BookingCleanup().fit_transform(raw).loc[1, 'Country'], 'NA')
         with self.assertRaises(ValueError):
             BookingCleanup().fit_transform(X.drop(columns=['LeadTime']))
 
@@ -59,6 +62,24 @@ class TestClassificationMilestone2(unittest.TestCase):
                     p=Path(d)/'model.joblib'
                     joblib.dump(m,p)
                     np.testing.assert_allclose(joblib.load(p).predict_proba(unseen),prob)
+
+    def test_training_median_precedes_scaling(self):
+        X, y = example()
+        X["Children"] = 2.0
+        X.loc[0, "Children"] = np.nan
+        for rep in ["rf", "original", "pca", "lda"]:
+            with self.subTest(rep=rep):
+                est = random_forest_pipeline(1) if rep == "rf" else logistic_pipeline(rep)
+                fitted = est[:2].fit(X, y)
+                numeric = fitted.named_steps["preprocessor"].named_transformers_["numeric"]
+                self.assertIn("imputer", numeric.named_steps)
+                cols = next(cols for name, _, cols in fitted.named_steps["preprocessor"].transformers_ if name == "numeric")
+                index = list(cols).index("Children")
+                self.assertEqual(numeric.named_steps["imputer"].statistics_[index], 2.0)
+                if rep != "rf":
+                    self.assertEqual(numeric.named_steps["scaler"].mean_[index], 2.0)
+                fitted.transform(X.iloc[[0]])
+                self.assertEqual(numeric.named_steps["imputer"].statistics_[index], 2.0)
 
     def test_search_parameters(self):
         self.assertTrue(set(RF_SPACE).issubset(random_forest_pipeline().get_params()))

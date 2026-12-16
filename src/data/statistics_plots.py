@@ -15,8 +15,6 @@ import pandas as pd
 # Locate the project folder from this script's location.
 project_folder = Path(__file__).resolve().parents[2]
 OUTDIR = project_folder / "outputs"
-(OUTDIR / "figures").mkdir(parents=True, exist_ok=True)
-(OUTDIR / "tables").mkdir(parents=True, exist_ok=True)
 
 # ---- variable groups (H2 column names) ----
 BINARY_COLS = ["IsCanceled", "IsRepeatedGuest"]
@@ -538,23 +536,30 @@ def outlier_analysis(df):
     }
 
 
-# Text values are padded with spaces (e.g. "       NULL", "HB       "),
-# so strip them first, otherwise "NULL" isn't recognised.
-df = pd.read_csv(project_folder / "data" / "raw" / "H2.csv")
-text_cols = df.select_dtypes(exclude="number").columns
-df[text_cols] = df[text_cols].apply(lambda c: c.str.strip())
-# NULL marks a missing value only in Country. In Agent and Company it means
-# "not applicable", so those columns keep it as a value.
-df["Country"] = df["Country"].replace("NULL", np.nan)
-print(df.shape)
+def main():
+    (OUTDIR / "figures").mkdir(parents=True, exist_ok=True)
+    (OUTDIR / "tables").mkdir(parents=True, exist_ok=True)
+    # Text values are padded with spaces (e.g. "       NULL", "HB       "),
+    # so strip them first, otherwise "NULL" isn't recognised.
+    df = pd.read_csv(project_folder / "data" / "raw" / "H2.csv")
+    text_cols = df.select_dtypes(exclude="number").columns
+    df[text_cols] = df[text_cols].apply(lambda c: c.str.strip())
+    # NULL marks a missing value only in Country. In Agent and Company it means
+    # "not applicable", so those columns keep it as a value.
+    df["Country"] = df["Country"].replace("NULL", np.nan)
+    print(df.shape)
 
-results = {}
-results["summary_statistics"] = summary_statistics(df)
-results["numeric_distributions"] = numeric_distributions(df)
-results["categorical_distributions"] = categorical_distributions(df)
-results["high_cardinality_distributions"] = high_cardinality_distributions(df)
-results["skewness_analysis"] = skewness_analysis(df)
-results["outlier_analysis"] = outlier_analysis(df)
+    results = {}
+    results["summary_statistics"] = summary_statistics(df)
+    results["numeric_distributions"] = numeric_distributions(df)
+    results["categorical_distributions"] = categorical_distributions(df)
+    results["high_cardinality_distributions"] = high_cardinality_distributions(df)
+    results["skewness_analysis"] = skewness_analysis(df)
+    results["outlier_analysis"] = outlier_analysis(df)
 
-for name, values in results.items():
-    print(f"\n{name}: {values}")
+    for name, values in results.items():
+        print(f"\n{name}: {values}")
+
+
+if __name__ == "__main__":
+    main()

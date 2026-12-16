@@ -1,7 +1,5 @@
 """Model-specific, inference-ready classification pipelines for Milestone 2."""
-import numpy as np
 import pandas as pd
-from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
 from sklearn.decomposition import PCA
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
@@ -10,43 +8,34 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from src.preprocessing.classification.preprocessing import (
-    PREDICTOR_COLUMNS, OHE_CATEGORICAL_COLUMNS, NUMERIC_COLUMNS,
-    strip_text_whitespace, apply_missing_rules, collect_unexpected_missing_markers,
-    build_preprocessor,
+    OHE_CATEGORICAL_COLUMNS, NUMERIC_COLUMNS,
+    ClassificationInputCleaner, build_preprocessor,
 )
+
+from src.preprocessing.shared import TrainingMedianImputer
 
 SEED = 42
 
 
-class BookingCleanup(TransformerMixin, BaseEstimator):
-    """Apply existing deterministic rules to ordinary booking predictors."""
+class BookingCleanup(ClassificationInputCleaner):
+    """Shared predictor-only cleaner with the approved country aliases."""
+    @staticmethod
+    def _normalize_aliases(X):
+        if not isinstance(X, pd.DataFrame):
+            raise TypeError("Booking input must be a pandas DataFrame with named columns.")
+        if X.columns.duplicated().any():
+            raise ValueError("Duplicate booking fields.")
+        frame = X.copy()
+        if "Country" in frame.columns:
+            frame["Country"] = frame["Country"].astype("string").str.strip().replace(
+                {"TMP": "TLS", "CN": "CHN"})
+        return frame
+
     def fit(self, X, y=None):
-        self.transform(X)
-        return self
+        return super().fit(self._normalize_aliases(X), y)
 
     def transform(self, X):
-        if not isinstance(X, pd.DataFrame):
-            raise TypeError('Booking input must be a pandas DataFrame with named columns.')
-        missing = sorted(set(PREDICTOR_COLUMNS) - set(X.columns))
-        if missing:
-            raise ValueError(f'Missing booking fields: {missing}')
-        frame = X.loc[:, PREDICTOR_COLUMNS].copy().astype('string').fillna('NULL')
-        frame, _ = strip_text_whitespace(frame)
-        frame['Country'] = frame['Country'].replace({'TMP': 'TLS', 'CN': 'CHN'})
-        frame, _ = apply_missing_rules(frame)
-        issues = collect_unexpected_missing_markers(frame)
-        if not issues.empty:
-            raise ValueError(f'Unexpected missing booking fields: {issues.to_dict("records")}')
-        for col in NUMERIC_COLUMNS:
-            values = pd.to_numeric(frame[col], errors='raise')
-            if values.isna().any() or not np.isfinite(values.to_numpy(dtype=float)).all() or (values % 1 != 0).any():
-                raise ValueError(f'{col} must contain finite whole numbers.')
-            frame[col] = values.astype('int64')
-        if not frame['IsRepeatedGuest'].isin([0, 1]).all():
-            raise ValueError('IsRepeatedGuest must be 0 or 1.')
-        for col in OHE_CATEGORICAL_COLUMNS:
-            frame[col] = frame[col].astype(str)
-        return frame
+        return super().transform(self._normalize_aliases(X))
 
 
 def random_forest_pipeline(jobs=-1):
@@ -66,7 +55,8 @@ def logistic_pipeline(representation='original', memory=None):
     prep = ColumnTransformer([
         ('categorical', OneHotEncoder(handle_unknown='ignore', sparse_output=not dense),
          OHE_CATEGORICAL_COLUMNS),
-        ('numeric', StandardScaler(), NUMERIC_COLUMNS),
+        ('numeric', Pipeline([('imputer', TrainingMedianImputer()),
+                              ('scaler', StandardScaler())]), NUMERIC_COLUMNS),
     ], sparse_threshold=0.0 if dense else 1.0, verbose_feature_names_out=False)
     reduction = {
         'original': 'passthrough',

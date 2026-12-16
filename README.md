@@ -68,6 +68,16 @@ regression run.
 
 The scripts below follow the order of our data analysis and preparation. Run them from the project folder.
 
+Current refactors and the proposed common preprocessing/evaluation protocol are
+tracked in [workflow decisions](docs/workflow_decisions.md). Classification now
+builds its current training view directly from the shared training split; its
+prepared CSV is optional for inspection. Child-count estimation now shares one
+training-median implementation across all three tasks. Regression/classification
+inputs were verified unchanged in all five validation folds, so their existing
+scores remain applicable. Clustering was rerun after correcting guest totals;
+previous clustering outputs were archived. See
+`outputs/preprocessing/child_imputation_impact.json` for the compatibility checks.
+
 1. **Inspect the raw data.** `src/data/explore_data.py` shows the dataset size, column names, data types, missing values, duplicate rows, and examples of the original text values. It does not change the data.
 
    ```powershell
@@ -112,7 +122,7 @@ The scripts below follow the order of our data analysis and preparation. Run the
    python src/preprocessing/audit_split.py
    ```
 
-8. **Prepare classification training data (Milestone 1 preparation).** `src/preprocessing/classification/prepare_classification_data.py` builds a cleaned training dataset for cancellation classification from `data/preprocessed/train.csv`, with booking-time-oriented feature exclusions and fixed missing-value rules. `src/classification/audit_training_data.py` writes focused audit tables to `outputs/classification/`.
+8. **Prepare classification training data for inspection (Milestone 1 preparation).** `src/preprocessing/classification/prepare_classification_data.py` builds a cleaned training dataset for cancellation classification from `data/preprocessed/train.csv`, with booking-time-oriented feature exclusions and shared missing-value rules. `src/classification/audit_training_data.py` writes focused audit tables to `outputs/classification/`.
 
    ```powershell
    python src/preprocessing/classification/prepare_classification_data.py
@@ -121,7 +131,7 @@ The scripts below follow the order of our data analysis and preparation. Run the
 
    Details and assumptions are documented in `docs/classification_milestone1.md`.
 
-9. **Run the untuned classification baseline (Milestone 1).** `src/classification/run_milestone1_baseline.py` runs grouped stratified 5-fold cross-validation on `train_classification.csv` using a fold-local preprocessing + `RandomForestClassifier(random_state=42, n_jobs=-1)` pipeline and a `DummyClassifier(strategy="prior")` reference. It saves fold assignments, out-of-fold predictions, metrics, plots, reproducibility metadata, and a full-training fitted pipeline artifact.
+9. **Run the untuned classification baseline (Milestone 1).** `src/classification/run_milestone1_baseline.py` runs grouped stratified 5-fold cross-validation on the current task view of shared `train.csv` using a fold-local preprocessing + `RandomForestClassifier(random_state=42, n_jobs=-1)` pipeline and a `DummyClassifier(strategy="prior")` reference. It saves fold assignments, out-of-fold predictions, metrics, plots, reproducibility metadata, and a full-training fitted pipeline artifact.
 
    ```powershell
    python src/classification/run_milestone1_baseline.py
@@ -295,3 +305,7 @@ submission copy of the README (obtain it with `git rev-parse HEAD`). Exclude loc
 Python/environment/cache folders and serialized fitted pipelines from the submission ZIP. Include source,
 regeneration commands, task notes, result tables, figures, and metadata. Fitted
 artifacts remain available locally for later development and the final discussion.
+
+### Member 2 classification — shared preprocessing integration
+
+The historical Milestone 2 search results are retained. See the [results and comparisons](docs/classification_milestone2_results.md), [reproduction guide](docs/classification_milestone2.md), and [integration audit](docs/classification_preprocessing_integration.md). Run `python -m src.classification.refit_frozen --jobs 4` in the pinned environment to replay only the six selected configurations and build verified new artifacts; do not repeat hyperparameter searches for the numerically equivalent preprocessing change. The reserved test remains closed until team approval.

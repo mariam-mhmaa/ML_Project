@@ -41,10 +41,12 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.preprocessing.classification.preprocessing import (  # noqa: E402
-    CLASSIFICATION_OUTPUT,
+    TRAIN_INPUT,
     PREDICTOR_COLUMNS,
     TARGET_COLUMN,
     build_modeling_pipeline,
+    load_training_frame,
+    prepare_training_frame,
 )
 
 
@@ -368,10 +370,9 @@ def _plot_curve_comparison(
 
 
 def main() -> None:
-    if not CLASSIFICATION_OUTPUT.is_file():
+    if not TRAIN_INPUT.is_file():
         raise FileNotFoundError(
-            "Missing prerequisite prepared dataset. Run "
-            "python src/preprocessing/classification/prepare_classification_data.py first."
+            "Missing shared training split. Run the shared preparation and split steps first."
         )
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -389,10 +390,11 @@ def main() -> None:
             / "classification"
             / "prepare_classification_data.py"
         ),
+        "shared_preprocessing": PROJECT_ROOT / "src/preprocessing/shared.py",
     }
     source_state_start = _collect_source_state_snapshot(source_files)
 
-    data = pd.read_csv(CLASSIFICATION_OUTPUT)
+    data = prepare_training_frame(load_training_frame())
     expected_columns = PREDICTOR_COLUMNS + [TARGET_COLUMN]
     if data.columns.tolist() != expected_columns:
         raise ValueError(
@@ -606,10 +608,11 @@ def main() -> None:
             "completed": run_completed_utc,
         },
         "input_data": {
-            "path": str(CLASSIFICATION_OUTPUT),
-            "sha256": _sha256(CLASSIFICATION_OUTPUT),
-            "sha256_bytes": _sha256(CLASSIFICATION_OUTPUT),
-            "sha256_utf8_lf_normalized": _portable_text_sha256_utf8_lf(CLASSIFICATION_OUTPUT),
+            "path": str(TRAIN_INPUT),
+            "sha256": _sha256(TRAIN_INPUT),
+            "sha256_bytes": _sha256(TRAIN_INPUT),
+            "sha256_utf8_lf_normalized": _portable_text_sha256_utf8_lf(TRAIN_INPUT),
+            "preparation": "Fresh task view built in memory; prepared CSV is optional.",
             "text_hash_normalization": "UTF-8 text with LF line endings",
             "rows": int(len(data)),
             "columns": expected_columns,
@@ -639,6 +642,7 @@ def main() -> None:
         },
         "source_commit": source_state_start["git_head"]["sha"],
         "notes": {
+            "children_imputation": "Shared training median inside each fold; missing Children retained before fitting.",
             "primary_metric": "f1_canceled",
             "probability_metrics_use_predicted_probability_of_class_1": True,
             "zero_division_policy": 0,

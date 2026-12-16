@@ -9,10 +9,13 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, StandardScaler
+from sklearn.utils.validation import check_is_fitted
+
+from src.preprocessing.shared import TrainingMedianImputer, parse_child_counts
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -99,12 +102,10 @@ def load_training_frame() -> pd.DataFrame:
     return pd.read_csv(TRAIN_INPUT, dtype=str, keep_default_na=False)
 
 
-def prepare_clustering_features(raw: pd.DataFrame) -> pd.DataFrame:
-    """Validate source values and derive the model's eight behavioural inputs.
-
-    This function performs deterministic row-wise work only. Median imputation,
-    log transformation, and scaling remain inside the fitted sklearn pipeline.
-    """
+def prepare_clustering_inputs(raw: pd.DataFrame) -> pd.DataFrame:
+    """Validate source counts without estimating Children or deriving guest totals."""
+    if raw.columns.duplicated().any():
+        raise ValueError("Clustering inputs must not contain duplicate column names")
     missing = sorted(set(SOURCE_FEATURES) - set(raw.columns))
     if missing:
         raise ValueError(f"Missing clustering source features: {missing}")
@@ -113,30 +114,32 @@ def prepare_clustering_features(raw: pd.DataFrame) -> pd.DataFrame:
     for column in SOURCE_FEATURES:
         text = raw[column].astype("string").str.strip()
         absent = text.isna() | text.str.upper().isin(MISSING_MARKERS)
-        parsed = pd.to_numeric(text.mask(absent), errors="coerce").astype(float)
+        parsed = (parse_child_counts(text) if column == "Children" else
+                  pd.to_numeric(text.mask(absent), errors="coerce").astype(float))
         invalid = (~absent & parsed.isna()) | (parsed.notna() & ~np.isfinite(parsed))
         if invalid.any():
             raise ValueError(f"Invalid numeric values in clustering feature {column}")
-        if (parsed.dropna() < 0).any():
-            raise ValueError(f"{column} must be nonnegative")
+        if (parsed.dropna() < 0).any() or parsed.dropna().mod(1).ne(0).any():
+            raise ValueError(f"{column} must contain nonnegative whole numbers")
         numeric[column] = parsed
 
-    # Only Children is expected to be missing in the cleaned shared split. The
-    # pipeline imputes it through TotalGuests; unexpected gaps fail loudly.
+    # Only Children may be missing. Its median is fitted by the feature builder.
     unexpected_missing = numeric.drop(columns="Children").isna().sum()
     if unexpected_missing.any():
         details = unexpected_missing[unexpected_missing.gt(0)].to_dict()
         raise ValueError(f"Unexpected clustering missing values: {details}")
     if not numeric["IsRepeatedGuest"].isin([0, 1]).all():
         raise ValueError("IsRepeatedGuest must be binary 0/1")
+    return numeric.loc[:, SOURCE_FEATURES]
 
-    features = pd.DataFrame(index=raw.index)
+
+def _derive_features(numeric: pd.DataFrame) -> pd.DataFrame:
+    """Calculate totals only after Children has been estimated."""
+    features = pd.DataFrame(index=numeric.index)
     features["LeadTime"] = numeric["LeadTime"]
     features["TotalNights"] = (
         numeric["StaysInWeekendNights"] + numeric["StaysInWeekNights"]
     )
-    # min_count keeps TotalGuests missing when Children is missing; the learned
-    # median imputer then treats those four records consistently in the pipeline.
     features["TotalGuests"] = numeric[["Adults", "Children", "Babies"]].sum(
         axis=1, min_count=3
     )
@@ -145,15 +148,46 @@ def prepare_clustering_features(raw: pd.DataFrame) -> pd.DataFrame:
     return features.loc[:, MODEL_FEATURES]
 
 
+def prepare_clustering_features(raw: pd.DataFrame) -> pd.DataFrame:
+    """Derive features for complete inputs; missing Children needs a fitted builder."""
+    numeric = prepare_clustering_inputs(raw)
+    if numeric["Children"].isna().any():
+        raise ValueError("Missing Children requires a fitted ClusteringFeatureBuilder")
+    return _derive_features(numeric)
+
+
+class ClusteringFeatureBuilder(TransformerMixin, BaseEstimator):
+    """Estimate Children using training data, then preserve known guest counts."""
+
+    def fit(self, X, y=None):
+        numeric = prepare_clustering_inputs(X)
+        self.child_imputer_ = TrainingMedianImputer().fit(numeric[["Children"]])
+        self.feature_names_in_ = np.asarray(X.columns, dtype=object)
+        self.n_features_in_ = len(X.columns)
+        return self
+
+    def transform(self, X):
+        check_is_fitted(self, "child_imputer_")
+        numeric = prepare_clustering_inputs(X)
+        numeric["Children"] = self.child_imputer_.transform(numeric[["Children"]])[:, 0]
+        features = _derive_features(numeric)
+        known_guests = numeric["Adults"] + numeric["Babies"]
+        if features["TotalGuests"].lt(known_guests).any():
+            raise RuntimeError("TotalGuests cannot be smaller than known Adults + Babies")
+        return features
+
+    def get_feature_names_out(self, input_features=None):
+        check_is_fitted(self, "child_imputer_")
+        return np.asarray(MODEL_FEATURES, dtype=object)
+
+
 def build_preprocessor() -> ColumnTransformer:
-    """Build imputation, skew reduction, and scaling for K-Means distances."""
+    """Transform complete derived features; guest totals are never imputed."""
     log_pipeline = Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
         ("log1p", FunctionTransformer(np.log1p, feature_names_out="one-to-one")),
         ("scaler", StandardScaler()),
     ])
     linear_pipeline = Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
         ("scaler", StandardScaler()),
     ])
     return ColumnTransformer([

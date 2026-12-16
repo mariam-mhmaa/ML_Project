@@ -2,10 +2,15 @@
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
+from sklearn.utils.validation import check_is_fitted
+
+from src.preprocessing.shared import TrainingMedianImputer, parse_child_counts
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -122,7 +127,7 @@ AGENT_COMPANY_MARKERS = {"NULL"}
 
 def _marker_mask(series: pd.Series, markers: set[str]) -> pd.Series:
     normalized = series.astype("string").str.strip().str.upper()
-    return normalized.isin(markers)
+    return normalized.isna() | normalized.isin(markers)
 
 
 def load_training_frame(path: Path = TRAIN_INPUT) -> pd.DataFrame:
@@ -160,10 +165,11 @@ def apply_missing_rules(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     replacements.append({
         "column": "Children",
         "source_markers": "|".join(sorted(CHILDREN_MARKERS)),
-        "replacement": "0",
+        "replacement": "missing; median learned inside each fitted pipeline",
         "replaced_rows": int(children_mask.sum()),
     })
-    clean.loc[children_mask, "Children"] = "0"
+    clean["Children"] = clean["Children"].astype(object)
+    clean.loc[children_mask, "Children"] = np.nan
 
     country_mask = _marker_mask(clean["Country"], COUNTRY_MARKERS)
     replacements.append({
@@ -191,7 +197,11 @@ def collect_unexpected_missing_markers(df: pd.DataFrame) -> pd.DataFrame:
     """Report remaining marker-like values after expected replacements."""
     issues: list[dict[str, object]] = []
     for column in df.columns:
-        mask = _marker_mask(df[column], MISSING_MARKERS)
+        if column == "Children":
+            # Expected missing counts are deliberately retained for fold-local imputation.
+            continue
+        markers = COUNTRY_MARKERS if column == "Country" else MISSING_MARKERS
+        mask = _marker_mask(df[column], markers)
         count = int(mask.sum())
         if count:
             sample_values = (
@@ -224,12 +234,15 @@ def validate_predictor_list(df: pd.DataFrame) -> tuple[list[str], list[str]]:
     return missing_predictors, unexpected_predictors
 
 
-def convert_numeric_columns(df: pd.DataFrame) -> pd.DataFrame:
-    """Convert numeric predictors and target, failing on parsing issues."""
+def convert_numeric_columns(df: pd.DataFrame, *, include_target: bool = True) -> pd.DataFrame:
+    """Convert predictors; validate the target only for labeled training data."""
     converted = df.copy()
-    integer_columns = NUMERIC_COLUMNS + [TARGET_COLUMN]
+    integer_columns = NUMERIC_COLUMNS + ([TARGET_COLUMN] if include_target else [])
 
     for column in integer_columns:
+        if column == "Children":
+            converted[column] = parse_child_counts(converted[column])
+            continue
         parsed = pd.to_numeric(converted[column], errors="coerce")
         failed = converted[column].notna() & parsed.isna()
         if failed.any():
@@ -243,7 +256,8 @@ def convert_numeric_columns(df: pd.DataFrame) -> pd.DataFrame:
             raise ValueError(f"Expected whole numbers in {column}, found non-integers.")
         converted[column] = parsed.astype("int64")
 
-    for binary_column in [TARGET_COLUMN, "IsRepeatedGuest"]:
+    binary_columns = ["IsRepeatedGuest"] + ([TARGET_COLUMN] if include_target else [])
+    for binary_column in binary_columns:
         values = set(converted[binary_column].unique().tolist())
         if not values.issubset({0, 1}):
             raise ValueError(
@@ -253,8 +267,50 @@ def convert_numeric_columns(df: pd.DataFrame) -> pd.DataFrame:
     return converted
 
 
+def clean_predictors(df: pd.DataFrame) -> pd.DataFrame:
+    """Clean predictors, preserving missing Children for training-only estimation."""
+    if df.columns.duplicated().any():
+        raise ValueError("Classification inputs must not contain duplicate column names")
+    missing = sorted(set(PREDICTOR_COLUMNS) - set(df.columns))
+    if missing:
+        raise ValueError(f"Missing classification predictors: {missing}")
+    selected = df.loc[:, PREDICTOR_COLUMNS].copy()
+    stripped, _ = strip_text_whitespace(selected)
+    cleaned, _ = apply_missing_rules(stripped)
+    unexpected = collect_unexpected_missing_markers(cleaned)
+    if not unexpected.empty:
+        raise ValueError(f"Unexpected missing classification values: {unexpected.to_dict('records')}")
+    return convert_numeric_columns(cleaned, include_target=False)
+
+
+def prepare_training_frame(raw: pd.DataFrame) -> pd.DataFrame:
+    """Build the task view without learning statistics or filling missing Children."""
+    if raw.columns.duplicated().any():
+        raise ValueError("Training data must not contain duplicate column names")
+    missing, unexpected = validate_input_schema(raw)
+    if missing or unexpected:
+        raise ValueError(f"Training schema mismatch. Missing: {missing}; unexpected: {unexpected}")
+    selected = clean_predictors(raw)
+    selected[TARGET_COLUMN] = raw[TARGET_COLUMN]
+    return convert_numeric_columns(selected)
+
+
+class ClassificationInputCleaner(TransformerMixin, BaseEstimator):
+    """Persist predictor normalization; learned imputation is the next stage."""
+
+    def fit(self, X, y=None):
+        clean_predictors(X)
+        self.feature_names_in_ = X.columns.to_numpy(dtype=object)
+        self.n_features_in_ = len(X.columns)
+        return self
+
+    def transform(self, X):
+        check_is_fitted(self, "feature_names_in_")
+        return clean_predictors(X)
+
+
 def build_preprocessor() -> ColumnTransformer:
-    """Create reusable preprocessing with one-hot encoding and passthrough numerics."""
+    """Fit encoding and numeric medians inside the training fold; no scaling."""
     return ColumnTransformer(
         transformers=[
             (
@@ -264,7 +320,7 @@ def build_preprocessor() -> ColumnTransformer:
             ),
             (
                 "numeric",
-                "passthrough",
+                Pipeline([("imputer", TrainingMedianImputer())]),
                 [col for col in NUMERIC_COLUMNS if col != "IsRepeatedGuest"]
                 + ["IsRepeatedGuest"],
             ),
@@ -276,4 +332,8 @@ def build_preprocessor() -> ColumnTransformer:
 
 def build_modeling_pipeline(estimator) -> Pipeline:
     """Compose fold-safe preprocessing with a downstream estimator."""
-    return Pipeline(steps=[("preprocessor", build_preprocessor()), ("model", estimator)])
+    return Pipeline(steps=[
+        ("cleaner", ClassificationInputCleaner()),
+        ("preprocessor", build_preprocessor()),
+        ("model", estimator),
+    ])

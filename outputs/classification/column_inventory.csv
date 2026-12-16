@@ -1,25 +1,25 @@
 column,role,dtype,transformation
 LeadTime,predictor,int64,numeric passthrough
 ArrivalDateYear,predictor,int64,numeric passthrough
-ArrivalDateMonth,predictor,str,one-hot encoding
+ArrivalDateMonth,predictor,string,one-hot encoding
 ArrivalDateWeekNumber,predictor,int64,numeric passthrough
 ArrivalDateDayOfMonth,predictor,int64,numeric passthrough
 StaysInWeekendNights,predictor,int64,numeric passthrough
 StaysInWeekNights,predictor,int64,numeric passthrough
 Adults,predictor,int64,numeric passthrough
-Children,predictor,int64,numeric passthrough
+Children,predictor,float64,training-fold median imputation; numeric passthrough after imputation
 Babies,predictor,int64,numeric passthrough
-Meal,predictor,str,one-hot encoding
-Country,predictor,str,one-hot encoding
-MarketSegment,predictor,str,one-hot encoding
-DistributionChannel,predictor,str,one-hot encoding
+Meal,predictor,string,one-hot encoding
+Country,predictor,string,one-hot encoding
+MarketSegment,predictor,string,one-hot encoding
+DistributionChannel,predictor,string,one-hot encoding
 IsRepeatedGuest,predictor,int64,numeric passthrough
 PreviousCancellations,predictor,int64,numeric passthrough
 PreviousBookingsNotCanceled,predictor,int64,numeric passthrough
-ReservedRoomType,predictor,str,one-hot encoding
-Agent,predictor,str,one-hot encoding
-Company,predictor,str,one-hot encoding
-CustomerType,predictor,str,one-hot encoding
+ReservedRoomType,predictor,string,one-hot encoding
+Agent,predictor,string,one-hot encoding
+Company,predictor,string,one-hot encoding
+CustomerType,predictor,string,one-hot encoding
 RequiredCarParkingSpaces,predictor,int64,numeric passthrough
 TotalOfSpecialRequests,predictor,int64,numeric passthrough
 IsCanceled,target,int64,numeric passthrough

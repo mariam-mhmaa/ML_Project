@@ -1,6 +1,6 @@
 # Milestone 2 — Classification results and findings (Member 2)
 
-**Status:** Six development experiments completed and recorded; reserved test evaluation and team-wide integration pending. This report covers Random Forest (RF), Logistic Regression (LR), and LR with PCA/LDA. It does not claim completion of the teammate's Decision Tree, regression or final-test responsibilities.
+**Status:** Six development experiments completed and recorded; shared preprocessing integrated and input equivalence verified; pinned-environment artifact refit, reserved test and team-wide selection pending. This report covers Random Forest (RF), Logistic Regression (LR), and LR with PCA/LDA. It does not claim completion of the teammate's Decision Tree, regression or final-test responsibilities.
 
 ## Executive summary
 
@@ -21,9 +21,9 @@ The classification feature list and booking-creation prediction assumption were 
 
 The same five stratified grouped folds are reused across all six experiments. Identical selected predictor vectors stay together within development CV, even when their labels differ. The outer shared split instead groups complete source rows: selected-feature overlap across the outer split remains possible and must be audited during coordinated test evaluation. No test set was used to fit or choose the reported models.
 
-Preprocessing: deterministic missing-value and whitespace cleanup, country code correction, one-hot encoding with unknown categories ignored. There are 14 numerical and nine categorical predictors. The nine categorical attributes expand to 591 indicators on the full-development fit, for a total of 605 encoded dimensions (fold counts may vary). RF leaves numerical features unscaled; all LR variants use StandardScaler on numerical features only. One-hot indicators remain on the 0/1 scale, avoiding amplification of rare categories; this weighting also influences PCA variance. PCA and LDA use dense encoded matrices. The encoder, scaler, PCA and LDA are fitted separately inside each training fold; LDA uses only that fold's labels. No reduction method eliminates the need for the 23 raw inputs at inference.
+Historical preprocessing used fixed zero for missing Children. The integrated code instead learns the training-only Children median before scaling or modeling. The median equals zero in every fold and the full training set; all encoded and scaled matrices are exactly equal in the integration audit. The original measured scores and search outputs are retained; new refits must pass prediction checks before use. Deterministic cleanup, country code correction and one-hot encoding (unknown categories ignored) are retained. There are 14 numerical and nine categorical predictors. The nine categorical attributes expand to 591 indicators on the full-development fit, for a total of 605 encoded dimensions (fold counts may vary). RF leaves numerical features unscaled; all LR variants use StandardScaler on numerical features only. One-hot indicators remain on the 0/1 scale, avoiding amplification of rare categories; this weighting also influences PCA variance. PCA and LDA use dense encoded matrices. The encoder, scaler, PCA and LDA are fitted separately inside each training fold; LDA uses only that fold's labels. No reduction method eliminates the need for the 23 raw inputs at inference.
 
-Primary selection metric: mean cancellation-class F1, with fixed seed 42 and default decision threshold 0.5. Accuracy, positive-class precision/recall, ROC-AUC, average precision (AP), sample standard deviation across folds, pooled out-of-fold (OOF) confusion matrices and full-pipeline fit time are reported. AP is the step-weighted precision-recall summary, not necessarily trapezoidal PR-AUC. The final fit uses all development rows and saves a reload-checked pipeline locally.
+Primary selection metric: mean cancellation-class F1, with fixed seed 42 and default decision threshold 0.5. Accuracy, positive-class precision/recall, ROC-AUC, average precision (AP), population standard deviation across folds (recomputed from saved folds), pooled out-of-fold (OOF) confusion matrices and full-pipeline fit time are reported. AP is the step-weighted precision-recall summary, not necessarily trapezoidal PR-AUC. The final fit uses all development rows and saves a reload-checked pipeline locally.
 
 ## 2. Model settings and optimization
 
@@ -64,16 +64,16 @@ Total: 208 candidate configurations, 1,040 search CV fits, plus baseline/final c
 
 ## 3. Classification performance
 
-All scores below are five-fold development means; F1 SD is sample standard deviation, not a confidence interval. Percentages are rounded for readability.
+All scores below are five-fold development means; F1 SD is population standard deviation, not a confidence interval. Percentages are rounded for readability.
 
 | Model | Accuracy % | Precision % | Recall % | F1 % | F1 SD (pp) | ROC-AUC | AP |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| RF baseline | 84.70 | 86.21 | 75.47 | 80.476 | 0.726 | 0.92782 | 0.91191 |
-| RF tuned | **85.13** | 83.53 | 80.26 | **81.856** | 0.597 | **0.93356** | **0.91824** |
-| LR baseline | 80.96 | 80.07 | 72.49 | 76.083 | 0.887 | 0.89466 | 0.87348 |
-| LR tuned | 80.66 | 75.60 | 79.33 | 77.409 | 0.966 | 0.89405 | 0.86916 |
-| LR + PCA | 80.56 | 75.47 | 79.23 | 77.294 | 0.887 | 0.89354 | 0.86850 |
-| LR + LDA | 79.74 | 73.26 | **81.12** | 76.986 | 0.553 | 0.88960 | 0.86522 |
+| RF baseline | 84.70 | 86.21 | 75.47 | 80.476 | 0.650 | 0.92782 | 0.91191 |
+| RF tuned | **85.13** | 83.53 | 80.26 | **81.856** | 0.534 | **0.93356** | **0.91824** |
+| LR baseline | 80.96 | 80.07 | 72.49 | 76.083 | 0.793 | 0.89466 | 0.87348 |
+| LR tuned | 80.66 | 75.60 | 79.33 | 77.409 | 0.864 | 0.89405 | 0.86916 |
+| LR + PCA | 80.56 | 75.47 | 79.23 | 77.294 | 0.794 | 0.89354 | 0.86850 |
+| LR + LDA | 79.74 | 73.26 | **81.12** | 76.986 | 0.494 | 0.88960 | 0.86522 |
 
 ![Validation F1](../outputs/classification/milestone2/comparison/01_validation_f1.svg)
 
@@ -162,7 +162,7 @@ Environment observed in all six run metadata: Python 3.14.4, scikit-learn 1.9.1.
 - Development: `38928ce36b1a77d4906664294f5bb8ecdc7947bb554703951ec256ce9146e7d2`
 - Folds: `7a1ee50db03be318ace0149d5f12421797845cc5c94b9f3d1cc47ed94c5e8eac`
 
-The new report generator verifies candidate counts (40/24/120/24), agreement between best search F1 and evaluation F1, five-fold summaries, and confusion totals (63,329 rows, 26,462 positives). Report data is derived from saved CSVs, not retrained or fabricated. Optional regeneration: `node tools/build_classification_figures.mjs` (Node.js 18+; not needed to view committed diagrams). Existing Python comparison utility can produce additional PNG plots: `python -m src.classification.compare_classifiers`; it does not fit or read holdout data. See [methodology and commands](classification_milestone2.md).
+The report generator recalculates population SD directly from stored fold scores (historical summary CSVs retain sample SD) and verifies candidate counts (40/24/120/24), agreement between best search F1 and evaluation F1, five-fold summaries, and confusion totals (63,329 rows, 26,462 positives). Report data is derived from saved CSVs, not retrained or fabricated. Optional regeneration: `node tools/build_classification_figures.mjs` (Node.js 18+; not needed to view committed diagrams). Existing Python comparison utility can produce additional PNG plots: `python -m src.classification.compare_classifiers`; it does not fit or read holdout data. See [methodology and commands](classification_milestone2.md).
 
 Evidence index (relative links work in the repository):
 - [RF baseline](../outputs/classification/milestone2/random_forest/baseline), [RF tuned](../outputs/classification/milestone2/random_forest/tuned)
@@ -173,4 +173,4 @@ Evidence index (relative links work in the repository):
 
 ### Remaining team actions
 
-Member 3 should confirm the candidate selection and shared test protocol, reproduce or obtain the locally saved frozen pipelines, and compare the Decision Tree alongside these models. Only then open the reserved test set using an agreed evaluation backend. Local fitted models are ignored by Git; the code and settings are committed, and the artifacts must be regenerated if absent. Do not select or tune using final test outcomes. The existing explicit final-evaluation command is available but has not been executed in this work.
+Member 3 should confirm the candidate selection and shared test protocol, reproduce or obtain the locally saved frozen pipelines, and compare the Decision Tree alongside these models. Only then open the reserved test set using an agreed evaluation backend. Local fitted models are ignored by Git; the code and settings are committed, and the artifacts must be regenerated if absent. Do not select or tune using final test outcomes. The updated explicit final-evaluation command requires a successful pinned-environment refit manifest and has not been executed. See [shared preprocessing integration](classification_preprocessing_integration.md).

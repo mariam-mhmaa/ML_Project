@@ -8,8 +8,10 @@ EXPERIMENTS=['random_forest/baseline','random_forest/tuned','logistic_regression
 
 
 def main():
-    args=options(__doc__).parse_args()
-    base=outdir(args.quick,'comparison').parent
+    parser=options(__doc__)
+    parser.add_argument("--shared-runs", action="store_true", help="Use newly rerun shared-preprocessing experiments instead of retained historical runs.")
+    args=parser.parse_args()
+    base=outdir(args.quick,'comparison').parent if args.quick or args.shared_runs else ROOT / "outputs/classification/milestone2"
     dest=base/'comparison'
     dest.mkdir(parents=True,exist_ok=True)
     paths=[base/p/'summary.csv' for p in EXPERIMENTS]
@@ -17,6 +19,14 @@ def main():
     if missing:
         raise SystemExit('Run missing experiments first:\n'+'\n'.join(missing))
     data=pd.concat([pd.read_csv(p) for p in paths],ignore_index=True)
+    for i, directory in enumerate(EXPERIMENTS):
+        fold_data = pd.read_csv(base / directory / "fold_metrics.csv")
+        if len(fold_data) != 5:
+            raise ValueError("Five recorded folds required")
+        for metric in ["accuracy","precision","recall","f1","roc_auc","average_precision"]:
+            for part in ["train","val"]:
+                key = f"{part}_{metric}"
+                data.loc[data.index[i], f"{key}_std"] = fold_data[key].std(ddof=0)
     data.to_csv(dest/'all_metrics.csv',index=False)
     cols=['experiment','val_accuracy_mean','val_precision_mean','val_recall_mean','val_f1_mean',
           'val_f1_std','val_roc_auc_mean','val_average_precision_mean','train_f1_mean','f1_gap',

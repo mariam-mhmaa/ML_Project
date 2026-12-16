@@ -19,7 +19,7 @@ from src.preprocessing.classification.preprocessing import (
     apply_missing_rules,
     build_classification_frame,
     collect_unexpected_missing_markers,
-    convert_numeric_columns,
+    prepare_training_frame,
     load_training_frame,
     strip_text_whitespace,
     validate_input_schema,
@@ -63,7 +63,7 @@ def main():
             f"See {unexpected_path}"
         )
 
-    converted = convert_numeric_columns(class_df)
+    converted = prepare_training_frame(raw_train)
 
     if len(converted) != expected_rows:
         raise ValueError("Row count changed during preparation.")
@@ -72,7 +72,10 @@ def main():
         raise ValueError("Target labels or row order changed during preparation.")
 
     CLASSIFICATION_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    converted.to_csv(CLASSIFICATION_OUTPUT, index=False)
+    export_frame = converted.copy()
+    # Keep observed counts as integer text in the inspection CSV; unknowns stay blank.
+    export_frame["Children"] = export_frame["Children"].astype("Int64")
+    export_frame.to_csv(CLASSIFICATION_OUTPUT, index=False)
 
     OUTPUTS_FOLDER.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(
@@ -82,6 +85,7 @@ def main():
 
     print(f"Prepared classification data: {CLASSIFICATION_OUTPUT}")
     print(f"Rows retained: {len(converted):,}")
+    print("Missing Children remain missing here; medians are fitted inside model pipelines.")
     print(
         f"Predictors: {len(converted.columns) - 1} | Target column: {TARGET_COLUMN}"
     )

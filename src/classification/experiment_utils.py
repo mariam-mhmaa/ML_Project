@@ -19,12 +19,14 @@ from sklearn.metrics import (accuracy_score, precision_score, recall_score, f1_s
     roc_auc_score, average_precision_score, confusion_matrix, ConfusionMatrixDisplay,
     RocCurveDisplay, PrecisionRecallDisplay)
 from sklearn.model_selection import GridSearchCV, RandomizedSearchCV
-from src.preprocessing.classification.preprocessing import PREDICTOR_COLUMNS, TARGET_COLUMN
+from src.preprocessing.classification.preprocessing import PREDICTOR_COLUMNS, TARGET_COLUMN, load_training_frame, prepare_training_frame
 from src.classification.model_pipelines import SEED, BookingCleanup
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / 'data/preprocessed/classification/train_classification.csv'
+DATA = ROOT / 'data/preprocessed/train.csv'
 OLD = ROOT / 'outputs/classification'
+EXPECTED_RAW_HASH = '9dd854e3697de114dec9de5efa98087c57665330cf4f6b6d3c54d82ef88ef0ba'
+EXPECTED_FOLD_HASH = '7a1ee50db03be318ace0149d5f12421797845cc5c94b9f3d1cc47ed94c5e8eac'
 EXPECTED_HASH = '38928ce36b1a77d4906664294f5bb8ecdc7947bb554703951ec256ce9146e7d2'
 
 
@@ -32,30 +34,49 @@ def text_hash(path):
     return hashlib.sha256(path.read_text(encoding='utf-8').encode('utf-8')).hexdigest()
 
 
+def legacy_equivalent_frame(data):
+    """Recover the prior prepared data for compatibility checking only."""
+    old = data.copy()
+    old["Children"] = old["Children"].fillna(0).astype("int64")
+    return old
+
+
+def frame_hash(data):
+    return hashlib.sha256(data.to_csv(index=False, lineterminator="\n").encode("utf-8")).hexdigest()
+
+
 def load_development():
-    """Reuse and validate exact historical row order, groups and held-out folds."""
-    if text_hash(DATA) != EXPECTED_HASH:
-        raise ValueError('Prepared training CSV differs from recorded Milestone 1 data. Coordinate with team; do not regenerate folds silently.')
-    data = pd.read_csv(DATA)
+    """Use the shared split; prove the historical data and folds are unchanged."""
+    if text_hash(DATA) != EXPECTED_RAW_HASH:
+        raise ValueError("Shared training split changed. Coordinate a new evaluation protocol.")
+    data = prepare_training_frame(load_training_frame(DATA))
     if list(data.columns) != PREDICTOR_COLUMNS + [TARGET_COLUMN] or len(data) != 63329:
-        raise ValueError('Unexpected classification training data schema or length.')
-    X, y = data[PREDICTOR_COLUMNS], data[TARGET_COLUMN].astype(int).to_numpy()
+        raise ValueError("Unexpected classification training schema or length.")
+    X = BookingCleanup().fit_transform(data[PREDICTOR_COLUMNS])
+    y = data[TARGET_COLUMN].astype(int).to_numpy()
+    legacy = legacy_equivalent_frame(X.assign(**{TARGET_COLUMN: y}))
+    if frame_hash(legacy) != EXPECTED_HASH:
+        raise ValueError("Historical prepared input cannot be reconstructed exactly.")
     if set(y) != {0, 1}:
-        raise ValueError('Expected binary labels.')
-    cleaned = BookingCleanup().fit_transform(X)
-    if not cleaned.astype(str).equals(X.astype(str)):
-        raise ValueError('New deterministic cleanup changed prepared training values.')
-    groups = data.groupby(PREDICTOR_COLUMNS, sort=False, dropna=False).ngroup().to_numpy()
-    a = pd.read_csv(OLD / 'cv_fold_assignments.csv').sort_values('row_index')
-    if not np.array_equal(a['row_index'], np.arange(len(X))) or not np.array_equal(a['group_id'], groups):
-        raise ValueError('Historical fold file does not match training rows/groups.')
-    folds = a['fold'].to_numpy()
-    if set(folds) != set(range(5)) or a.groupby('group_id')['fold'].nunique().max() != 1:
-        raise ValueError('Invalid historical fold assignments.')
+        raise ValueError("Expected binary labels.")
+    fold_path = OLD / "cv_fold_assignments.csv"
+    if text_hash(fold_path) != EXPECTED_FOLD_HASH:
+        raise ValueError("Historical fold file changed.")
+    a = pd.read_csv(fold_path).sort_values("row_index")
+    groups = legacy.groupby(PREDICTOR_COLUMNS, sort=False, dropna=False).ngroup().to_numpy()
+    if not np.array_equal(a["row_index"], np.arange(len(X))) or not np.array_equal(a["group_id"], groups):
+        raise ValueError("Historical fold file does not match historical rows/groups.")
+    folds = a["fold"].to_numpy()
+    if set(folds) != set(range(5)) or a.groupby("group_id")["fold"].nunique().max() != 1:
+        raise ValueError("Invalid historical fold assignments.")
+    # Check that new groups (including actual missing values) remain together.
+    current_groups = X.groupby(PREDICTOR_COLUMNS, sort=False, dropna=False).ngroup()
+    if pd.DataFrame({"group": current_groups, "fold": folds}).groupby("group")["fold"].nunique().max() != 1:
+        raise ValueError("New selected-input groups cross historical folds.")
     cv = [(np.flatnonzero(folds != k), np.flatnonzero(folds == k)) for k in range(5)]
     for tr, va in cv:
         if len(set(y[tr])) != 2 or len(set(y[va])) != 2:
-            raise ValueError('Both classes required in each fold.')
+            raise ValueError("Both classes required in each fold.")
     return X, y, cv, folds
 
 
@@ -67,11 +88,11 @@ def options(description):
 
 
 def outdir(quick, experiment):
-    return ROOT / 'outputs/classification' / ('milestone2_quick' if quick else 'milestone2') / experiment
+    return ROOT / 'outputs/classification' / ('milestone2_shared_quick' if quick else 'milestone2_shared') / experiment
 
 
 def artifact_dir(quick):
-    return ROOT / 'artifacts/classification' / ('milestone2_quick' if quick else 'milestone2')
+    return ROOT / 'artifacts/classification' / ('milestone2_shared_quick' if quick else 'milestone2_shared')
 
 
 def json_write(path, obj):
@@ -163,7 +184,7 @@ def evaluate_cv(est, X, y, cv, folds, folder, artifact_path, label, model_name, 
     for metric in ['accuracy','precision','recall','f1','roc_auc','average_precision']:
         for part in ['train','val']:
             summary[f'{part}_{metric}_mean']=float(per[f'{part}_{metric}'].mean())
-            summary[f'{part}_{metric}_std']=float(per[f'{part}_{metric}'].std(ddof=1))
+            summary[f'{part}_{metric}_std']=float(per[f'{part}_{metric}'].std(ddof=0))
     summary['f1_gap']=summary['train_f1_mean']-summary['val_f1_mean']
     summary.update({f'oof_{k}':v for k,v in metrics(y,preds,probs).items()})
     # Refit fixed configuration on ALL development data, never test data.
@@ -197,7 +218,7 @@ def evaluate_cv(est, X, y, cv, folds, folder, artifact_path, label, model_name, 
         commit=None
     json_write(folder/'metadata.json',dict(summary=summary,search=search_meta,model_params=fitted.named_steps['model'].get_params(),
         representation=representation,artifact=str(artifact_path.relative_to(ROOT)),source_commit=commit,
-        data_hash=text_hash(DATA) if DATA.exists() else None,fold_hash=text_hash(OLD/'cv_fold_assignments.csv') if (OLD/'cv_fold_assignments.csv').exists() else None,
+        data_hash=text_hash(DATA) if DATA.exists() else None,legacy_data_hash=EXPECTED_HASH,fold_hash=text_hash(OLD/'cv_fold_assignments.csv') if (OLD/'cv_fold_assignments.csv').exists() else None,
         source_hashes={str(p.relative_to(ROOT)):text_hash(p) for p in sorted((ROOT/'src/classification').glob('*.py'))},
         input_fields=PREDICTOR_COLUMNS,seed=SEED,python=platform.python_version(),sklearn=sklearn.__version__,pandas=pd.__version__,numpy=np.__version__,
         note='Development CV only. Tuned CV results use the same folds as selection and may be optimistic. Final test not read.'))
