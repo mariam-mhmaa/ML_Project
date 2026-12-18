@@ -20,3 +20,7 @@ artifacts/**/*.pickle
 /outputs/clustering/phase2/runs/*/*_assignments.csv
 /outputs/clustering/phase2/frozen/*.joblib
 /src/preprocessing/clustering.zip
+
+/City Hotel/
+
+/Open City Hotel.lnk
