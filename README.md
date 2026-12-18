@@ -1,58 +1,33 @@
-# City Hotel Booking ML Project
+﻿# City Hotel Booking ML Project
 
-## City Hotel application
+An end-to-end Python application for **CSE382 Introduction to Machine Learning** using the City Hotel (H2) booking dataset. It predicts room rates and cancellations, discovers booking segments, and displays the analysis and model comparisons through a local web or desktop interface.
 
-**First time on Windows?** Install 64-bit Python 3.13 with its launcher, then double-click **City Hotel - Setup (optional).cmd** in a trusted, complete Git checkout. Use a short local path such as `C:\ML_Project`. Internet is needed to install dependencies. Keep the console open while the models are prepared. This can take several minutes. A successful setup verifies a sample prediction and opens the browser.
+- **Repository:** https://github.com/mariam-mhmaa/ML_Project
+- **Previously recorded submission SHA:** `7f59ef1057e15f7c2f9349e57363f724dbcd5fe6`
+- **Dataset:** 79,330 bookings, 31 source variables, scheduled arrivals from July 2015 to August 2017. Only H2 is used; H1 is not merged into the experiments.
 
-Setup follows the existing launcher order, using the project runtime or `.venv` if present and creating `.venv` otherwise. It installs missing or mismatched requirements there, prepares missing supervised models, and restores missing or outdated clustering models. Never copy another computer's virtual environment or load untrusted model files. Use Git to clone the repository so the clustering input checksums match.
+For a new submission, replace the recorded SHA with the actual submitted source revision, obtained with `git rev-parse HEAD`. The SHA above is the value previously recorded in this repository, not a claim that it includes subsequent changes.
 
-**Already configured?** Skip setup and double-click either original launcher in the project root.
+## What is implemented
 
-| Launcher | What opens |
+| Area | Implementation |
 | --- | --- |
-| **City Hotel - Desktop.cmd** | A dedicated Microsoft Edge app window. Closing the window stops its private server when its Edge process exits. |
-| **City Hotel - Browser.cmd** | The same application in the default browser. Keep the console open during the demo. |
+| Data understanding | Dimensions, types, missing markers, duplicates, category cardinality, ranges, country-code checks, distributions, skewness and outlier investigations. |
+| Regression | ADR prediction using Ridge, Random Forest and Decision Tree, each with baseline and tuned configurations. Earlier Linear Regression and dummy references are retained. |
+| Classification | Cancellation prediction using Logistic Regression, Random Forest and Decision Tree, each with baseline and tuned configurations, plus an earlier dummy reference. |
+| Dimensionality reduction | Ridge with/without PCA; Logistic Regression with original, PCA and LDA features. Transformations are fitted inside the modeling pipelines. |
+| Clustering | K-Means, Gaussian Mixture Model (GMM) and agglomerative hierarchical clustering, with baseline/optimized comparisons, parameter searches, profiles, two-dimensional visualizations and dendrograms. |
+| Evaluation | Grouped five-fold supervised cross-validation, separate validation comparison tables, frozen configurations and completed final supervised test evaluation. |
+| Inference | Saved preprocessing/model pipelines, local artifact regeneration, reload checks and ordinary booking inputs. Application startup loads models rather than training them. |
+| Application | Dataset analysis, supervised comparisons, tuning results, clustering views and a booking form returning ADR, cancellation decision/probability, and available K-Means/GMM assignments. |
 
-Both launchers use the same local project, saved models and preprocessing. Desktop mode requires Edge and Python. Keep the launchers beside `Launch Hotel.cmd`, which selects the project Python environment. The local shortcut is optional. The checkout includes the final supervised evaluation tables in Models. The [Member 5 report](docs/Member_5_Report.pdf) summarizes the final scores, clustering comparison and demo.
+## Open the application
 
-For the TA demonstration, open **Test a booking**, choose **Load example** or enter a reservation manually, then choose **Predict booking**. No CSV is required.
+**Already configured:** double-click `City Hotel - Browser.cmd` or `City Hotel - Desktop.cmd`. Browser mode uses the default browser; desktop mode uses a dedicated Microsoft Edge app window. Both use the same backend and models.
 
-For a fresh checkout, use Python 3.13 in a virtual environment with the project data and experiment outputs available. Run from the project root.
+**First-time Windows setup:** install 64-bit Python 3.13 with the Python launcher, clone this repository, and double-click `City Hotel - Setup (optional).cmd`. Setup installs the required packages in a local environment, prepares missing supervised artifacts, restores missing/outdated clustering artifacts and opens the application. Keep its console open during setup. A short checkout path such as `C:\ML_Project` is recommended.
 
-```sh
-python -m pip install -r requirements.txt
-python prepare_gui.py
-python -m src.clustering.completion restore
-python main.py
-```
-
-The restore command recreates the approved K-Means and GMM artifacts for live booking segments. See the [three-algorithm comparison](docs/clustering/member5_comparison.md). Supervised preparation fits both prediction pipelines once and verifies that they reload. The files under `artifacts/gui` are local and excluded from Git. Only use trusted, locally generated joblib files. Later launches only need `python main.py`. Opening the HTML file directly only provides the reports.
-
-After updating experiment outputs, run `python gui/build.py` to refresh the report snapshot. Check the selected configurations and rerun preparation if the rankings change. See the [demo guide](docs/gui_discussion_guide.md) for evaluation limits and a walkthrough.
-
-- **GitHub repository:** https://github.com/mariam-mhmaa/ML_Project
-- **Last commit before this README update (Submitted commit SHA):** `7f59ef1057e15f7c2f9349e57363f724dbcd5fe6`
-
-This project uses the City Hotel booking dataset (`data/raw/H2.csv`) for the CSE382 Introduction to Machine Learning project. The dataset has 79,330 bookings and 31 columns.
-
-## Team
-
-| Team | ID | Name | Grp | Sec | Major | GitHub |
-| --- | --- | --- | --- | --- | --- | --- |
-| 63 | 23P0111 | Ainour hesham abdelkader elshamy | 1 | 2 | MCTA | [ainourelshamy37-del](https://github.com/ainourelshamy37-del) |
-| 63 | 23P0195 | Mariam Mohamed Hashem Mahmoud Ahmed Abdelrahman | 1 | 1 | MCTA | [mariam-mhmaa](https://github.com/mariam-mhmaa) |
-| 63 | 23P0229 | Nour Alaaeldin Elsayed Aly Radwan | 1 | 1 | MCTA | [RadwanNour](https://github.com/RadwanNour) |
-| 63 | 2300124 | Roaa waleed ahmed elsayed | 1 | 1 | MCTA | [roaawaleedahmed5-pixel](https://github.com/roaawaleedahmed5-pixel) |
-| 63 | 1990002 | Kareem Nasrat Abdelsattar Nazlawi | 3 | 5 | CAIE | [Vergy-7](https://github.com/Vergy-7) |
-
-## Setup
-
-Use **64-bit Python 3.13** (tested with 3.13.13). Install Python separately;
-`requirements.txt` installs the project's Python packages. Each teammate creates
-their own environment; no downloaded Python installation or environment is shared
-through Git.
-
-On Windows, from PowerShell:
+For manual setup, run from PowerShell:
 
 ```powershell
 git clone https://github.com/mariam-mhmaa/ML_Project.git
@@ -62,307 +37,286 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-If the repository is already cloned, skip the first two commands and open its root
-(the folder containing this README, `src/`, and `data/`). If the Python launcher
-is unavailable, use `python -m venv .venv` with Python 3.13 on PATH.
-If `.venv` already exists, use its interpreter directly and skip environment
-creation; the install and dependency-check commands still apply.
+Skip cloning or environment creation if already done. Select `.venv\Scripts\python.exe` in VS Code. In the commands below, `python` means this environment's interpreter; use its full relative path if the environment is not activated.
 
-On macOS/Linux, the equivalent setup is:
+Prepare the inference artifacts once, then launch:
 
-```bash
-python3.13 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m pip check
+```powershell
+python prepare_gui.py
+python -m src.clustering.completion restore
+python main.py
 ```
 
-The Windows setup is verified; macOS/Linux commands follow the same environment
-layout but have not been tested here. In VS Code, use **Python: Select Interpreter**
-and choose `.venv/Scripts/python.exe` on Windows or `.venv/bin/python` on macOS/Linux.
+`prepare_gui.py` fits the two validation-selected supervised pipelines on development data and saves them under `artifacts/gui/`. Clustering restoration rebuilds the approved pipelines and checks their assignments against the saved results. These steps can take several minutes. On later launches, only `python main.py` is needed.
 
-Run all project commands from the repository root. In the commands below,
-`python` means the environment's Python: use `.\.venv\Scripts\python.exe` on
-Windows or `.venv/bin/python` on macOS/Linux if you have not activated it.
+Open **http://127.0.0.1:8382/** if the browser does not open automatically. Keep the backend running while using the browser. In **Test a booking**, select **Load example** or enter booking fields, then select **Predict booking**. No CSV upload is needed. The form uses the dataset years 2015-2017 and requires at least one guest and one night.
 
-The requirements cover the current shared scripts, classification preparation,
-regression, and tests. They include NumPy, pandas, Matplotlib, scikit-learn, and
-joblib; pip installs their dependencies automatically. No notebook, CUDA, Codex,
-or uv installation is required to run this repository.
+The package versions are pinned in [requirements.txt](requirements.txt). The Windows application setup documents Python 3.13; the recorded final supervised evaluation used Python 3.14.0. Exact evaluation replay checks the recorded software versions, so an environment that runs the GUI is not automatically interchangeable with a historical evaluation environment. Each teammate creates their own environment and local artifacts.
 
-The tracked CSVs and country reference are included, so a fresh clone already has
-the inputs. Regression can start directly from `data/preprocessed/train.csv`;
-rerunning the shared cleaning/split scripts is optional and is not part of a normal
-regression run.
+## Dataset and preprocessing decisions
 
-## Work completed so far
+The authoritative variable definitions come from Nuno Antonio, Ana de Almeida and Luis Nunes, [Hotel booking demand datasets](https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/), *Data in Brief* 22 (2019), 41-49. The project CSV is [data/raw/H2.csv](data/raw/H2.csv); the course also provides this [H2 mirror](https://raw.githubusercontent.com/afaq-ahmad/Hotel-booking-demand-Case-Study/master/H2.csv). Source column names are preserved.
 
-The scripts below follow the order of our data analysis and preparation. Run them from the project folder.
+**ADR** means Average Daily Rate: lodging transaction value divided by staying nights. **IsCanceled** is 1 for a canceled booking and 0 otherwise. Each row represents a booking, not necessarily a unique customer.
 
-Current refactors and the proposed common preprocessing/evaluation protocol are
-tracked in [workflow decisions](docs/workflow_decisions.md). Classification now
-builds its current training view directly from the shared training split; its
-prepared CSV is optional for inspection. Child-count estimation now shares one
-training-median implementation across all three tasks. Regression/classification
-inputs were verified unchanged in all five validation folds, so their existing
-scores remain applicable. Clustering was rerun after correcting guest totals;
-previous clustering outputs were archived. See
-`outputs/preprocessing/child_imputation_impact.json` for the compatibility checks.
+The raw CSV is kept unchanged. Shared preparation produces 79,162 rows for the supervised workflow:
 
-1. **Inspect the raw data.** `src/data/explore_data.py` shows the dataset size, column names, data types, missing values, duplicate rows, and examples of the original text values. It does not change the data.
+| Issue | Implemented decision and reason |
+| --- | --- |
+| Zero recorded guests | Remove 167 rows where all three guest counts are known and total zero; the actual party composition cannot be recovered reliably. |
+| ADR = 5,400 | Remove one suspected extreme source outlier. This is a documented modeling decision, not proof of a source error; the next highest ADR is 510. Other ADR values are not automatically capped. |
+| Zero ADR | Retain otherwise eligible rows. A zero price can be legitimate or unexplained; it is not automatically invalid. |
+| Zero booked nights | Retain in the shared data and classification. Regression excludes these rows because a per-night target has an undefined denominator. |
+| Missing Children | Retain the booking and preserve the unknown count until fitting. Use the shared training-median imputer inside each task pipeline. |
+| Missing Country | Represent as `Unknown` in model preparation. Preserve literal `NA` as a valid country code. |
+| Agent/Company NULL | Treat as `NotApplicable`, following the dataset meaning, rather than as an unknown numeric quantity. These identifiers are categorical. |
+| Country aliases | Normalize `TMP` to `TLS` and `CN` to `CHN` in shared dataset preparation, using the supplied country reference. |
+| Exact duplicate rows | Retain them: anonymized rows can describe separate bookings with identical recorded fields. Keep identical complete rows together in the outer split. |
 
-   ```powershell
-   python src/data/explore_data.py
-   ```
+Detailed flags and exclusion reasons are in [outputs/data_quality/](outputs/data_quality/). A review flag is not an automatic deletion rule.
 
-2. **Check data quality.** `src/data/check_data_quality.py` checks the expected columns, missing markers, number and date rules, country codes, and unusual values such as zero guests or very high room rates. It flags records for review without changing `H2.csv`. Reports are saved in `outputs/data_quality/`.
+### How the pipelines fit together
 
-   ```powershell
-   python src/data/check_data_quality.py
-   ```
+```text
+Raw H2 -> fixed shared cleaning -> fixed train/test split
+                                      |
+                           task-specific input preparation
+                                      |
+                 training-fold imputation / encoding / scaling
+                                      |
+                        optional PCA or classification LDA
+                                      |
+                       model fitting and validation selection
+                                      |
+                   full-development fit -> frozen saved pipeline
+                                      |
+                    final test evaluation / booking inference
+```
 
-3. **Cross-check ADR.** `src/data/adr_crosschecks.py` compares zero ADR with total nights, total guests, market segment, and reservation status. It writes `outputs/data_quality/adr_zero_crosscheck.csv` and `adr_zero_case_profiles.csv`. It does not change `H2.csv`.
+Shared preparation applies fixed rules; it does not learn a median or scaler from the complete dataset. During cross-validation, every learned transformation is fitted only on that fold's training rows. Validation rows reuse it unchanged. Final supervised pipelines learn preprocessing from development rows and reuse it on test bookings and application inputs.
 
-   ```powershell
-   python src/data/adr_crosschecks.py
-   ```
+All tasks reuse `TrainingMedianImputer` from `src/preprocessing/shared.py`. A median is the middle observed value; missing Children are estimated using the applicable fitting rows, rather than globally assumed to be zero. Regression retains an additional missingness indicator. Clustering fills Children **before** deriving TotalGuests, preserving known Adults and Babies.
 
-   The current H2 report finds 1,208 zero-ADR rows: 331 also have zero nights, 137 also have zero guests, and 67 have both. These counts overlap. The article defines ADR per staying night, so zero nights accounts for why these 331 rows cannot have a normal per-night rate. Of all 542 `Complementary` bookings, 508 have zero ADR; the category suggests a zero-price booking but the article does not confirm each case. Another 327 zero-ADR rows have positive nights and guests in other market segments.
+Categorical predictors use one-hot encoding with unseen-category handling. Numeric scaling is used in regression and in the Logistic Regression/PCA/LDA classification pipelines. Classification trees keep the existing unscaled numeric representation. Clustering uses its own justified feature transformations and distances. Optional prepared task CSVs are inspection outputs; current supervised training reads the shared training split through the task preparation code.
 
-4. **Summarize and plot the data.** `src/data/statistics_plots.py` makes summary tables and charts for numeric and categorical values, skewness, and outliers. For this analysis, it removes surrounding spaces from text and, in memory, treats `NULL` in `Country` as missing. `NULL` in `Agent` and `Company` means "not applicable", so the tables report it separately from missing values. Tables are saved in `outputs/tables/` and figures in `outputs/figures/`. This analysis uses the full raw dataset, including duplicate rows.
+## Features and leakage audit
 
-   ```powershell
-   python src/data/statistics_plots.py
-   ```
+Both supervised tasks use the same 23 source predictors, with different targets:
 
-5. **Preprocess the full dataset.** `src/preprocessing/preprocessing_pipeline.py` removes the 167 bookings with zero recorded guests and the one booking with ADR 5,400. It standardizes `Country` by changing three `TMP` values to `TLS` and 569 `CN` values to `CHN`. It saves all 79,162 remaining bookings in `data/preprocessed/H2_preprocessed.csv`. The raw file is unchanged, and `outputs/data_quality/preprocessing_exclusions.csv` lists the removed raw row numbers and reasons.
+```text
+LeadTime, ArrivalDateYear, ArrivalDateMonth, ArrivalDateWeekNumber,
+ArrivalDateDayOfMonth, StaysInWeekendNights, StaysInWeekNights,
+Adults, Children, Babies, Meal, Country, MarketSegment,
+DistributionChannel, IsRepeatedGuest, PreviousCancellations,
+PreviousBookingsNotCanceled, ReservedRoomType, Agent, Company,
+CustomerType, RequiredCarParkingSpaces, TotalOfSpecialRequests
+```
 
-   ```powershell
-   python src/preprocessing/preprocessing_pipeline.py
-   ```
+The assumed prediction point is an early booking snapshot. The retained fields describe arrival/stay plans, party composition, booking arrangements, requested services and previous booking history. This assumption is limited by the source data: recorded values can reflect later amendments, and H2 does not provide event-level histories proving that every retained value was available when the reservation was created.
 
-6. **Split the preprocessed data.** `src/preprocessing/split_data.py` assigns each exact-duplicate group wholly to train or test, using one of five stratified group folds and a fixed random seed. It saves 63,329 rows in `data/preprocessed/train.csv` and 15,833 in `data/preprocessed/test.csv` (about 80% / 20%).
+Both targets are excluded from the predictor inputs. The remaining excluded fields are:
 
-   ```powershell
-   python src/preprocessing/split_data.py
-   ```
+| Field | Reason for exclusion |
+| --- | --- |
+| ReservationStatus / ReservationStatusDate | Final outcome and its date can reveal the answer. |
+| AssignedRoomType | Ultimate room assignment may occur after the assumed prediction point. |
+| BookingChanges | Accumulates amendments through check-in or cancellation. |
+| DaysInWaitingList | Completed waiting duration is not known at booking creation. |
+| DepositType | Payment-derived information has timing and ADR-related proxy risks. |
 
-7. **Audit the split.** `src/preprocessing/audit_split.py` checks that all preprocessed rows appear in exactly one split and that no exact row appears in both. It compares numeric values and category percentages. Reports are in `outputs/tables/13_split_integrity.csv`, `14_split_numeric_comparison.csv`, and `15_split_category_comparison.csv`.
+Clustering has a separate allowlist. Its final optimized K-Means uses lead time, total nights, total guests, special requests and weekend share; optimized GMM uses lead time and total nights. The hierarchy uses the five-feature booking representation. ADR, IsCanceled and final reservation outcomes do not determine clustering features or parameter selection. The complete descriptive clustering cohort restores the ADR-5,400 record because price is outside its eligibility rules.
 
-   ```powershell
-   python src/preprocessing/audit_split.py
-   ```
+**Important limits:** the outer split groups complete rows, while supervised CV groups selected predictor patterns. Consequently, selected inputs can still match across the train/test boundary after excluded columns are removed. The split is preserved for comparability; the results do not establish performance for unseen customers or future time periods. Full-data EDA and the documented extreme-ADR exclusion also preceded splitting. Shared country aliases are applied during dataset preparation and in classification input cleanup; regression input cleanup does not independently apply these aliases, so use canonical country codes for inference. See the task notes and [workflow decisions](docs/workflow_decisions.md) for the detailed assumptions and remaining consistency work.
 
-8. **Prepare classification training data for inspection (Milestone 1 preparation).** `src/preprocessing/classification/prepare_classification_data.py` builds a cleaned training dataset for cancellation classification from `data/preprocessed/train.csv`, with booking-time-oriented feature exclusions and shared missing-value rules. `src/classification/audit_training_data.py` writes focused audit tables to `outputs/classification/`.
+## Evaluation and current results
 
-   ```powershell
-   python src/preprocessing/classification/prepare_classification_data.py
-   python src/classification/audit_training_data.py
-   ```
+### Experimental protocol
 
-   Details and assumptions are documented in `docs/classification_milestone1.md`.
+- The fixed supervised split contains **63,329 development rows** and **15,833 test rows**, approximately 80/20, with seed 42 and cancellation-stratified complete-row groups.
+- Classification uses all development/test rows. Regression uses **63,125 development** and **15,773 test** rows after excluding zero-night bookings.
+- Model selection uses five-fold grouped CV on development data: stratified grouped folds for classification and grouped folds for regression. Matching selected inputs stay in one fold.
+- All three supervised families per task have baseline and tuned results. Searches store their parameter spaces, best settings, timing and scores. Random Forest supplies the required ensemble model.
+- Select regression by **lowest mean CV RMSE** and classification by **highest mean cancellation-class F1**. F1 balances precision and recall for class 1. Classification uses `estimator.predict()` with no test-driven threshold adjustment.
+- CV summaries use fold means and population standard deviations (`ddof=0`). Pooled out-of-fold diagnostics are labeled separately. Tuning scores are selection results, not an independent performance estimate.
+- Freeze configurations and the selected models before final test evaluation. Test results are completed and saved; they do not change the validation-selected winner. Do not retune using them.
 
-9. **Run the untuned classification baseline (Milestone 1).** `src/classification/run_milestone1_baseline.py` runs grouped stratified 5-fold cross-validation on the current task view of shared `train.csv` using a fold-local preprocessing + `RandomForestClassifier(random_state=42, n_jobs=-1)` pipeline and a `DummyClassifier(strategy="prior")` reference. It saves fold assignments, out-of-fold predictions, metrics, plots, reproducibility metadata, and a full-training fitted pipeline artifact.
+### Regression
 
-   ```powershell
-   python src/classification/run_milestone1_baseline.py
-   ```
+Lower MAE/RMSE is better; higher R2 is better. RMSE gives larger prediction errors more weight. Values below are rounded from the saved comparison/test CSVs.
 
-   Results, interpretation, limitations, and remaining Milestone 2 work are documented in `docs/classification_milestone1.md`.
+| Configuration | Mean CV RMSE | Test RMSE | Test MAE | Test R2 |
+| --- | ---: | ---: | ---: | ---: |
+| Ridge baseline | 21.055 | 21.158 | 14.652 | 0.704 |
+| Ridge tuned | 21.055 | 21.158 | 14.652 | 0.704 |
+| Random Forest baseline | 16.030 | 15.546 | 8.219 | 0.840 |
+| **Random Forest tuned (selected)** | **15.003** | **14.709** | **8.052** | **0.857** |
+| Decision Tree baseline | 21.968 | 20.280 | 9.603 | 0.728 |
+| Decision Tree tuned | 19.689 | 19.436 | 11.035 | 0.750 |
+| Ridge + PCA | 21.324 | 21.401 | 14.866 | 0.697 |
 
-10. **Prepare, audit, and run the regression Milestone 1 baseline.** Regression
-   starts from shared `train.csv`, excludes zero-night bookings only in its own
-   view, and retains positive-night zero-rate bookings. The untuned Linear
-   Regression and mean-dummy comparison uses grouped five-fold cross-validation
-   with imputation, encoding, and scaling fitted separately inside each fold.
+Ridge tuning retained alpha 1, so its baseline and tuned results coincide. Tree tuning improved RMSE while increasing MAE, illustrating why the selection metric is stated in advance. [All regression test metrics](outputs/evaluation/supervised/regression/test_results.csv), including MSE, are retained alongside predictions, exclusions and figures.
 
-   ```powershell
-   python src/preprocessing/regression/prepare_regression_data.py
-   python src/regression/audit_training_data.py
-   python src/regression/train_baseline.py --save-artifact
-   python -m unittest discover -s tests -v
-   ```
+### Classification
 
-   On 63,125 eligible training rows, pooled out-of-fold MAE / RMSE / R2 are
-   **14.563 / 21.105 / 0.702** for Linear Regression versus
-   **29.260 / 38.657 / approximately 0** for the dummy. These are preliminary
-   validation results, not final test results. Tables and figures are in
-   `outputs/regression/`; the optional local fitted pipeline is in
-   `artifacts/regression/`. The regression scripts never open `test.csv`.
+Higher F1, accuracy and ROC-AUC are better. ROC-AUC measures discrimination across decision thresholds. Precision, recall, Average Precision and confusion matrices are also saved.
 
-   See [the regression note](docs/regression_milestone1.md) for the feature list,
-   prediction-time assumptions, quality decisions, leakage audit, results, and
-   remaining plan.
+| Configuration | Mean CV F1 | Test F1 | Test accuracy | Test ROC-AUC |
+| --- | ---: | ---: | ---: | ---: |
+| Random Forest baseline | 0.805 | 0.805 | 0.848 | 0.920 |
+| **Random Forest tuned (selected)** | **0.819** | **0.817** | **0.851** | **0.934** |
+| Logistic Regression baseline | 0.761 | 0.756 | 0.806 | 0.888 |
+| Logistic Regression tuned | 0.774 | 0.760 | 0.795 | 0.886 |
+| Decision Tree baseline | 0.769 | 0.777 | 0.818 | 0.816 |
+| Decision Tree tuned | 0.796 | 0.794 | 0.821 | 0.903 |
+| Logistic Regression + PCA | 0.773 | 0.759 | 0.794 | 0.886 |
+| Logistic Regression + LDA | 0.770 | 0.757 | 0.788 | 0.881 |
 
-11. **Run the clustering Milestone 1 baseline.** The training-only K-Means
-   workflow derives eight booking-behaviour features, performs median imputation,
-   skew reduction, and scaling in one reproducible pipeline, and writes the
-   Silhouette Score, Davies-Bouldin Index, assignments, sizes, profiles, leakage
-   audit, heatmap, and metadata to `outputs/clustering/`.
+[All classification test metrics and confusion counts](outputs/evaluation/supervised/classification/test_results.csv) are available. A prediction probability is an estimate for one booking, not the model's accuracy.
 
-   ```powershell
-   python src/clustering/run_milestone1_baseline.py
-   python -m unittest discover -s tests -v
-   ```
+### PCA and LDA
 
-   The baseline uses all 63,329 training rows and never opens `test.csv`. Its
-   Silhouette Score is **0.2122** on a fixed 10,000-row sample and its
-   Davies-Bouldin Index is **1.3107**. See
-   [Member 5 clustering explanation](docs/clustering_milestone1_explanation.md)
-   for feature justification, parameter choices, full leakage audit, cluster
-   profiles, limitations, and the Milestone 2 experiment plan.
+PCA combines encoded inputs into fewer numerical components while preserving variation. Ridge retains 200 components, about 99.8% of fitting variance; Logistic Regression retains 200 components from 605 encoded features, about 99.79%. The original/PCA comparisons above did not favor PCA for the selected predictive metric. LDA uses cancellation labels to find a separating projection and retains one component for the binary task. Both reductions are fitted within the training pipeline, including during CV. Explained-variance tables and plots are stored with the respective experiments. Two-dimensional cluster projections are visual aids and are distinct from these supervised reduction experiments.
 
-12. **Run Ridge and Random Forest regression with tuning and PCA (Milestone 2).**
-   `src/regression/ridge_random_forest.py` runs baseline and tuned Ridge, Ridge
-   on PCA features, and baseline and tuned Random Forest. It uses the same rows,
-   pipeline and grouped five folds as the regression Milestone 1 baseline, and
-   `GridSearchCV` picks the settings with the lowest mean CV RMSE.
+### Clustering
 
-   ```powershell
-   python src/regression/ridge_random_forest.py
-   ```
+The complete descriptive analysis covers **79,163 eligible bookings**: raw H2 minus the 167 zero-guest records. Development preprocessing is learned on 44,329 fitting bookings, and selection uses 9,499 validation bookings. Final cluster estimators describe the full eligible cohort after selection; these full-cohort scores are **in-sample descriptive results**, not independent test performance.
 
-   Mean CV RMSE / R2 are **21.05 / 0.703** for Ridge (tuning kept the default
-   alpha 1), **21.32 / 0.696** for Ridge + PCA (200 components, 99.8% of the
-   variance), and **15.00 / 0.849** for the tuned Random Forest (16.03 / 0.828
-   untuned). The run takes about 40 minutes. Tables and figures are in
-   `outputs/regression/ridge_rf/`, and the three tuned pipelines are saved
-   locally in `artifacts/regression/`. The script never opens `test.csv`. See
-   [the Milestone 2 regression note](docs/regression_milestone2.md) for search
-   spaces, results, the PCA comparison and interpretation.
+| Algorithm | Baseline | Optimized configuration | Interpretation |
+| --- | --- | --- | --- |
+| K-Means | Four clusters in the earlier mixed representation | Four clusters using five numerical booking features | Longer stays with requests, larger parties, short-notice stays, and advance bookings with few requests. |
+| GMM | Four diagonal components on numerical features | Two diagonal components using transformed lead time and nights | Advance-arrival and near-arrival patterns, with soft membership probabilities. |
+| Hierarchical | Ward linkage, four groups | Average linkage, two groups | A smaller larger-party segment and a broad main group. |
 
-## Complete City Hotel clustering
+The hierarchy fits a reproducible **5,000-booking sample**; other records receive nearest-centroid assignments. It is not presented as a full 79,163-row agglomerative fit. Comparisons use matched evaluation rows and shared behavioral/mixed representations, with Silhouette (higher is better), Davies-Bouldin (lower is better), cluster sizes, stability, runtime and interpretability. Outcomes are not used to tune clusters. Parameter ledgers, original-unit profiles, PCA views and dendrograms are included in the [combined clustering comparison](docs/clustering/member5_comparison.md) and [comparison CSV](outputs/clustering/member5/comparison.csv). See also the [clustering methodology](docs/clustering/report.md) and [offline explorer](outputs/clustering/completion/index.html).
 
-Open the [offline cluster explorer](outputs/clustering/completion/index.html) for
-named segments, original-unit booking profiles, baseline comparisons and the
-full eligible H2 segmentation. The [completion report](docs/clustering/report.md)
-documents development and results. The [earlier review benchmark](https://github.com/mariam-mhmaa/ML_Project/blob/64613329d2471e3e773d586559bde2753675dea7/docs/clustering/final_report.md)
-preserves its original independent test results.
+## Repository structure
+
+```text
+ML_Project/
+  README.md, requirements.txt       Setup, methodology and pinned dependencies
+  main.py                          FastAPI backend and local application startup
+  prepare_gui.py                   Fit/save the selected supervised demo pipelines
+  City Hotel - *.cmd               Windows setup/browser/desktop launchers
+  data/
+    raw/                           Original H2.csv
+    reference/                     Country-code reference and notes
+    preprocessed/                  Shared cleaned data and fixed train/test CSVs
+  src/
+    data/                          Exploration, quality checks and EDA
+    preprocessing/                 Shared rules plus task-specific pipeline builders
+    regression/                    Regression experiments and comparisons
+    classification/                Classification experiments, reductions and audits
+    clustering/                    Searches, full-cohort analysis and assignment tools
+    evaluation/                    Supervised freezing and final test evaluation
+  gui/                             Web interface and generated report snapshots
+  desktop/                         Dedicated Windows application launcher
+  tools/                           Optional environment/application setup helpers
+  artifacts/                       Local fitted pipelines and available metadata
+  outputs/
+    data_quality/, tables/, figures/ Shared analysis and audits
+    regression/, classification/   Experiment-specific results and search records
+    supervised_comparison/         Unified development-validation comparisons
+    evaluation/supervised/         Freeze manifests and final supervised test results
+    clustering/                    Clustering comparisons, profiles and explorer
+  docs/                            Methodology, experiment notes and reports
+  tests/                           Input, pipeline, evaluation and integration checks
+```
+
+Historical folder/file names are retained for compatibility. They do not indicate that the current project is divided by development stage or contributor.
+
+## Reproduction commands
+
+Run from the repository root. Normal application use needs only the setup/launch steps above. The following commands regenerate analysis or experiments; they can overwrite generated outputs and are not required each time the GUI opens.
+
+### Inspect and prepare data
+
+```powershell
+python src/data/explore_data.py
+python src/data/check_data_quality.py
+python src/data/adr_crosschecks.py
+python src/data/statistics_plots.py
+python src/preprocessing/preprocessing_pipeline.py
+python src/preprocessing/split_data.py
+python src/preprocessing/audit_split.py
+```
+
+The cleaned CSVs and fixed split are already included. Do not edit them manually or regenerate a different split while comparing existing results. Prepared task CSVs can optionally be generated with `python -m src.preprocessing.regression.prepare_regression_data` and `python -m src.preprocessing.classification.prepare_classification_data`.
+
+### Train and tune supervised experiments
+
+```powershell
+python -m src.regression.ridge_random_forest
+python -m src.regression.train_decision_tree --jobs 2
+python -m src.classification.tune_random_forest --jobs 2
+python -m src.classification.train_logistic_regression
+python -m src.classification.compare_pca_lda
+python -m src.classification.train_decision_tree --jobs 2
+```
+
+These development experiments fit models and may take substantial time. They do not perform final test evaluation. Search spaces and best parameters are recorded in the experiment outputs and linked task notes.
+
+### Generate comparison figures and refresh the interface
+
+```powershell
+python -m src.regression.compare_all_regression
+python -m src.classification.compare_all_classification
+python gui/build.py
+```
+
+The first two commands summarize saved CV results into `outputs/supervised_comparison/`; they do not retrain models. The builder refreshes the GUI's report snapshot. If validation rankings change in a new experiment, review selection and regenerate the demo artifacts with `python prepare_gui.py` before restarting.
+
+### Frozen supervised evaluation
+
+The existing test tables are published results. [Freeze/evaluation commands](docs/frozen_supervised_commands.md) document the full protocol. For a new experimental run, the sequence is:
+
+```powershell
+python -m src.evaluation.freeze_models --jobs 2
+python -m src.evaluation.evaluate_all_classification
+python -m src.evaluation.evaluate_all_regression
+```
+
+Freezing registers eight classification and seven regression configurations, reuses verified artifacts or fits missing fixed configurations on development data, and writes both manifests. Review the manifests before running the evaluation commands. Evaluation loads saved pipelines without training.
+
+**The final checkout already contains evaluation outputs.** Its guards deliberately block creating/replacing a freeze after final evaluation has started; the sequence above is not the normal artifact-setup route for this checkout. Use `prepare_gui.py` and clustering `restore` for a teammate's local demo. Do not remove the published evaluation records merely to bypass the guards. Replaying the historical frozen evaluation requires the exact recorded environment, artifacts, sources and manifests; `--repeat` permits only an unchanged evaluation. A new development experiment should use a separate working copy and an explicitly revised result protocol.
+
+### Clustering and checks
 
 ```powershell
 python -m src.clustering.completion restore
 python -m src.clustering.completion assign --algorithm gmm --input outputs/clustering/completion/demo_bookings.csv
 python -m src.clustering.completion_dashboard
+python -m unittest discover -s tests -v
 ```
 
-The restoration command regenerates the fitted artifacts and checks all saved
-assignments. The assignment command loads those artifacts. Package the course
-ZIP from a Git checkout so `.gitattributes` preserves frozen byte fingerprints.
-Keep serialized pipelines local for the discussion.
+For deliberate experiment reproduction, `python -m src.clustering.completion_study screen` reruns the K-Means/GMM development search, and `python -m src.clustering.member5_compare` reruns the hierarchical search and combined comparison. Follow the [clustering methodology](docs/clustering/report.md) for stability, freeze and full-cohort stages; restoration is the intended route for ordinary local inference. Some checks require regenerated local artifacts. These commands are provided for reproduction; this README edit does not imply a fresh test run.
 
-## Task folder convention
+## Documentation and deliverables
 
-| Content | Location |
+| Topic | Where to find it |
 | --- | --- |
-| Shared cleaning and split | `src/preprocessing/`, `data/preprocessed/` |
-| Regression-specific preparation | `src/preprocessing/regression/` |
-| Optional reproducible regression data | `data/preprocessed/regression/` |
-| Regression audits and experiments | `src/regression/` |
-| Regression tables and figures | `outputs/regression/` |
-| Fitted regression pipelines | `artifacts/regression/` |
-| Clustering baseline and audits | `src/clustering/`, `src/preprocessing/clustering/` |
-| Clustering tables and figures | `outputs/clustering/` |
-| Derived features reused across tasks, if needed | `src/features/` |
+| Regression preparation and assumptions | [Input contract and leakage decisions](docs/regression_milestone1.md) |
+| Ridge, Random Forest and PCA | [Experiments and tuning](docs/regression_milestone2.md) |
+| Decision Trees | [Regression](docs/decision_tree_regression.md), [classification](docs/decision_tree_classification.md) |
+| Classification methodology and results | [Experiments](docs/classification_milestone2.md), [results](docs/classification_milestone2_results.md), [pipeline integration](docs/classification_preprocessing_integration.md) |
+| Validation comparison reproduction | [Comparison commands](docs/supervised_comparison_commands.md) |
+| Artifact provenance and final evaluation | [Freeze/evaluation guide](docs/frozen_supervised_commands.md), [saved manifests and test outputs](outputs/evaluation/supervised/) |
+| Clustering methods and interpretation | [Methodology](docs/clustering/report.md), [three-algorithm comparison](docs/clustering/member5_comparison.md) |
+| Application walkthrough | [Demo guide](docs/gui_discussion_guide.md) |
+| Supporting report files | [Classification report](docs/member2_final_report.md), [application and combined-results report](docs/Member_5_Report.pdf) |
+| Shared decisions and follow-up items | [Workflow decisions](docs/workflow_decisions.md) |
 
-Classification and clustering follow the same task-folder pattern. Do not edit
-shared CSVs by hand or refit learned preprocessing on test data.
+Some supporting notes preserve earlier progress statements. The completed test CSVs and their evaluation metadata are the source for the final supervised numbers shown here. The README is an entry point; the required project report must also cover the complete leakage audit, experiments, tuning, clustering interpretation and model selection.
 
-## Documentation
+For the submitted ZIP, include source, configurations, this README, requirements, reports, result tables/figures and useful metadata. **Exclude trained model and fitted preprocessing/pipeline files** (`.joblib`, `.pkl`, `.pickle`), local environments, caches and `.git/`. These fitted files must still be generated and available locally for the live discussion. JSON metadata/receipts are not trained pipelines and can be submitted; the current ignore rules also omit the entire local `artifacts/clustering/` directory. `.gitignore` does not filter a manually created ZIP, so check its contents separately. Prefer a Git checkout that preserves the `.gitattributes` line endings used by fingerprint checks.
 
-- **This README** is the team entry point: setup, shared workflow, task commands,
-  folder conventions, and current status.
-- [Regression Milestone 1](docs/regression_milestone1.md) contains the regression
-  feature decisions, leakage audit, experiment protocol, results, and remaining plan.
-- [Regression Milestone 2](docs/regression_milestone2.md) covers the Ridge and
-  Random Forest experiments, their tuning, the PCA comparison and the saved pipelines.
-- [Classification Milestone 1](docs/classification_milestone1.md) documents that
-  task's current preparation and assumptions.
-- [Member 5 Clustering Milestone 1](docs/clustering_milestone1_explanation.md)
-  documents the segmentation purpose, selected attributes, leakage audit,
-  baseline results, profiles, and later experiment plan.
-- [Milestone 1 submission checklist](docs/milestone1_submission_checklist.md)
-  gives the report assembly order, fresh-setup commands, and ZIP exclusions.
-- [Regression artifacts](artifacts/regression/README.md) explains the generated
-  pipeline and how to recreate it locally.
+## Team and contributions
 
-Local `.venv/`, `.python-runtime/`, and `.codex-task-cache/` folders are development
-tools, not project deliverables. They are ignored by Git and are not required in a
-fresh clone. Do not force-add them. Keep source, requirements, task notes, result
-tables, figures, and metadata in the repository. Also exclude local environments,
-caches, `.git/`, and fitted pipelines when creating a submission ZIP manually.
+**Team 63.** Contributions are summarized by implemented area; the GitHub history records the individual changes. Each person uses their own account and should be able to explain the complete system.
 
-## Preprocessing decisions
-
-Here, **remove** means leave a row out of the preprocessed dataset. **Flag** means keep it for review without changing its value. `outputs/data_quality/flagged_values.csv` lists the original raw row numbers with quality flags. Its counts include rows later removed by the pipeline.
-
-| Decision | Condition | Original rows | Rows after preprocessing | Reason |
-| --- | --- | ---: | ---: | --- |
-| Remove | Total guests = 0 | 167 | 0 | The actual guest count cannot be inferred; 144 are marked `Check-Out`. |
-| Remove | ADR = 5,400 | 1 | 0 | Suspected source outlier; the next highest ADR is 510. |
-| Flag | Total nights = 0 | 331 | 264 | All have ADR = 0; 308 are marked `Check-Out` on their arrival date. Same-day use is possible but unconfirmed. |
-| Flag | ADR = 0, positive nights and guests, `Complementary` | 480 | 480 | A free booking is plausible, but not confirmed for each row. |
-| Flag | ADR = 0, positive nights and guests, other segment | 327 | 327 | The zero rate remains unexplained. |
-| Flag | Missing `Children` | 4 | 4 | The guest count is incomplete, not proven to be zero. |
-| Flag | Missing `Country` | 24 | 16 | Eight also had zero guests and were removed; handle the remaining missing values later. |
-| Map | Historical country code `TMP` | 3 | 0 | Replace with `TLS` for Timor-Leste; all three rows stay. |
-| Map | Two-letter country code `CN` | 569 | 0 | Replace with `CHN` so all 1,434 China bookings share one code. |
-
-The two removal rules exclude **168 distinct bookings**. The 67 bookings with both zero guests and zero nights are removed under the zero-guest rule. The remaining zero-ADR bookings are 264 zero-night rows, 480 `Complementary` rows, and 327 rows in other market segments. Exact duplicate rows are kept and grouped together when splitting.
-
-## Split assumptions and limitations
-
-The [dataset article](https://repositorio.iscte-iul.pt/bitstream/10071/16929/1/Hotelbookingdemanddatasets.pdf) says each row represents a booking and that identifying information was removed. It does not say identical rows are errors. We therefore keep them because separate bookings may have the same recorded values. Keeping each exact-duplicate group on one side of the split prevents an identical full row from appearing in both training and test files. The `TMP` to `TLS` mapping follows the [ISO country-code change notice](https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/newsletter_v-5_east_timor.pdf). The [UN country-code table](https://unstats.un.org/unsd/methodology/m49/overview/) lists `CN` and `CHN` as the two-letter and three-letter codes for China.
-
-The split audit confirms that all **79,162 preprocessed rows** are retained, no exact row crosses the split, and both sets have a 41.8% cancellation rate. ADR medians are 99.25 (train) and 100 (test); both 95th percentiles are 175.5. The largest main market-segment difference is 1.6 percentage points for `Offline TA/TO`. We keep this fixed split for modeling.
-
-Grouping by exact full rows prevents exact matches across the split; it does not establish whether two matching rows are actually the same booking.
-
-The shared pipeline only applies the agreed removal and country-code rules. Each
-task handles its own remaining missing values, quality decisions, encoding, and
-scaling. Regression now implements these steps and an untuned baseline with grouped
-five-fold cross-validation on `train.csv`. Its booking-creation scenario relies on
-unverified snapshot assumptions documented in the regression note. The existing
-outer split groups complete rows, so selected model inputs may still match across
-the holdout boundary after columns are removed. `test.csv` remains reserved for
-final model evaluation; the earlier shared split audit inspected its integrity and
-distributions but did not train or select a regression model.
-
-## Milestone 1 submission handoff
-
-The specification requires initial regression, classification, and clustering
-experiments now.
-
-Completed classification work:
-
-- classification preparation and audit on training data;
-- untuned `RandomForestClassifier(random_state=42, n_jobs=-1)` baseline plus
-  `DummyClassifier(strategy="prior")` reference;
-- grouped stratified five-fold cross-validation with fold-local preprocessing;
-- saved training/validation metrics, out-of-fold predictions, plots, and
-  experiment metadata under `outputs/classification/`;
-- code path to fit, save, and reload-verify a local full-training pipeline
-  artifact.
-
-Remaining team work:
-
-- combined team progress report with member names, GitHub accounts, and
-  contribution summary;
-- Milestone 2 final test-set evaluation using frozen workflows (no test-driven
-  tuning).
-
-After committing the final submission version, record its actual SHA in the
-submission copy of the README (obtain it with `git rev-parse HEAD`). Exclude local
-Python/environment/cache folders and serialized fitted pipelines from the submission ZIP. Include source,
-regeneration commands, task notes, result tables, figures, and metadata. Fitted
-artifacts remain available locally for later development and the final discussion.
-
-## Milestone 2 — Member 2 classification
-
-Six classification configurations are trained, validated and refitted: RF baseline/tuned, LR baseline/tuned, LR + PCA and LR + LDA. The final five-fold validation F1 is **0.818559** for tuned RF, the best Member 2 candidate. All 26 unit tests passed; all six fitted pipelines passed reload checks. The reserved test remains unevaluated pending coordinated team selection.
-
-- [Methodology and reproduction](docs/classification_milestone2.md)
-- [Results, comparison diagrams and findings](docs/classification_milestone2_results.md)
-- [Discussion guide](docs/classification_discussion_guide.md)
-- [Verified final fold scores, timing and reload status](outputs/classification/milestone2/comparison/verified_refit_metrics.csv)
-- [Refit manifest and technical audit](docs/classification_preprocessing_integration.md)
-
-Local artifacts are excluded from Git. If regeneration is necessary, run `python -m src.classification.refit_frozen --jobs 4` in the pinned environment. This replays the six fixed configurations and recreates the full-development pipelines without repeating the hyperparameter search or reading the reserved test set.
+| Name | Student ID | GitHub | Main implemented contributions |
+| --- | --- | --- | --- |
+| Ainour Hesham Abdelkader Elshamy | 23P0111 | [ainourelshamy37-del](https://github.com/ainourelshamy37-del) | Initial regression reference; K-Means/GMM development, clustering pipelines, full-cohort analysis and integration. |
+| Mariam Mohamed Hashem Mahmoud Ahmed Abdelrahman | 23P0195 | [mariam-mhmaa](https://github.com/mariam-mhmaa) | Shared data preparation, Decision Tree regression/classification, unified supervised comparisons, freezing and final evaluation. |
+| Nour Alaaeldin Elsayed Aly Radwan | 23P0229 | [RadwanNour](https://github.com/RadwanNour) | Hierarchical clustering, common clustering comparisons, GUI/desktop integration and optional application setup. |
+| Roaa Waleed Ahmed Elsayed | 2300124 | [roaawaleedahmed5-pixel](https://github.com/roaawaleedahmed5-pixel) | Classification preparation, Random Forest/Logistic Regression tuning, PCA/LDA and classification pipeline verification. |
+| Kareem Nasrat Abdelsattar Nazlawi | 1990002 | [Vergy-7](https://github.com/Vergy-7) | Ridge and Random Forest regression, hyperparameter tuning and regression PCA comparisons. |
