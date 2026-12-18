@@ -1,0 +1,56 @@
+{
+  "MarketSegment": {
+    "fitting_counts": {
+      "Online TA": 497,
+      "Offline TA/TO": 210,
+      "Groups": 178,
+      "Direct": 64,
+      "Corporate": 38,
+      "Complementary": 9,
+      "Aviation": 4
+    },
+    "rare_levels": [],
+    "missing_rows": 0,
+    "unseen_rows": 0,
+    "fitted_rare_rows": 0
+  },
+  "CustomerType": {
+    "fitting_counts": {
+      "Transient": 717,
+      "Transient-Party": 252,
+      "Contract": 27,
+      "Group": 4
+    },
+    "rare_levels": [],
+    "missing_rows": 0,
+    "unseen_rows": 0,
+    "fitted_rare_rows": 0
+  },
+  "Meal": {
+    "fitting_counts": {
+      "BB": 769,
+      "SC": 141,
+      "HB": 89,
+      "FB": 1
+    },
+    "rare_levels": [],
+    "missing_rows": 0,
+    "unseen_rows": 0,
+    "fitted_rare_rows": 0
+  },
+  "ReservedRoomType": {
+    "fitting_counts": {
+      "A": 812,
+      "D": 133,
+      "F": 22,
+      "E": 17,
+      "B": 9,
+      "G": 6,
+      "C": 1
+    },
+    "rare_levels": [],
+    "missing_rows": 0,
+    "unseen_rows": 0,
+    "fitted_rare_rows": 0
+  }
+}

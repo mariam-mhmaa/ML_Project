@@ -1,0 +1,10 @@
+{
+  "optimized": {
+    "kmeans": "kmeans-compact-4-lloyd-10",
+    "gmm": "gmm-timing-2-diag-0.005-3"
+  },
+  "rationale": {
+    "kmeans": "The five-input four-cluster model is stable across seeds and whole-group samples and distinguishes large parties, advance bookings without requests, advance bookings with requests, and short-lead short stays. The bounded three-cluster alternative has stronger scores in both new scoring geometries and loses the distinct larger-party segment. The benchmark eight-cluster version has stronger mixed-reference scores and negative behavioural Silhouette. Use categories for interpretation after fitting.",
+    "gmm": "The two-component diagonal log lead-time and stay-duration model is parsimonious, documents graded membership in a short-notice segment and improves separation over the numerical baseline in both common views. The full covariance alternative improves BIC within the same two inputs and weakens both shared geometric scores with similar stability. Five-PC tied mixtures add detail and the tested three-component fit is less repeatable under group subsampling. Keep the nine-PC benchmark as evidence of the alternative market-led interpretation."
+  }
+}

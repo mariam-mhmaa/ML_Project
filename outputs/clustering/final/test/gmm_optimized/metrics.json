@@ -1,0 +1,145 @@
+{
+  "id": "gmm-pca90-3-tied-0.005-4",
+  "rows": 9501,
+  "panel": {
+    "method": "uniform_without_replacement",
+    "seed": 42,
+    "requested": 3000,
+    "rows": 3000,
+    "parent_rows": 9501,
+    "parent_ordered_ids_sha256": "88c81c74437b33ab786542118cbb026732f04388d2ae3dd1613e7b0fa25c29c0",
+    "ordered_ids_sha256": "d2cc7edb4a26cafdd5d149b2d2bb2a975e860410c36f8962bbb3f5d0ee98478f"
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 4020,
+      "share": 0.42311335648879067
+    },
+    {
+      "cluster": 1,
+      "count": 4732,
+      "share": 0.4980528365435217
+    },
+    {
+      "cluster": 2,
+      "count": 749,
+      "share": 0.07883380696768762
+    }
+  ],
+  "metrics": {
+    "primary": {
+      "silhouette": 0.1925425051836284,
+      "davies_bouldin": 2.5402471148885066,
+      "calinski_harabasz": 1160.2115493170859
+    },
+    "no_history": {
+      "silhouette": 0.20345011509633454,
+      "davies_bouldin": 2.264128970168922,
+      "calinski_harabasz": 1336.1530908174793
+    },
+    "native": {
+      "silhouette": 0.13894883305814956,
+      "davies_bouldin": 2.002975721462167,
+      "calinski_harabasz": 1234.5403792603568
+    }
+  },
+  "details": {
+    "iterations": 15,
+    "converged": true,
+    "bic": 693674.1222671595,
+    "aic": 693030.3670838241,
+    "fit_log_likelihood": -7.81522668099691,
+    "evaluation_log_likelihood": -7.829422286785468,
+    "mean_max_probability": 0.9815847441001558,
+    "uncertain_share": 0.03557520261025155,
+    "mean_entropy": 0.04214040910179051,
+    "min_weight": 0.08739785906147918,
+    "uncertainty": {
+      "mean_max_probability": 0.9815847441001558,
+      "mean_normalized_entropy": 0.04214040910179051,
+      "share_max_probability_below_0_8": 0.03557520261025155,
+      "effective_component_membership": {
+        "0": 4006.89507435674,
+        "1": 4732.000000017562,
+        "2": 762.1049256256982
+      }
+    },
+    "inference_seconds": 0.0025427000073250383
+  },
+  "collisions": 323,
+  "sensitivity": {
+    "metrics": {
+      "silhouette": 0.20702450092085178,
+      "davies_bouldin": 2.4052714387129357,
+      "calinski_harabasz": 1240.692603815805
+    },
+    "panel": {
+      "method": "uniform_without_replacement",
+      "seed": 42,
+      "requested": 3000,
+      "rows": 3000,
+      "parent_rows": 9178,
+      "parent_ordered_ids_sha256": "bd93cf3a6a1383d45913db32054901f3f4a4829dd37c19943c88ba98ea86d1b9",
+      "ordered_ids_sha256": "12025c309f46ce34e03fa6b546f319b0d6d6a260d58d7084a2ac47908e332320"
+    },
+    "rows": 9178
+  },
+  "categories": {
+    "MarketSegment": {
+      "fitting_counts": {
+        "Online TA": 21634,
+        "Offline TA/TO": 9126,
+        "Groups": 7856,
+        "Direct": 3536,
+        "Corporate": 1744,
+        "Complementary": 297,
+        "Aviation": 134,
+        "Undefined": 2
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "CustomerType": {
+      "fitting_counts": {
+        "Transient": 33037,
+        "Transient-Party": 9786,
+        "Contract": 1337,
+        "Group": 169
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "Meal": {
+      "fitting_counts": {
+        "BB": 35096,
+        "SC": 5974,
+        "HB": 3218,
+        "FB": 41
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "ReservedRoomType": {
+      "fitting_counts": {
+        "A": 34987,
+        "D": 6590,
+        "F": 1021,
+        "E": 841,
+        "B": 619,
+        "G": 268,
+        "C": 3
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    }
+  }
+}

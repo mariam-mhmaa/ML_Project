@@ -1,0 +1,96 @@
+{
+  "id": "kmeans-bounded-9-lloyd-10",
+  "algorithm": "kmeans",
+  "representation": "bounded",
+  "k": 9,
+  "parameters": {
+    "n_clusters": 9,
+    "n_init": 10,
+    "init": "k-means++",
+    "algorithm": "lloyd",
+    "max_iter": 300,
+    "tol": 0.0001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": 0.2660201797595505,
+      "davies_bouldin": 1.6552380121216914,
+      "calinski_harabasz": 1311.8878677843256
+    },
+    "no_history": {
+      "silhouette": 0.30877429718468713,
+      "davies_bouldin": 1.4794262767772137,
+      "calinski_harabasz": 1714.8666597507984
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 599,
+      "share": 0.06305926939677861
+    },
+    {
+      "cluster": 1,
+      "count": 857,
+      "share": 0.09022002316033266
+    },
+    {
+      "cluster": 2,
+      "count": 948,
+      "share": 0.09979997894515212
+    },
+    {
+      "cluster": 3,
+      "count": 1252,
+      "share": 0.13180334772081273
+    },
+    {
+      "cluster": 4,
+      "count": 997,
+      "share": 0.10495841667543952
+    },
+    {
+      "cluster": 5,
+      "count": 1140,
+      "share": 0.12001263290872724
+    },
+    {
+      "cluster": 6,
+      "count": 1638,
+      "share": 0.17243920412675018
+    },
+    {
+      "cluster": 7,
+      "count": 1147,
+      "share": 0.12074955258448258
+    },
+    {
+      "cluster": 8,
+      "count": 921,
+      "share": 0.09695757448152437
+    }
+  ],
+  "min_share": 0.06305926939677861,
+  "occupied": 9,
+  "preprocessor_warnings": [
+    "Constant fitting column MarketSegment=<Missing>",
+    "Constant fitting column MarketSegment=<Unseen>",
+    "Constant fitting column CustomerType=<Missing>",
+    "Constant fitting column CustomerType=<Unseen>",
+    "Constant fitting column Meal=<Missing>",
+    "Constant fitting column Meal=<Unseen>",
+    "Constant fitting column ReservedRoomType=<Missing>",
+    "Constant fitting column ReservedRoomType=<Unseen>"
+  ],
+  "warnings": [],
+  "fit_seconds": 0.6047601999889594,
+  "preprocessing_seconds": 1.0608951000031084,
+  "dimensions": 38,
+  "scoring_seconds": 0.292537999979686,
+  "iterations": 9,
+  "inertia": 1910.1720411391293,
+  "converged": true
+}

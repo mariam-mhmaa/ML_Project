@@ -1,0 +1,4963 @@
+{
+  "study_key": "26b96f768a9e2e0b09b6a29708bcca99212a44cfa5c073616baa6dac5ef78154",
+  "runs": [
+    {
+      "id": "kmeans-behaviour-1-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "behaviour",
+      "k": 1,
+      "parameters": {
+        "n_clusters": 1,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 6,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 9499,
+          "share": 1.0
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.024010199995245785,
+      "preprocessing_seconds": 0.5765831999888178,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": null,
+          "davies_bouldin": null,
+          "calinski_harabasz": null
+        },
+        "mixed_reference": {
+          "silhouette": null,
+          "davies_bouldin": null,
+          "calinski_harabasz": null
+        },
+        "native": {
+          "silhouette": null,
+          "davies_bouldin": null,
+          "calinski_harabasz": null
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": null,
+        "CustomerType": null,
+        "Meal": null,
+        "ReservedRoomType": null
+      },
+      "warnings": [],
+      "iterations": 2,
+      "inertia": 165102.45100419258,
+      "converged": true
+    },
+    {
+      "id": "kmeans-behaviour-2-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "behaviour",
+      "k": 2,
+      "parameters": {
+        "n_clusters": 2,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 6,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2328,
+          "share": 0.24507842930834825
+        },
+        {
+          "cluster": 1,
+          "count": 7171,
+          "share": 0.7549215706916518
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.07923730000038631,
+      "preprocessing_seconds": 0.5765831999888178,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.23430734539337725,
+          "davies_bouldin": 1.8152782983095828,
+          "calinski_harabasz": 1953.13551811669
+        },
+        "mixed_reference": {
+          "silhouette": 0.10299118140213295,
+          "davies_bouldin": 3.122561209433019,
+          "calinski_harabasz": 705.380201220469
+        },
+        "native": {
+          "silhouette": 0.26706682722499736,
+          "davies_bouldin": 1.5885726904702282,
+          "calinski_harabasz": 2548.2220664732154
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.4052058214839587,
+        "CustomerType": 0.055752842464838054,
+        "Meal": 0.13504453028648197,
+        "ReservedRoomType": 0.05961801468113949
+      },
+      "warnings": [],
+      "iterations": 10,
+      "inertia": 125478.83584651299,
+      "converged": true
+    },
+    {
+      "id": "kmeans-behaviour-3-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "behaviour",
+      "k": 3,
+      "parameters": {
+        "n_clusters": 3,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 6,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 3426,
+          "share": 0.36066954416254343
+        },
+        {
+          "cluster": 1,
+          "count": 1719,
+          "share": 0.18096641751763343
+        },
+        {
+          "cluster": 2,
+          "count": 4354,
+          "share": 0.45836403831982314
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.09900460002245381,
+      "preprocessing_seconds": 0.5765831999888178,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.19433243063361186,
+          "davies_bouldin": 1.7901032026770227,
+          "calinski_harabasz": 1966.3809963694048
+        },
+        "mixed_reference": {
+          "silhouette": 0.1052968476411634,
+          "davies_bouldin": 2.611489514143205,
+          "calinski_harabasz": 894.3990650785419
+        },
+        "native": {
+          "silhouette": 0.2521736727808466,
+          "davies_bouldin": 1.4888451909785854,
+          "calinski_harabasz": 2624.174142512735
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.45657901726434924,
+        "CustomerType": 0.08704242927557052,
+        "Meal": 0.1230359952065095,
+        "ReservedRoomType": 0.2082312504769325
+      },
+      "warnings": [],
+      "iterations": 16,
+      "inertia": 100858.02084849429,
+      "converged": true
+    },
+    {
+      "id": "kmeans-behaviour-4-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "behaviour",
+      "k": 4,
+      "parameters": {
+        "n_clusters": 4,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 6,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2703,
+          "share": 0.2845562690809559
+        },
+        {
+          "cluster": 1,
+          "count": 1067,
+          "share": 0.11232761343299294
+        },
+        {
+          "cluster": 2,
+          "count": 1525,
+          "share": 0.16054321507527108
+        },
+        {
+          "cluster": 3,
+          "count": 4204,
+          "share": 0.44257290241078007
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.13467869997839443,
+      "preprocessing_seconds": 0.5765831999888178,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.1991198553017846,
+          "davies_bouldin": 1.7381266706005447,
+          "calinski_harabasz": 1809.2291215717892
+        },
+        "mixed_reference": {
+          "silhouette": 0.10095115216472587,
+          "davies_bouldin": 2.5276518455195367,
+          "calinski_harabasz": 798.6785253656114
+        },
+        "native": {
+          "silhouette": 0.274632982366011,
+          "davies_bouldin": 1.3259959140050528,
+          "calinski_harabasz": 2650.9368024832593
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3929920068446301,
+        "CustomerType": 0.10332621341998911,
+        "Meal": 0.17423457687608895,
+        "ReservedRoomType": 0.3111439384563326
+      },
+      "warnings": [],
+      "iterations": 27,
+      "inertia": 85400.0915544492,
+      "converged": true
+    },
+    {
+      "id": "kmeans-behaviour-5-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "behaviour",
+      "k": 5,
+      "parameters": {
+        "n_clusters": 5,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 6,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2289,
+          "share": 0.24097273397199706
+        },
+        {
+          "cluster": 1,
+          "count": 2562,
+          "share": 0.2697126013264554
+        },
+        {
+          "cluster": 2,
+          "count": 1251,
+          "share": 0.1316980734814191
+        },
+        {
+          "cluster": 3,
+          "count": 2357,
+          "share": 0.24813138225076323
+        },
+        {
+          "cluster": 4,
+          "count": 1040,
+          "share": 0.1094852089693652
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.15376739998464473,
+      "preprocessing_seconds": 0.5765831999888178,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.14113272371096264,
+          "davies_bouldin": 1.812119491701689,
+          "calinski_harabasz": 1602.75829037384
+        },
+        "mixed_reference": {
+          "silhouette": 0.054893002800303264,
+          "davies_bouldin": 3.119106163552342,
+          "calinski_harabasz": 647.7637392750535
+        },
+        "native": {
+          "silhouette": 0.24556975908498188,
+          "davies_bouldin": 1.2916843391929738,
+          "calinski_harabasz": 2595.499733274383
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3200641185952995,
+        "CustomerType": 0.11677594825730654,
+        "Meal": 0.16923282556500538,
+        "ReservedRoomType": 0.26974550194591107
+      },
+      "warnings": [],
+      "iterations": 27,
+      "inertia": 74787.68470869822,
+      "converged": true
+    },
+    {
+      "id": "kmeans-behaviour-6-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "behaviour",
+      "k": 6,
+      "parameters": {
+        "n_clusters": 6,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 6,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 1141,
+          "share": 0.12011790714812086
+        },
+        {
+          "cluster": 1,
+          "count": 2064,
+          "share": 0.21728603010843248
+        },
+        {
+          "cluster": 2,
+          "count": 2163,
+          "share": 0.22770817980840088
+        },
+        {
+          "cluster": 3,
+          "count": 976,
+          "share": 0.1027476576481735
+        },
+        {
+          "cluster": 4,
+          "count": 2117,
+          "share": 0.22286556479629435
+        },
+        {
+          "cluster": 5,
+          "count": 1038,
+          "share": 0.10927466049057795
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.2098219000035897,
+      "preprocessing_seconds": 0.5765831999888178,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.13070457160935375,
+          "davies_bouldin": 1.9640158067946516,
+          "calinski_harabasz": 1329.45122976692
+        },
+        "mixed_reference": {
+          "silhouette": 0.04403298901146898,
+          "davies_bouldin": 3.4698275737946322,
+          "calinski_harabasz": 554.7260253081638
+        },
+        "native": {
+          "silhouette": 0.2528012924077448,
+          "davies_bouldin": 1.213711283764654,
+          "calinski_harabasz": 2467.7245725844678
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.31138301594152856,
+        "CustomerType": 0.16554365922121062,
+        "Meal": 0.18770052908196655,
+        "ReservedRoomType": 0.24142914875350693
+      },
+      "warnings": [],
+      "iterations": 19,
+      "inertia": 67353.76674558803,
+      "converged": true
+    },
+    {
+      "id": "kmeans-bounded-8-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "bounded",
+      "k": 8,
+      "parameters": {
+        "n_clusters": 8,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 38,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 1580,
+          "share": 0.1663332982419202
+        },
+        {
+          "cluster": 1,
+          "count": 999,
+          "share": 0.10516896515422676
+        },
+        {
+          "cluster": 2,
+          "count": 1862,
+          "share": 0.19602063375092116
+        },
+        {
+          "cluster": 3,
+          "count": 1147,
+          "share": 0.12074955258448258
+        },
+        {
+          "cluster": 4,
+          "count": 1248,
+          "share": 0.13138225076323823
+        },
+        {
+          "cluster": 5,
+          "count": 857,
+          "share": 0.09022002316033266
+        },
+        {
+          "cluster": 6,
+          "count": 1202,
+          "share": 0.1265396357511317
+        },
+        {
+          "cluster": 7,
+          "count": 604,
+          "share": 0.0635856405937467
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.44123080000281334,
+      "preprocessing_seconds": 0.8732005000056233,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": -0.05467576508320473,
+          "davies_bouldin": 9.2862850240647,
+          "calinski_harabasz": 465.2772694888304
+        },
+        "mixed_reference": {
+          "silhouette": 0.22919436717689481,
+          "davies_bouldin": 1.6212684475485897,
+          "calinski_harabasz": 1532.6061782509812
+        },
+        "native": {
+          "silhouette": 0.279477419459315,
+          "davies_bouldin": 1.4751697213349821,
+          "calinski_harabasz": 1694.0505712843155
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.6156302816063489,
+        "CustomerType": 0.5610796556570162,
+        "Meal": 0.7111981827913915,
+        "ReservedRoomType": 0.41520077964363394
+      },
+      "warnings": [],
+      "iterations": 10,
+      "inertia": 2061.6495096805297,
+      "converged": true
+    },
+    {
+      "id": "kmeans-bounded_numeric-2-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "bounded_numeric",
+      "k": 2,
+      "parameters": {
+        "n_clusters": 2,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 6,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 3978,
+          "share": 0.4187809243078219
+        },
+        {
+          "cluster": 1,
+          "count": 5521,
+          "share": 0.5812190756921781
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.05361619999166578,
+      "preprocessing_seconds": 0.5824158000177704,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.19770217505738272,
+          "davies_bouldin": 2.0533639661296164,
+          "calinski_harabasz": 1839.1526806068073
+        },
+        "mixed_reference": {
+          "silhouette": 0.10768394117708545,
+          "davies_bouldin": 2.9332819602375215,
+          "calinski_harabasz": 1007.190106534577
+        },
+        "native": {
+          "silhouette": 0.3760099605689405,
+          "davies_bouldin": 1.1958502257743258,
+          "calinski_harabasz": 5501.560104502059
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.45116611450069777,
+        "CustomerType": 0.09273461653097942,
+        "Meal": 0.17495734710594854,
+        "ReservedRoomType": 0.15720152532095164
+      },
+      "warnings": [],
+      "iterations": 7,
+      "inertia": 5791.691160786899,
+      "converged": true
+    },
+    {
+      "id": "kmeans-bounded_numeric-3-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "bounded_numeric",
+      "k": 3,
+      "parameters": {
+        "n_clusters": 3,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 6,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 1208,
+          "share": 0.1271712811874934
+        },
+        {
+          "cluster": 1,
+          "count": 3581,
+          "share": 0.3769870512685546
+        },
+        {
+          "cluster": 2,
+          "count": 4710,
+          "share": 0.495841667543952
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.09371400001691654,
+      "preprocessing_seconds": 0.5824158000177704,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.2177850749470827,
+          "davies_bouldin": 1.6484631309920237,
+          "calinski_harabasz": 2114.635094085624
+        },
+        "mixed_reference": {
+          "silhouette": 0.11056296172378745,
+          "davies_bouldin": 2.5526491445739583,
+          "calinski_harabasz": 869.7119881489414
+        },
+        "native": {
+          "silhouette": 0.3690404787414396,
+          "davies_bouldin": 1.1356111103656323,
+          "calinski_harabasz": 4484.65689450215
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.39687643065907946,
+        "CustomerType": 0.07010419519269243,
+        "Meal": 0.130290766286497,
+        "ReservedRoomType": 0.11823455623784371
+      },
+      "warnings": [],
+      "iterations": 12,
+      "inertia": 4348.831019841507,
+      "converged": true
+    },
+    {
+      "id": "kmeans-bounded_numeric-4-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "bounded_numeric",
+      "k": 4,
+      "parameters": {
+        "n_clusters": 4,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 6,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 1166,
+          "share": 0.12274976313296136
+        },
+        {
+          "cluster": 1,
+          "count": 1019,
+          "share": 0.10727444994209917
+        },
+        {
+          "cluster": 2,
+          "count": 2812,
+          "share": 0.2960311611748605
+        },
+        {
+          "cluster": 3,
+          "count": 4502,
+          "share": 0.47394462575007895
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.1142868000024464,
+      "preprocessing_seconds": 0.5824158000177704,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.20429632229489228,
+          "davies_bouldin": 1.88963413127675,
+          "calinski_harabasz": 1756.7830746520508
+        },
+        "mixed_reference": {
+          "silhouette": 0.08545192770560243,
+          "davies_bouldin": 2.9138881664493494,
+          "calinski_harabasz": 676.1907279284183
+        },
+        "native": {
+          "silhouette": 0.33615061427588355,
+          "davies_bouldin": 1.2649242711704627,
+          "calinski_harabasz": 3983.4926584959953
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3347714368541184,
+        "CustomerType": 0.10318080660476667,
+        "Meal": 0.16319129820931452,
+        "ReservedRoomType": 0.09689094239637092
+      },
+      "warnings": [],
+      "iterations": 12,
+      "inertia": 3785.021614151412,
+      "converged": true
+    },
+    {
+      "id": "kmeans-bounded_numeric-5-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "bounded_numeric",
+      "k": 5,
+      "parameters": {
+        "n_clusters": 5,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 6,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2496,
+          "share": 0.26276450152647646
+        },
+        {
+          "cluster": 1,
+          "count": 1166,
+          "share": 0.12274976313296136
+        },
+        {
+          "cluster": 2,
+          "count": 836,
+          "share": 0.08800926413306664
+        },
+        {
+          "cluster": 3,
+          "count": 2812,
+          "share": 0.2960311611748605
+        },
+        {
+          "cluster": 4,
+          "count": 2189,
+          "share": 0.23044531003263502
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.19493719999445602,
+      "preprocessing_seconds": 0.5824158000177704,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.1860994372258556,
+          "davies_bouldin": 1.7450892966266718,
+          "calinski_harabasz": 1725.3093701222308
+        },
+        "mixed_reference": {
+          "silhouette": 0.06248681603843081,
+          "davies_bouldin": 3.152994752082198,
+          "calinski_harabasz": 615.1841550094495
+        },
+        "native": {
+          "silhouette": 0.2758900914572776,
+          "davies_bouldin": 1.3746781340985463,
+          "calinski_harabasz": 3611.6485523492347
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3059870680739591,
+        "CustomerType": 0.11455603402066888,
+        "Meal": 0.1670694426891702,
+        "ReservedRoomType": 0.09651104731416273
+      },
+      "warnings": [],
+      "iterations": 16,
+      "inertia": 3389.764687594204,
+      "converged": true
+    },
+    {
+      "id": "kmeans-bounded_numeric-6-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "bounded_numeric",
+      "k": 6,
+      "parameters": {
+        "n_clusters": 6,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 6,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 319,
+          "share": 0.0335824823665649
+        },
+        {
+          "cluster": 1,
+          "count": 2496,
+          "share": 0.26276450152647646
+        },
+        {
+          "cluster": 2,
+          "count": 2618,
+          "share": 0.27560795873249816
+        },
+        {
+          "cluster": 3,
+          "count": 1041,
+          "share": 0.10959048320875882
+        },
+        {
+          "cluster": 4,
+          "count": 836,
+          "share": 0.08800926413306664
+        },
+        {
+          "cluster": 5,
+          "count": 2189,
+          "share": 0.23044531003263502
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.18892280000727624,
+      "preprocessing_seconds": 0.5824158000177704,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.20955266514068974,
+          "davies_bouldin": 1.5733797151586018,
+          "calinski_harabasz": 1835.2905740051733
+        },
+        "mixed_reference": {
+          "silhouette": 0.0651172022781899,
+          "davies_bouldin": 2.903719461098111,
+          "calinski_harabasz": 580.3435170706734
+        },
+        "native": {
+          "silhouette": 0.2817634351166482,
+          "davies_bouldin": 1.3420870937937364,
+          "calinski_harabasz": 3203.196877645308
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.27559456349691314,
+        "CustomerType": 0.12074722766138975,
+        "Meal": 0.17959695474652385,
+        "ReservedRoomType": 0.1656803556527975
+      },
+      "warnings": [],
+      "iterations": 10,
+      "inertia": 3169.386464037446,
+      "converged": true
+    },
+    {
+      "id": "gmm-compact-3-full-0.02-3",
+      "algorithm": "gmm",
+      "representation": "compact",
+      "k": 3,
+      "parameters": {
+        "n_components": 3,
+        "covariance_type": "full",
+        "reg_covar": 0.02,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 3535,
+          "share": 0.37214443625644805
+        },
+        {
+          "cluster": 1,
+          "count": 622,
+          "share": 0.06548057690283188
+        },
+        {
+          "cluster": 2,
+          "count": 5342,
+          "share": 0.5623749868407201
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.6421906000177842,
+      "preprocessing_seconds": 0.5721146000141744,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.20116371958914245,
+          "davies_bouldin": 1.746983865328783,
+          "calinski_harabasz": 1652.3035129882612
+        },
+        "mixed_reference": {
+          "silhouette": 0.10139843147791772,
+          "davies_bouldin": 2.6336795735121874,
+          "calinski_harabasz": 731.8657063920613
+        },
+        "native": {
+          "silhouette": 0.235961700747945,
+          "davies_bouldin": 1.5196111043231106,
+          "calinski_harabasz": 1877.967449047473
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3625874351050301,
+        "CustomerType": 0.08642353570516573,
+        "Meal": 0.1312650489266747,
+        "ReservedRoomType": 0.11833418089460994
+      },
+      "warnings": [],
+      "iterations": 10,
+      "converged": true,
+      "bic": 378658.0128553392,
+      "aic": 378118.6504044366,
+      "fit_log_likelihood": -4.263514295432297,
+      "evaluation_log_likelihood": -4.239662239034753,
+      "mean_max_probability": 0.9766501351930773,
+      "uncertain_share": 0.04979471523318244,
+      "mean_entropy": 0.05024394109778326,
+      "min_weight": 0.09360241612029302
+    },
+    {
+      "id": "gmm-compact-3-tied-0.02-3",
+      "algorithm": "gmm",
+      "representation": "compact",
+      "k": 3,
+      "parameters": {
+        "n_components": 3,
+        "covariance_type": "tied",
+        "reg_covar": 0.02,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 3978,
+          "share": 0.4187809243078219
+        },
+        {
+          "cluster": 1,
+          "count": 499,
+          "share": 0.05253184545741657
+        },
+        {
+          "cluster": 2,
+          "count": 5022,
+          "share": 0.5286872302347616
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.3964994999987539,
+      "preprocessing_seconds": 0.5721146000141744,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.19858834771566997,
+          "davies_bouldin": 1.6773956797633176,
+          "calinski_harabasz": 1560.0323666169231
+        },
+        "mixed_reference": {
+          "silhouette": 0.10521862876522692,
+          "davies_bouldin": 2.5752879139084275,
+          "calinski_harabasz": 713.5937504799681
+        },
+        "native": {
+          "silhouette": 0.23277035271531774,
+          "davies_bouldin": 1.527956397910576,
+          "calinski_harabasz": 1712.4259785240793
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.36975684418523586,
+        "CustomerType": 0.06938092143276757,
+        "Meal": 0.12756372251813178,
+        "ReservedRoomType": 0.11546015827863526
+      },
+      "warnings": [],
+      "iterations": 8,
+      "converged": true,
+      "bic": 410476.31699364074,
+      "aic": 410197.93637382,
+      "fit_log_likelihood": -4.626022878632724,
+      "evaluation_log_likelihood": -4.629138708152311,
+      "mean_max_probability": 0.9783215176191687,
+      "uncertain_share": 0.037267080745341616,
+      "mean_entropy": 0.053700056029956415,
+      "min_weight": 0.08176187013496859
+    },
+    {
+      "id": "gmm-compact-4-full-0.02-3",
+      "algorithm": "gmm",
+      "representation": "compact",
+      "k": 4,
+      "parameters": {
+        "n_components": 4,
+        "covariance_type": "full",
+        "reg_covar": 0.02,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2855,
+          "share": 0.30055795346878617
+        },
+        {
+          "cluster": 1,
+          "count": 1734,
+          "share": 0.18254553110853775
+        },
+        {
+          "cluster": 2,
+          "count": 3801,
+          "share": 0.4001473839351511
+        },
+        {
+          "cluster": 3,
+          "count": 1109,
+          "share": 0.116749131487525
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 1.2274253999930806,
+      "preprocessing_seconds": 0.5721146000141744,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.13786151684235948,
+          "davies_bouldin": 2.235798903417985,
+          "calinski_harabasz": 1096.9305852080536
+        },
+        "mixed_reference": {
+          "silhouette": 0.06130075064383856,
+          "davies_bouldin": 3.5466321560128438,
+          "calinski_harabasz": 580.2097396615546
+        },
+        "native": {
+          "silhouette": 0.26032559530627486,
+          "davies_bouldin": 1.4655357482554476,
+          "calinski_harabasz": 2141.614679045281
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3541398164469055,
+        "CustomerType": 0.10090184889335213,
+        "Meal": 0.17287666876940208,
+        "ReservedRoomType": 0.31060592434255696
+      },
+      "warnings": [],
+      "iterations": 22,
+      "converged": true,
+      "bic": 289494.604691794,
+      "aic": 288772.554959134,
+      "fit_log_likelihood": -3.2552793313534485,
+      "evaluation_log_likelihood": -3.180921340877124,
+      "mean_max_probability": 0.9992416294184708,
+      "uncertain_share": 0.00021054847878724077,
+      "mean_entropy": 0.003413210834074817,
+      "min_weight": 0.1226007332936416
+    },
+    {
+      "id": "gmm-compact-4-tied-0.02-3",
+      "algorithm": "gmm",
+      "representation": "compact",
+      "k": 4,
+      "parameters": {
+        "n_components": 4,
+        "covariance_type": "tied",
+        "reg_covar": 0.02,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 492,
+          "share": 0.05179492578166123
+        },
+        {
+          "cluster": 1,
+          "count": 2780,
+          "share": 0.29266238551426466
+        },
+        {
+          "cluster": 2,
+          "count": 5029,
+          "share": 0.5294241499105169
+        },
+        {
+          "cluster": 3,
+          "count": 1198,
+          "share": 0.12611853879355722
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 1.0751596999762114,
+      "preprocessing_seconds": 0.5721146000141744,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.16465989745818801,
+          "davies_bouldin": 2.129588908673157,
+          "calinski_harabasz": 1307.847362350652
+        },
+        "mixed_reference": {
+          "silhouette": 0.06855680566961722,
+          "davies_bouldin": 3.1942258314304266,
+          "calinski_harabasz": 566.2603517212602
+        },
+        "native": {
+          "silhouette": 0.18038995142598394,
+          "davies_bouldin": 2.8650396284855244,
+          "calinski_harabasz": 1221.8127717847633
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.31123428560764765,
+        "CustomerType": 0.10218745517101648,
+        "Meal": 0.1531857285529887,
+        "ReservedRoomType": 0.11009438178747465
+      },
+      "warnings": [],
+      "iterations": 23,
+      "converged": true,
+      "bic": 370043.2639024499,
+      "aic": 369712.6869164128,
+      "fit_log_likelihood": -4.16924233477422,
+      "evaluation_log_likelihood": -4.171945167527444,
+      "mean_max_probability": 0.9783029273613859,
+      "uncertain_share": 0.03663543530897989,
+      "mean_entropy": 0.04348165805419015,
+      "min_weight": 0.07986298888861307
+    },
+    {
+      "id": "kmeans-compact-2-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "compact",
+      "k": 2,
+      "parameters": {
+        "n_clusters": 2,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2330,
+          "share": 0.2452889777871355
+        },
+        {
+          "cluster": 1,
+          "count": 7169,
+          "share": 0.7547110222128645
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.14637820000643842,
+      "preprocessing_seconds": 0.5721146000141744,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.2343534463524322,
+          "davies_bouldin": 1.816278260215521,
+          "calinski_harabasz": 1953.0085243854335
+        },
+        "mixed_reference": {
+          "silhouette": 0.1030084890133204,
+          "davies_bouldin": 3.1236663303257717,
+          "calinski_harabasz": 705.4373754298589
+        },
+        "native": {
+          "silhouette": 0.2679549217220056,
+          "davies_bouldin": 1.5860488774613615,
+          "calinski_harabasz": 2564.3689604186393
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.4060369028655363,
+        "CustomerType": 0.05577921187017756,
+        "Meal": 0.13504079613733036,
+        "ReservedRoomType": 0.059568541098743315
+      },
+      "warnings": [],
+      "iterations": 11,
+      "inertia": 124632.7571340637,
+      "converged": true
+    },
+    {
+      "id": "kmeans-compact-3-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "compact",
+      "k": 3,
+      "parameters": {
+        "n_clusters": 3,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 1731,
+          "share": 0.18222970839035688
+        },
+        {
+          "cluster": 1,
+          "count": 3417,
+          "share": 0.3597220760080008
+        },
+        {
+          "cluster": 2,
+          "count": 4351,
+          "share": 0.4580482156016423
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.2100934999762103,
+      "preprocessing_seconds": 0.5721146000141744,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.1943543149891187,
+          "davies_bouldin": 1.7867428580266658,
+          "calinski_harabasz": 1971.9011059219683
+        },
+        "mixed_reference": {
+          "silhouette": 0.10483756672030657,
+          "davies_bouldin": 2.6089095405840497,
+          "calinski_harabasz": 895.6358376476053
+        },
+        "native": {
+          "silhouette": 0.25242398345778966,
+          "davies_bouldin": 1.484209619011611,
+          "calinski_harabasz": 2640.7532655130826
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.455933799465193,
+        "CustomerType": 0.08798772230168349,
+        "Meal": 0.1233141192900484,
+        "ReservedRoomType": 0.20690830034544408
+      },
+      "warnings": [],
+      "iterations": 10,
+      "inertia": 100090.45060446684,
+      "converged": true
+    },
+    {
+      "id": "kmeans-compact-4-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "compact",
+      "k": 4,
+      "parameters": {
+        "n_clusters": 4,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2700,
+          "share": 0.284240446362775
+        },
+        {
+          "cluster": 1,
+          "count": 4204,
+          "share": 0.44257290241078007
+        },
+        {
+          "cluster": 2,
+          "count": 1067,
+          "share": 0.11232761343299294
+        },
+        {
+          "cluster": 3,
+          "count": 1528,
+          "share": 0.16085903779345195
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.3374818000011146,
+      "preprocessing_seconds": 0.5721146000141744,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.1989084264663596,
+          "davies_bouldin": 1.7380949447977436,
+          "calinski_harabasz": 1807.461853698806
+        },
+        "mixed_reference": {
+          "silhouette": 0.10075246818116598,
+          "davies_bouldin": 2.528065122099017,
+          "calinski_harabasz": 798.2196906954609
+        },
+        "native": {
+          "silhouette": 0.27544415031240066,
+          "davies_bouldin": 1.324514677346554,
+          "calinski_harabasz": 2652.7320611861514
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.39291520966102816,
+        "CustomerType": 0.10328164627775646,
+        "Meal": 0.1741774124322883,
+        "ReservedRoomType": 0.3111271615674183
+      },
+      "warnings": [],
+      "iterations": 18,
+      "inertia": 84914.70823495832,
+      "converged": true
+    },
+    {
+      "id": "kmeans-compact-5-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "compact",
+      "k": 5,
+      "parameters": {
+        "n_clusters": 5,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2356,
+          "share": 0.24802610801136962
+        },
+        {
+          "cluster": 1,
+          "count": 1259,
+          "share": 0.13254026739656807
+        },
+        {
+          "cluster": 2,
+          "count": 2282,
+          "share": 0.24023581429624172
+        },
+        {
+          "cluster": 3,
+          "count": 1041,
+          "share": 0.10959048320875882
+        },
+        {
+          "cluster": 4,
+          "count": 2561,
+          "share": 0.2696073270870618
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.3152043000154663,
+      "preprocessing_seconds": 0.5721146000141744,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.1407306042860518,
+          "davies_bouldin": 1.8150308758158022,
+          "calinski_harabasz": 1598.9926494251406
+        },
+        "mixed_reference": {
+          "silhouette": 0.0548966504656079,
+          "davies_bouldin": 3.1145277190621337,
+          "calinski_harabasz": 648.7581803295739
+        },
+        "native": {
+          "silhouette": 0.24613379295544546,
+          "davies_bouldin": 1.2903334625279268,
+          "calinski_harabasz": 2600.965904614103
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3212591965089012,
+        "CustomerType": 0.11763273904284505,
+        "Meal": 0.1694916568228054,
+        "ReservedRoomType": 0.27136824708642887
+      },
+      "warnings": [],
+      "iterations": 19,
+      "inertia": 74301.40351508843,
+      "converged": true
+    },
+    {
+      "id": "kmeans-compact-6-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "compact",
+      "k": 6,
+      "parameters": {
+        "n_clusters": 6,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2054,
+          "share": 0.21623328771449626
+        },
+        {
+          "cluster": 1,
+          "count": 1155,
+          "share": 0.12159174649963155
+        },
+        {
+          "cluster": 2,
+          "count": 2101,
+          "share": 0.22118117696599643
+        },
+        {
+          "cluster": 3,
+          "count": 2172,
+          "share": 0.22865564796294346
+        },
+        {
+          "cluster": 4,
+          "count": 1048,
+          "share": 0.11032740288451416
+        },
+        {
+          "cluster": 5,
+          "count": 969,
+          "share": 0.10201073797241815
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.40702449998934753,
+      "preprocessing_seconds": 0.5721146000141744,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.12971712955861378,
+          "davies_bouldin": 1.9745471045059506,
+          "calinski_harabasz": 1320.4169590846516
+        },
+        "mixed_reference": {
+          "silhouette": 0.04341170505064529,
+          "davies_bouldin": 3.4837240195043324,
+          "calinski_harabasz": 552.3246113625105
+        },
+        "native": {
+          "silhouette": 0.25320137937421716,
+          "davies_bouldin": 1.216299160172045,
+          "calinski_harabasz": 2470.8574313718145
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3102430072152958,
+        "CustomerType": 0.16592610269625707,
+        "Meal": 0.18811257444198717,
+        "ReservedRoomType": 0.2421982927816859
+      },
+      "warnings": [],
+      "iterations": 39,
+      "inertia": 66871.35260016935,
+      "converged": true
+    },
+    {
+      "id": "kmeans-compact_mixed-2-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "compact_mixed",
+      "k": 2,
+      "parameters": {
+        "n_clusters": 2,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 13,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 7141,
+          "share": 0.7517633435098432
+        },
+        {
+          "cluster": 1,
+          "count": 2358,
+          "share": 0.24823665649015686
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.2606402999954298,
+      "preprocessing_seconds": 1.2547479999775533,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.23397959788196973,
+          "davies_bouldin": 1.8196850774039601,
+          "calinski_harabasz": 1963.14814695102
+        },
+        "mixed_reference": {
+          "silhouette": 0.10280125322881244,
+          "davies_bouldin": 3.124562764417447,
+          "calinski_harabasz": 710.4115915122901
+        },
+        "native": {
+          "silhouette": 0.25140180571940623,
+          "davies_bouldin": 1.6510948256947957,
+          "calinski_harabasz": 2412.7502788812853
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.4075453292794965,
+        "CustomerType": 0.06020588999171818,
+        "Meal": 0.13928482179680457,
+        "ReservedRoomType": 0.06059067559973651
+      },
+      "warnings": [],
+      "iterations": 19,
+      "inertia": 132907.20788663084,
+      "converged": true
+    },
+    {
+      "id": "kmeans-compact_mixed-3-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "compact_mixed",
+      "k": 3,
+      "parameters": {
+        "n_clusters": 3,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 13,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 3456,
+          "share": 0.363827771344352
+        },
+        {
+          "cluster": 1,
+          "count": 4324,
+          "share": 0.4552058111380145
+        },
+        {
+          "cluster": 2,
+          "count": 1719,
+          "share": 0.18096641751763343
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.3049792000092566,
+      "preprocessing_seconds": 1.2547479999775533,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.19399335239227458,
+          "davies_bouldin": 1.7935228000545047,
+          "calinski_harabasz": 1961.3463393824725
+        },
+        "mixed_reference": {
+          "silhouette": 0.10721581062763645,
+          "davies_bouldin": 2.5876796417591854,
+          "calinski_harabasz": 910.678753801595
+        },
+        "native": {
+          "silhouette": 0.23633505468685492,
+          "davies_bouldin": 1.5398948693512813,
+          "calinski_harabasz": 2505.265684225726
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.46479008907119257,
+        "CustomerType": 0.09202094140948838,
+        "Meal": 0.12340246357818184,
+        "ReservedRoomType": 0.21168633781164714
+      },
+      "warnings": [],
+      "iterations": 15,
+      "inertia": 107351.83182494779,
+      "converged": true
+    },
+    {
+      "id": "kmeans-compact_mixed-4-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "compact_mixed",
+      "k": 4,
+      "parameters": {
+        "n_clusters": 4,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 13,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2706,
+          "share": 0.28487209179913675
+        },
+        {
+          "cluster": 1,
+          "count": 1527,
+          "share": 0.16075376355405832
+        },
+        {
+          "cluster": 2,
+          "count": 1067,
+          "share": 0.11232761343299294
+        },
+        {
+          "cluster": 3,
+          "count": 4199,
+          "share": 0.442046531213812
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.38730890001170337,
+      "preprocessing_seconds": 1.2547479999775533,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.19922859493181627,
+          "davies_bouldin": 1.738177591158891,
+          "calinski_harabasz": 1807.9983301243017
+        },
+        "mixed_reference": {
+          "silhouette": 0.10112613850365132,
+          "davies_bouldin": 2.5245803790975305,
+          "calinski_harabasz": 799.9645773878752
+        },
+        "native": {
+          "silhouette": 0.25555360543335853,
+          "davies_bouldin": 1.3826846353479931,
+          "calinski_harabasz": 2499.4121805527247
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.39403046505825956,
+        "CustomerType": 0.1039610859232063,
+        "Meal": 0.17478909786893843,
+        "ReservedRoomType": 0.3111106831061122
+      },
+      "warnings": [],
+      "iterations": 12,
+      "inertia": 91842.17436245817,
+      "converged": true
+    },
+    {
+      "id": "kmeans-compact_mixed-5-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "compact_mixed",
+      "k": 5,
+      "parameters": {
+        "n_clusters": 5,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 13,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2490,
+          "share": 0.2621328560901148
+        },
+        {
+          "cluster": 1,
+          "count": 1275,
+          "share": 0.134224655226866
+        },
+        {
+          "cluster": 2,
+          "count": 1050,
+          "share": 0.1105379513633014
+        },
+        {
+          "cluster": 3,
+          "count": 2351,
+          "share": 0.24749973681440152
+        },
+        {
+          "cluster": 4,
+          "count": 2333,
+          "share": 0.24560480050531636
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.47111470001982525,
+      "preprocessing_seconds": 1.2547479999775533,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.142342362776443,
+          "davies_bouldin": 1.834348608034001,
+          "calinski_harabasz": 1596.737583755132
+        },
+        "mixed_reference": {
+          "silhouette": 0.053480100059243786,
+          "davies_bouldin": 3.032656620492871,
+          "calinski_harabasz": 696.1370762820106
+        },
+        "native": {
+          "silhouette": 0.21964752595075138,
+          "davies_bouldin": 1.3775947852623636,
+          "calinski_harabasz": 2407.551326448032
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.33756482309456615,
+        "CustomerType": 0.1566894711108738,
+        "Meal": 0.194535953238336,
+        "ReservedRoomType": 0.27334806065887773
+      },
+      "warnings": [],
+      "iterations": 10,
+      "inertia": 81225.47034617377,
+      "converged": true
+    },
+    {
+      "id": "kmeans-compact_mixed-6-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "compact_mixed",
+      "k": 6,
+      "parameters": {
+        "n_clusters": 6,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 13,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2052,
+          "share": 0.21602273923570903
+        },
+        {
+          "cluster": 1,
+          "count": 1152,
+          "share": 0.12127592378145068
+        },
+        {
+          "cluster": 2,
+          "count": 2156,
+          "share": 0.22697126013264554
+        },
+        {
+          "cluster": 3,
+          "count": 2120,
+          "share": 0.22318138751447522
+        },
+        {
+          "cluster": 4,
+          "count": 993,
+          "share": 0.10453731971786503
+        },
+        {
+          "cluster": 5,
+          "count": 1026,
+          "share": 0.10801136961785451
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.62168159999419,
+      "preprocessing_seconds": 1.2547479999775533,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.1300790652861321,
+          "davies_bouldin": 1.9590999381670133,
+          "calinski_harabasz": 1333.0115471239403
+        },
+        "mixed_reference": {
+          "silhouette": 0.045920167788299576,
+          "davies_bouldin": 3.4359555842928753,
+          "calinski_harabasz": 576.0875715580736
+        },
+        "native": {
+          "silhouette": 0.2289273606183337,
+          "davies_bouldin": 1.2934042400066348,
+          "calinski_harabasz": 2287.227173872822
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3215714865433293,
+        "CustomerType": 0.1747018175447268,
+        "Meal": 0.19452600795595057,
+        "ReservedRoomType": 0.24262159629020985
+      },
+      "warnings": [],
+      "iterations": 13,
+      "inertia": 73790.86755797407,
+      "converged": true
+    },
+    {
+      "id": "kmeans-mixed-4-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "mixed",
+      "k": 4,
+      "parameters": {
+        "n_clusters": 4,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 33,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 1594,
+          "share": 0.16780713759343088
+        },
+        {
+          "cluster": 1,
+          "count": 4409,
+          "share": 0.4641541214864723
+        },
+        {
+          "cluster": 2,
+          "count": 2910,
+          "share": 0.3063480366354353
+        },
+        {
+          "cluster": 3,
+          "count": 586,
+          "share": 0.06169070428466154
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.6918574000010267,
+      "preprocessing_seconds": 1.8734603000048082,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.055341697265241255,
+          "davies_bouldin": 3.0402062436562156,
+          "calinski_harabasz": 1173.5657152513343
+        },
+        "mixed_reference": {
+          "silhouette": 0.04499305844690211,
+          "davies_bouldin": 3.3690983823958214,
+          "calinski_harabasz": 784.7296754608699
+        },
+        "native": {
+          "silhouette": 0.17670884252648936,
+          "davies_bouldin": 1.721884824216065,
+          "calinski_harabasz": 1440.1458874797438
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.43816025779940926,
+        "CustomerType": 0.2244845959861078,
+        "Meal": 0.19837149108071336,
+        "ReservedRoomType": 0.22052237388101673
+      },
+      "warnings": [],
+      "iterations": 26,
+      "inertia": 206300.41071564675,
+      "converged": true
+    },
+    {
+      "id": "gmm-numeric-4-diag-0.001-2",
+      "algorithm": "gmm",
+      "representation": "numeric",
+      "k": 4,
+      "parameters": {
+        "n_components": 4,
+        "covariance_type": "diag",
+        "reg_covar": 0.001,
+        "n_init": 2,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 982,
+          "share": 0.10337930308453522
+        },
+        {
+          "cluster": 1,
+          "count": 848,
+          "share": 0.08927255500579008
+        },
+        {
+          "cluster": 2,
+          "count": 5198,
+          "share": 0.5472154963680388
+        },
+        {
+          "cluster": 3,
+          "count": 2471,
+          "share": 0.26013264554163595
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 1.2476832000247668,
+      "preprocessing_seconds": 1.0697679999866523,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.1530176511258372,
+          "davies_bouldin": 2.2021435564135747,
+          "calinski_harabasz": 1163.6363505291727
+        },
+        "mixed_reference": {
+          "silhouette": 0.05733675226652222,
+          "davies_bouldin": 3.3096089305159295,
+          "calinski_harabasz": 525.185708751511
+        },
+        "native": {
+          "silhouette": 0.1890122540668904,
+          "davies_bouldin": 1.7929461252800327,
+          "calinski_harabasz": 1599.0935207357468
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3017366888974618,
+        "CustomerType": 0.10567919167867147,
+        "Meal": 0.1628937158114977,
+        "ReservedRoomType": 0.1098488825896973
+      },
+      "warnings": [],
+      "iterations": 22,
+      "converged": true,
+      "bic": 271046.1963448178,
+      "aic": 270672.1223869337,
+      "fit_log_likelihood": -3.052021502706284,
+      "evaluation_log_likelihood": -3.0052992241565764,
+      "mean_max_probability": 0.9750336081814783,
+      "uncertain_share": 0.051479103063480365,
+      "mean_entropy": 0.04269134736261733,
+      "min_weight": 0.10289984418335427
+    },
+    {
+      "id": "gmm-pca3-2-tied-0.005-3",
+      "algorithm": "gmm",
+      "representation": "pca3",
+      "k": 2,
+      "parameters": {
+        "n_components": 2,
+        "covariance_type": "tied",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2621,
+          "share": 0.27592378145067903
+        },
+        {
+          "cluster": 1,
+          "count": 6878,
+          "share": 0.724076218549321
+        }
+      ],
+      "variance_retained": 0.6003434843740406,
+      "fit_seconds": 0.7273198000038974,
+      "preprocessing_seconds": 1.8443305999971926,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.2174593959158054,
+          "davies_bouldin": 2.0645835635830747,
+          "calinski_harabasz": 1590.5462414627063
+        },
+        "mixed_reference": {
+          "silhouette": 0.1177676064046421,
+          "davies_bouldin": 2.4589694627035215,
+          "calinski_harabasz": 1126.801760189978
+        },
+        "native": {
+          "silhouette": 0.32846473200860143,
+          "davies_bouldin": 1.3534815649701368,
+          "calinski_harabasz": 3377.5230184071447
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.49894126610561407,
+        "CustomerType": 0.24734424739590027,
+        "Meal": 0.14686466169628506,
+        "ReservedRoomType": 0.2793413637253388
+      },
+      "warnings": [],
+      "iterations": 8,
+      "converged": true,
+      "bic": 392219.7448625141,
+      "aic": 392106.6527357119,
+      "fit_log_likelihood": -4.422394513024339,
+      "evaluation_log_likelihood": -4.337955645008063,
+      "mean_max_probability": 0.9107183812269566,
+      "uncertain_share": 0.18022949784187808,
+      "mean_entropy": 0.3041041217125597,
+      "min_weight": 0.2863735789386474
+    },
+    {
+      "id": "gmm-pca3-3-tied-0.005-3",
+      "algorithm": "gmm",
+      "representation": "pca3",
+      "k": 3,
+      "parameters": {
+        "n_components": 3,
+        "covariance_type": "tied",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2144,
+          "share": 0.2257079692599221
+        },
+        {
+          "cluster": 1,
+          "count": 6111,
+          "share": 0.6433308769344142
+        },
+        {
+          "cluster": 2,
+          "count": 1244,
+          "share": 0.13096115380566375
+        }
+      ],
+      "variance_retained": 0.6003434843740406,
+      "fit_seconds": 0.8480782999831717,
+      "preprocessing_seconds": 1.8443305999971926,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.23471876802820177,
+          "davies_bouldin": 1.6934063112552222,
+          "calinski_harabasz": 1869.969748200386
+        },
+        "mixed_reference": {
+          "silhouette": 0.11266820600013491,
+          "davies_bouldin": 2.22474158275116,
+          "calinski_harabasz": 930.129309836716
+        },
+        "native": {
+          "silhouette": 0.3332946549328004,
+          "davies_bouldin": 1.1031554448036498,
+          "calinski_harabasz": 3445.882237516097
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.4328290891215737,
+        "CustomerType": 0.19303190685390006,
+        "Meal": 0.15264662558269923,
+        "ReservedRoomType": 0.16992398469670442
+      },
+      "warnings": [],
+      "iterations": 10,
+      "converged": true,
+      "bic": 384899.0325175497,
+      "aic": 384751.1428132699,
+      "fit_log_likelihood": -4.3393392904562464,
+      "evaluation_log_likelihood": -4.272377755549218,
+      "mean_max_probability": 0.8878215245535739,
+      "uncertain_share": 0.2329718917780819,
+      "mean_entropy": 0.2498236231359557,
+      "min_weight": 0.15938322814103525
+    },
+    {
+      "id": "gmm-pca3-4-tied-0.005-3",
+      "algorithm": "gmm",
+      "representation": "pca3",
+      "k": 4,
+      "parameters": {
+        "n_components": 4,
+        "covariance_type": "tied",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 1158,
+          "share": 0.1219075692178124
+        },
+        {
+          "cluster": 1,
+          "count": 5820,
+          "share": 0.6126960732708706
+        },
+        {
+          "cluster": 2,
+          "count": 1895,
+          "share": 0.1994946836509106
+        },
+        {
+          "cluster": 3,
+          "count": 626,
+          "share": 0.06590167386040637
+        }
+      ],
+      "variance_retained": 0.6003434843740406,
+      "fit_seconds": 0.8552649000193924,
+      "preprocessing_seconds": 1.8443305999971926,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.2373147669561072,
+          "davies_bouldin": 1.6389297888580372,
+          "calinski_harabasz": 1598.6652627289614
+        },
+        "mixed_reference": {
+          "silhouette": 0.11317656443306309,
+          "davies_bouldin": 2.2071098289068276,
+          "calinski_harabasz": 797.3195945523348
+        },
+        "native": {
+          "silhouette": 0.3539770160425707,
+          "davies_bouldin": 0.999921436158391,
+          "calinski_harabasz": 3493.5991567828187
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3747924364596197,
+        "CustomerType": 0.16866093189795506,
+        "Meal": 0.1647598275202089,
+        "ReservedRoomType": 0.3521430633032005
+      },
+      "warnings": [],
+      "iterations": 8,
+      "converged": true,
+      "bic": 379620.9542138962,
+      "aic": 379438.2669321388,
+      "fit_log_likelihood": -4.27932354589703,
+      "evaluation_log_likelihood": -4.203320745989878,
+      "mean_max_probability": 0.8731624131313274,
+      "uncertain_share": 0.2672912938204021,
+      "mean_entropy": 0.22273303111262446,
+      "min_weight": 0.06866340394227564
+    },
+    {
+      "id": "kmeans-pca3-2-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "pca3",
+      "k": 2,
+      "parameters": {
+        "n_clusters": 2,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 6070,
+          "share": 0.6390146331192758
+        },
+        {
+          "cluster": 1,
+          "count": 3429,
+          "share": 0.3609853668807243
+        }
+      ],
+      "variance_retained": 0.6003434843740406,
+      "fit_seconds": 0.17450369999278337,
+      "preprocessing_seconds": 1.8443305999971926,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.18200253618326323,
+          "davies_bouldin": 2.321467636976232,
+          "calinski_harabasz": 1435.7829813296385
+        },
+        "mixed_reference": {
+          "silhouette": 0.1322771290813815,
+          "davies_bouldin": 2.419031471382818,
+          "calinski_harabasz": 1382.0021401360866
+        },
+        "native": {
+          "silhouette": 0.312043909265714,
+          "davies_bouldin": 1.40422175278694,
+          "calinski_harabasz": 3690.514270140975
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.5965021868881641,
+        "CustomerType": 0.28904721637937586,
+        "Meal": 0.16004429892417668,
+        "ReservedRoomType": 0.40108539067292875
+      },
+      "warnings": [],
+      "iterations": 10,
+      "inertia": 114869.67974719261,
+      "converged": true
+    },
+    {
+      "id": "kmeans-pca3-3-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "pca3",
+      "k": 3,
+      "parameters": {
+        "n_clusters": 3,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 4783,
+          "share": 0.5035266870196863
+        },
+        {
+          "cluster": 1,
+          "count": 2968,
+          "share": 0.3124539425202653
+        },
+        {
+          "cluster": 2,
+          "count": 1748,
+          "share": 0.18401937046004843
+        }
+      ],
+      "variance_retained": 0.6003434843740406,
+      "fit_seconds": 0.14596930000698194,
+      "preprocessing_seconds": 1.8443305999971926,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.20058923085571942,
+          "davies_bouldin": 1.8514784877337516,
+          "calinski_harabasz": 1850.702226859768
+        },
+        "mixed_reference": {
+          "silhouette": 0.13410676859101636,
+          "davies_bouldin": 2.342813528983411,
+          "calinski_harabasz": 1171.5677038162848
+        },
+        "native": {
+          "silhouette": 0.33258082600472477,
+          "davies_bouldin": 1.1334859369863108,
+          "calinski_harabasz": 4039.9223142929973
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.5422394233695275,
+        "CustomerType": 0.23077052881908372,
+        "Meal": 0.17502586680999732,
+        "ReservedRoomType": 0.2771952638809319
+      },
+      "warnings": [],
+      "iterations": 7,
+      "inertia": 81993.005790514,
+      "converged": true
+    },
+    {
+      "id": "kmeans-pca3-4-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "pca3",
+      "k": 4,
+      "parameters": {
+        "n_clusters": 4,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 4519,
+          "share": 0.4757342878197705
+        },
+        {
+          "cluster": 1,
+          "count": 1619,
+          "share": 0.17043899357827139
+        },
+        {
+          "cluster": 2,
+          "count": 2321,
+          "share": 0.2443415096325929
+        },
+        {
+          "cluster": 3,
+          "count": 1040,
+          "share": 0.1094852089693652
+        }
+      ],
+      "variance_retained": 0.6003434843740406,
+      "fit_seconds": 0.2018744999950286,
+      "preprocessing_seconds": 1.8443305999971926,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.18733275829141893,
+          "davies_bouldin": 1.7817080559889782,
+          "calinski_harabasz": 1645.1500291227712
+        },
+        "mixed_reference": {
+          "silhouette": 0.11799403942188698,
+          "davies_bouldin": 2.4004004076628243,
+          "calinski_harabasz": 964.181324033087
+        },
+        "native": {
+          "silhouette": 0.35069451152866615,
+          "davies_bouldin": 1.064192568516079,
+          "calinski_harabasz": 4121.877793859955
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.4588941540933679,
+        "CustomerType": 0.1979424585743205,
+        "Meal": 0.2242152271974276,
+        "ReservedRoomType": 0.3294479437295326
+      },
+      "warnings": [],
+      "iterations": 8,
+      "inertia": 66587.42552789315,
+      "converged": true
+    },
+    {
+      "id": "kmeans-pca3-5-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "pca3",
+      "k": 5,
+      "parameters": {
+        "n_clusters": 5,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2197,
+          "share": 0.23128750394778397
+        },
+        {
+          "cluster": 1,
+          "count": 1022,
+          "share": 0.10759027266028003
+        },
+        {
+          "cluster": 2,
+          "count": 3895,
+          "share": 0.41004316243815137
+        },
+        {
+          "cluster": 3,
+          "count": 1013,
+          "share": 0.10664280450573745
+        },
+        {
+          "cluster": 4,
+          "count": 1372,
+          "share": 0.14443625644804717
+        }
+      ],
+      "variance_retained": 0.6003434843740406,
+      "fit_seconds": 0.28674820001469925,
+      "preprocessing_seconds": 1.8443305999971926,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.11222559955525126,
+          "davies_bouldin": 2.039659231436151,
+          "calinski_harabasz": 1337.4355172406763
+        },
+        "mixed_reference": {
+          "silhouette": 0.05229016466578179,
+          "davies_bouldin": 3.360808586213949,
+          "calinski_harabasz": 751.2517976812927
+        },
+        "native": {
+          "silhouette": 0.34532774716828324,
+          "davies_bouldin": 1.0748122707341872,
+          "calinski_harabasz": 3850.3406089435825
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3899976589454694,
+        "CustomerType": 0.20429423514434733,
+        "Meal": 0.2291671078621147,
+        "ReservedRoomType": 0.2896680752814618
+      },
+      "warnings": [],
+      "iterations": 11,
+      "inertia": 57437.12861434488,
+      "converged": true
+    },
+    {
+      "id": "kmeans-pca3-6-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "pca3",
+      "k": 6,
+      "parameters": {
+        "n_clusters": 6,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 3823,
+          "share": 0.4024634172018107
+        },
+        {
+          "cluster": 1,
+          "count": 944,
+          "share": 0.09937888198757763
+        },
+        {
+          "cluster": 2,
+          "count": 1319,
+          "share": 0.1388567217601853
+        },
+        {
+          "cluster": 3,
+          "count": 895,
+          "share": 0.09422044425729025
+        },
+        {
+          "cluster": 4,
+          "count": 1603,
+          "share": 0.16875460574797346
+        },
+        {
+          "cluster": 5,
+          "count": 915,
+          "share": 0.09632592904516264
+        }
+      ],
+      "variance_retained": 0.6003434843740406,
+      "fit_seconds": 0.4202633000095375,
+      "preprocessing_seconds": 1.8443305999971926,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.10056283393322868,
+          "davies_bouldin": 2.185503985871548,
+          "calinski_harabasz": 1159.3592292889214
+        },
+        "mixed_reference": {
+          "silhouette": 0.0293239218313284,
+          "davies_bouldin": 3.5308176663901207,
+          "calinski_harabasz": 635.4112045650828
+        },
+        "native": {
+          "silhouette": 0.3360606249694176,
+          "davies_bouldin": 1.0860055542034535,
+          "calinski_harabasz": 3641.1366856957707
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3680133734297298,
+        "CustomerType": 0.2164301366903661,
+        "Meal": 0.23199673054895853,
+        "ReservedRoomType": 0.26309340797100816
+      },
+      "warnings": [],
+      "iterations": 10,
+      "inertia": 51550.80908898523,
+      "converged": true
+    },
+    {
+      "id": "gmm-pca5-2-tied-0.005-3",
+      "algorithm": "gmm",
+      "representation": "pca5",
+      "k": 2,
+      "parameters": {
+        "n_components": 2,
+        "covariance_type": "tied",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 8301,
+          "share": 0.8738814612064428
+        },
+        {
+          "cluster": 1,
+          "count": 1198,
+          "share": 0.12611853879355722
+        }
+      ],
+      "variance_retained": 0.7791510707789447,
+      "fit_seconds": 0.6828440999961458,
+      "preprocessing_seconds": 1.7846598000032827,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.30072891170266325,
+          "davies_bouldin": 1.5951189763353386,
+          "calinski_harabasz": 1515.3691819275791
+        },
+        "mixed_reference": {
+          "silhouette": 0.12252278999463988,
+          "davies_bouldin": 2.3191338522691463,
+          "calinski_harabasz": 693.0397519770613
+        },
+        "native": {
+          "silhouette": 0.29740461912846633,
+          "davies_bouldin": 1.4125668330159957,
+          "calinski_harabasz": 1815.5669661097659
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.2983607352445549,
+        "CustomerType": 0.17255647182353254,
+        "Meal": 0.08421682534029554,
+        "ReservedRoomType": 0.14736185837086593
+      },
+      "warnings": [],
+      "iterations": 21,
+      "converged": true,
+      "bic": 575151.2281423844,
+      "aic": 574925.04388878,
+      "fit_log_likelihood": -6.4841643606756305,
+      "evaluation_log_likelihood": -6.450283466902536,
+      "mean_max_probability": 0.9871425152513095,
+      "uncertain_share": 0.0,
+      "mean_entropy": 0.07670135720294094,
+      "min_weight": 0.13318496915376277
+    },
+    {
+      "id": "gmm-pca5-3-tied-0.005-3",
+      "algorithm": "gmm",
+      "representation": "pca5",
+      "k": 3,
+      "parameters": {
+        "n_components": 3,
+        "covariance_type": "tied",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 7292,
+          "share": 0.7676597536582798
+        },
+        {
+          "cluster": 1,
+          "count": 1143,
+          "share": 0.1203284556269081
+        },
+        {
+          "cluster": 2,
+          "count": 1064,
+          "share": 0.11201179071481208
+        }
+      ],
+      "variance_retained": 0.7791510707789447,
+      "fit_seconds": 1.0268515000061598,
+      "preprocessing_seconds": 1.7846598000032827,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.2984915975337329,
+          "davies_bouldin": 1.3925432533307323,
+          "calinski_harabasz": 1921.5195151486507
+        },
+        "mixed_reference": {
+          "silhouette": 0.11518025706351943,
+          "davies_bouldin": 2.270846308600729,
+          "calinski_harabasz": 703.6746111759987
+        },
+        "native": {
+          "silhouette": 0.2607993789487954,
+          "davies_bouldin": 1.3845686508185782,
+          "calinski_harabasz": 1831.4642752977288
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.31688992137425126,
+        "CustomerType": 0.12689713387190926,
+        "Meal": 0.08797393817853254,
+        "ReservedRoomType": 0.10531509067310733
+      },
+      "warnings": [],
+      "iterations": 24,
+      "converged": true,
+      "bic": 565965.7121902076,
+      "aic": 565687.3315703869,
+      "fit_log_likelihood": -6.379834099239627,
+      "evaluation_log_likelihood": -6.38176545896432,
+      "mean_max_probability": 0.9557301536407056,
+      "uncertain_share": 0.058848299821033796,
+      "mean_entropy": 0.12261173342670942,
+      "min_weight": 0.12775233070612238
+    },
+    {
+      "id": "gmm-pca5-4-tied-0.005-3",
+      "algorithm": "gmm",
+      "representation": "pca5",
+      "k": 4,
+      "parameters": {
+        "n_components": 4,
+        "covariance_type": "tied",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 951,
+          "share": 0.10011580166333298
+        },
+        {
+          "cluster": 1,
+          "count": 3606,
+          "share": 0.3796189072533951
+        },
+        {
+          "cluster": 2,
+          "count": 1152,
+          "share": 0.12127592378145068
+        },
+        {
+          "cluster": 3,
+          "count": 3790,
+          "share": 0.3989893673018212
+        }
+      ],
+      "variance_retained": 0.7791510707789447,
+      "fit_seconds": 0.6289853999915067,
+      "preprocessing_seconds": 1.7846598000032827,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.10128683041607564,
+          "davies_bouldin": 2.382584257786873,
+          "calinski_harabasz": 1451.6253682148565
+        },
+        "mixed_reference": {
+          "silhouette": 0.14397099189350088,
+          "davies_bouldin": 2.3122810225095183,
+          "calinski_harabasz": 1190.174158784234
+        },
+        "native": {
+          "silhouette": 0.1972426807800021,
+          "davies_bouldin": 1.6074256143592347,
+          "calinski_harabasz": 2001.7753038585777
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.5093800566435812,
+        "CustomerType": 0.3288622384848118,
+        "Meal": 0.2590012603277707,
+        "ReservedRoomType": 0.21139668471212583
+      },
+      "warnings": [],
+      "iterations": 13,
+      "converged": true,
+      "bic": 557845.9354767369,
+      "aic": 557515.3584906998,
+      "fit_log_likelihood": -6.287524628242232,
+      "evaluation_log_likelihood": -6.3063017355713145,
+      "mean_max_probability": 0.8981467722148683,
+      "uncertain_share": 0.19865248973576166,
+      "mean_entropy": 0.1889357886840374,
+      "min_weight": 0.1259136403175828
+    },
+    {
+      "id": "kmeans-pca5-2-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "pca5",
+      "k": 2,
+      "parameters": {
+        "n_clusters": 2,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 5934,
+          "share": 0.6246973365617433
+        },
+        {
+          "cluster": 1,
+          "count": 3565,
+          "share": 0.37530266343825663
+        }
+      ],
+      "variance_retained": 0.7791510707789447,
+      "fit_seconds": 0.06349830000544898,
+      "preprocessing_seconds": 1.7846598000032827,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.19035404618706045,
+          "davies_bouldin": 2.2736550208343,
+          "calinski_harabasz": 1525.8530135565832
+        },
+        "mixed_reference": {
+          "silhouette": 0.1381125118836771,
+          "davies_bouldin": 2.3715196086945776,
+          "calinski_harabasz": 1468.8214951928194
+        },
+        "native": {
+          "silhouette": 0.24002042262884735,
+          "davies_bouldin": 1.7632537951303895,
+          "calinski_harabasz": 2539.365403649422
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.6198562480524823,
+        "CustomerType": 0.3022840333965588,
+        "Meal": 0.1957936210343966,
+        "ReservedRoomType": 0.3739552817058874
+      },
+      "warnings": [],
+      "iterations": 12,
+      "inertia": 161940.2939644453,
+      "converged": true
+    },
+    {
+      "id": "kmeans-pca5-3-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "pca5",
+      "k": 3,
+      "parameters": {
+        "n_clusters": 3,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 2975,
+          "share": 0.31319086219602066
+        },
+        {
+          "cluster": 1,
+          "count": 4804,
+          "share": 0.5057374460469524
+        },
+        {
+          "cluster": 2,
+          "count": 1720,
+          "share": 0.18107169175702706
+        }
+      ],
+      "variance_retained": 0.7791510707789447,
+      "fit_seconds": 0.09423210000386462,
+      "preprocessing_seconds": 1.7846598000032827,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.2039582886211093,
+          "davies_bouldin": 1.8288200727034871,
+          "calinski_harabasz": 1917.9908861330962
+        },
+        "mixed_reference": {
+          "silhouette": 0.13620608411888346,
+          "davies_bouldin": 2.28702826187306,
+          "calinski_harabasz": 1194.1590544023145
+        },
+        "native": {
+          "silhouette": 0.24507075667220432,
+          "davies_bouldin": 1.4737966616820637,
+          "calinski_harabasz": 2514.2297730127743
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.5441387063684352,
+        "CustomerType": 0.23538629417176646,
+        "Meal": 0.1730135605565211,
+        "ReservedRoomType": 0.2705728325977019
+      },
+      "warnings": [],
+      "iterations": 11,
+      "inertia": 128391.89839959904,
+      "converged": true
+    },
+    {
+      "id": "kmeans-pca5-4-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "pca5",
+      "k": 4,
+      "parameters": {
+        "n_clusters": 4,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 1030,
+          "share": 0.10843246657542899
+        },
+        {
+          "cluster": 1,
+          "count": 4670,
+          "share": 0.4916306979682072
+        },
+        {
+          "cluster": 2,
+          "count": 1531,
+          "share": 0.1611748605116328
+        },
+        {
+          "cluster": 3,
+          "count": 2268,
+          "share": 0.23876197494473103
+        }
+      ],
+      "variance_retained": 0.7791510707789447,
+      "fit_seconds": 0.14407489998848177,
+      "preprocessing_seconds": 1.7846598000032827,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.20353903772565102,
+          "davies_bouldin": 1.716287077483955,
+          "calinski_harabasz": 1752.8702534148038
+        },
+        "mixed_reference": {
+          "silhouette": 0.12201787660520995,
+          "davies_bouldin": 2.3241186577180217,
+          "calinski_harabasz": 975.1210977583308
+        },
+        "native": {
+          "silhouette": 0.26009413612190824,
+          "davies_bouldin": 1.3684573669743894,
+          "calinski_harabasz": 2404.522371241086
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.45503102694262176,
+        "CustomerType": 0.19831515803540417,
+        "Meal": 0.22428529457718574,
+        "ReservedRoomType": 0.32372617455735336
+      },
+      "warnings": [],
+      "iterations": 22,
+      "inertia": 111569.54301371044,
+      "converged": true
+    },
+    {
+      "id": "kmeans-pca5-5-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "pca5",
+      "k": 5,
+      "parameters": {
+        "n_clusters": 5,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 1811,
+          "share": 0.19065164754184652
+        },
+        {
+          "cluster": 1,
+          "count": 3335,
+          "share": 0.35108958837772397
+        },
+        {
+          "cluster": 2,
+          "count": 1373,
+          "share": 0.14454153068744077
+        },
+        {
+          "cluster": 3,
+          "count": 1984,
+          "share": 0.20886409095694283
+        },
+        {
+          "cluster": 4,
+          "count": 996,
+          "share": 0.1048531424360459
+        }
+      ],
+      "variance_retained": 0.7791510707789447,
+      "fit_seconds": 0.1468448000086937,
+      "preprocessing_seconds": 1.7846598000032827,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.11327077328727887,
+          "davies_bouldin": 1.8500491418885887,
+          "calinski_harabasz": 1483.194648811354
+        },
+        "mixed_reference": {
+          "silhouette": 0.0898075138320378,
+          "davies_bouldin": 2.4303091515132698,
+          "calinski_harabasz": 919.6222202387503
+        },
+        "native": {
+          "silhouette": 0.21346511507244054,
+          "davies_bouldin": 1.348678976029797,
+          "calinski_harabasz": 2353.8662096092958
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.4372792516397289,
+        "CustomerType": 0.27591134444303095,
+        "Meal": 0.28048624019331364,
+        "ReservedRoomType": 0.29138369593951324
+      },
+      "warnings": [],
+      "iterations": 29,
+      "inertia": 98809.79292512363,
+      "converged": true
+    },
+    {
+      "id": "kmeans-pca5-6-lloyd-10",
+      "algorithm": "kmeans",
+      "representation": "pca5",
+      "k": 6,
+      "parameters": {
+        "n_clusters": 6,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 5,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 966,
+          "share": 0.1016949152542373
+        },
+        {
+          "cluster": 1,
+          "count": 1050,
+          "share": 0.1105379513633014
+        },
+        {
+          "cluster": 2,
+          "count": 2419,
+          "share": 0.2546583850931677
+        },
+        {
+          "cluster": 3,
+          "count": 3016,
+          "share": 0.31750710601115906
+        },
+        {
+          "cluster": 4,
+          "count": 788,
+          "share": 0.08295610064217286
+        },
+        {
+          "cluster": 5,
+          "count": 1260,
+          "share": 0.13264554163596168
+        }
+      ],
+      "variance_retained": 0.7791510707789447,
+      "fit_seconds": 0.19433870000648312,
+      "preprocessing_seconds": 1.7846598000032827,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.10972807542903812,
+          "davies_bouldin": 1.912872413284737,
+          "calinski_harabasz": 1326.919244895901
+        },
+        "mixed_reference": {
+          "silhouette": 0.06206543500030196,
+          "davies_bouldin": 3.1265203279714107,
+          "calinski_harabasz": 750.0588645986802
+        },
+        "native": {
+          "silhouette": 0.23003646943091768,
+          "davies_bouldin": 1.3571389275230148,
+          "calinski_harabasz": 2202.2947803828442
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.38080992218090737,
+        "CustomerType": 0.25680623654904294,
+        "Meal": 0.2646695377095184,
+        "ReservedRoomType": 0.2687040209141653
+      },
+      "warnings": [],
+      "iterations": 26,
+      "inertia": 90771.93881523462,
+      "converged": true
+    },
+    {
+      "id": "gmm-pca90-3-tied-0.005-4",
+      "algorithm": "gmm",
+      "representation": "pca90",
+      "k": 3,
+      "parameters": {
+        "n_components": 3,
+        "covariance_type": "tied",
+        "reg_covar": 0.005,
+        "n_init": 4,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 9,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 4261,
+          "share": 0.4485735340562164
+        },
+        {
+          "cluster": 1,
+          "count": 4600,
+          "share": 0.48426150121065376
+        },
+        {
+          "cluster": 2,
+          "count": 638,
+          "share": 0.0671649647331298
+        }
+      ],
+      "variance_retained": 0.9211504689663988,
+      "fit_seconds": 1.1296851999941282,
+      "preprocessing_seconds": 0.8767192999948747,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.07319817189848946,
+          "davies_bouldin": 2.696518562618285,
+          "calinski_harabasz": 789.4423232794061
+        },
+        "mixed_reference": {
+          "silhouette": 0.23303171487037397,
+          "davies_bouldin": 1.8757318919022214,
+          "calinski_harabasz": 1715.6458614718858
+        },
+        "native": {
+          "silhouette": 0.1429004455717851,
+          "davies_bouldin": 2.057105158652065,
+          "calinski_harabasz": 1142.4126884864704
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.8330128877977534,
+        "CustomerType": 0.29741674170671384,
+        "Meal": 0.28746418856603384,
+        "ReservedRoomType": 0.2442961233936187
+      },
+      "warnings": [],
+      "iterations": 15,
+      "converged": true,
+      "bic": 693674.1222671595,
+      "aic": 693030.3670838241,
+      "fit_log_likelihood": -7.81522668099691,
+      "evaluation_log_likelihood": -7.832159345463772,
+      "mean_max_probability": 0.9792470717157746,
+      "uncertain_share": 0.042636066954416255,
+      "mean_entropy": 0.047256767212990984,
+      "min_weight": 0.08739785906147918
+    },
+    {
+      "id": "gmm-timing-2-diag-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing",
+      "k": 2,
+      "parameters": {
+        "n_components": 2,
+        "covariance_type": "diag",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 2,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 7596,
+          "share": 0.7996631224339404
+        },
+        {
+          "cluster": 1,
+          "count": 1903,
+          "share": 0.20033687756605958
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.1660093999817036,
+      "preprocessing_seconds": 0.23272800000268035,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.29697655639174664,
+          "davies_bouldin": 1.6049521154716841,
+          "calinski_harabasz": 2273.388951569693
+        },
+        "mixed_reference": {
+          "silhouette": 0.13168710234216158,
+          "davies_bouldin": 2.696942001398015,
+          "calinski_harabasz": 820.8035759027332
+        },
+        "native": {
+          "silhouette": 0.42074498221292483,
+          "davies_bouldin": 1.052921804290471,
+          "calinski_harabasz": 4713.547479804442
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3645787728721579,
+        "CustomerType": 0.12436103236839346,
+        "Meal": 0.12019293603634652,
+        "ReservedRoomType": 0.06714468937154448
+      },
+      "warnings": [],
+      "iterations": 6,
+      "converged": true,
+      "bic": 236471.07672621138,
+      "aic": 236392.7821768868,
+      "fit_log_likelihood": -2.666141602301956,
+      "evaluation_log_likelihood": -2.648089978493912,
+      "mean_max_probability": 0.9224881881570056,
+      "uncertain_share": 0.1384356248026108,
+      "mean_entropy": 0.2848782326314616,
+      "min_weight": 0.25796684393654024
+    },
+    {
+      "id": "gmm-timing-2-full-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing",
+      "k": 2,
+      "parameters": {
+        "n_components": 2,
+        "covariance_type": "full",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 2,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 7296,
+          "share": 0.7680808506158543
+        },
+        {
+          "cluster": 1,
+          "count": 2203,
+          "share": 0.2319191493841457
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.2845736000163015,
+      "preprocessing_seconds": 0.23272800000268035,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.2799911342536282,
+          "davies_bouldin": 1.6615923341438288,
+          "calinski_harabasz": 2316.224310905987
+        },
+        "mixed_reference": {
+          "silhouette": 0.12222034581706237,
+          "davies_bouldin": 2.8042048035164333,
+          "calinski_harabasz": 838.7627704066352
+        },
+        "native": {
+          "silhouette": 0.40478714469798766,
+          "davies_bouldin": 1.1055538201970094,
+          "calinski_harabasz": 4739.235345979022
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3518542950473607,
+        "CustomerType": 0.1306332680557526,
+        "Meal": 0.13631034120263089,
+        "ReservedRoomType": 0.061619520098486945
+      },
+      "warnings": [],
+      "iterations": 9,
+      "converged": true,
+      "bic": 235473.8149572198,
+      "aic": 235378.12161915642,
+      "fit_log_likelihood": -2.654651826334413,
+      "evaluation_log_likelihood": -2.643550161296949,
+      "mean_max_probability": 0.9031724159886892,
+      "uncertain_share": 0.17233392988735657,
+      "mean_entropy": 0.3525523551794381,
+      "min_weight": 0.29351064885010425
+    },
+    {
+      "id": "gmm-timing-3-diag-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing",
+      "k": 3,
+      "parameters": {
+        "n_components": 3,
+        "covariance_type": "diag",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 2,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 5241,
+          "share": 0.5517422886619644
+        },
+        {
+          "cluster": 1,
+          "count": 2588,
+          "share": 0.2724497315506895
+        },
+        {
+          "cluster": 2,
+          "count": 1670,
+          "share": 0.17580797978734602
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.4429525999876205,
+      "preprocessing_seconds": 0.23272800000268035,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.13392227995283573,
+          "davies_bouldin": 2.380205155098666,
+          "calinski_harabasz": 1527.6674370677456
+        },
+        "mixed_reference": {
+          "silhouette": 0.04753311087618719,
+          "davies_bouldin": 3.9047156822060303,
+          "calinski_harabasz": 577.2086412683931
+        },
+        "native": {
+          "silhouette": 0.3049365553779001,
+          "davies_bouldin": 1.2862530022305785,
+          "calinski_harabasz": 4451.207991843085
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3438213504469241,
+        "CustomerType": 0.13528261912148293,
+        "Meal": 0.11330821410883188,
+        "ReservedRoomType": 0.08455403377597197
+      },
+      "warnings": [],
+      "iterations": 15,
+      "converged": true,
+      "bic": 234783.80986034175,
+      "aic": 234662.01833917017,
+      "fit_log_likelihood": -2.6465070082696447,
+      "evaluation_log_likelihood": -2.630268690082692,
+      "mean_max_probability": 0.7316980789821705,
+      "uncertain_share": 0.6015370038951469,
+      "mean_entropy": 0.5424348076672993,
+      "min_weight": 0.215900865661664
+    },
+    {
+      "id": "gmm-timing-3-full-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing",
+      "k": 3,
+      "parameters": {
+        "n_components": 3,
+        "covariance_type": "full",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 2,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 5113,
+          "share": 0.538267186019581
+        },
+        {
+          "cluster": 1,
+          "count": 2882,
+          "share": 0.30340035793241393
+        },
+        {
+          "cluster": 2,
+          "count": 1504,
+          "share": 0.15833245604800505
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.654002399998717,
+      "preprocessing_seconds": 0.23272800000268035,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.12875186868780256,
+          "davies_bouldin": 2.6016219976778765,
+          "calinski_harabasz": 1507.2933859877528
+        },
+        "mixed_reference": {
+          "silhouette": 0.04744131253365712,
+          "davies_bouldin": 4.1063346812934185,
+          "calinski_harabasz": 567.1526411301679
+        },
+        "native": {
+          "silhouette": 0.27144558127641505,
+          "davies_bouldin": 1.6279428231843882,
+          "calinski_harabasz": 3541.8670369613174
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.2980652584350511,
+        "CustomerType": 0.14226660816147654,
+        "Meal": 0.12016460437049709,
+        "ReservedRoomType": 0.08102095239494388
+      },
+      "warnings": [],
+      "iterations": 17,
+      "converged": true,
+      "bic": 234055.53399816898,
+      "aic": 233907.64429388923,
+      "fit_log_likelihood": -2.637930522839329,
+      "evaluation_log_likelihood": -2.6264386695474258,
+      "mean_max_probability": 0.7339242302969783,
+      "uncertain_share": 0.6038530371618065,
+      "mean_entropy": 0.5427784927748716,
+      "min_weight": 0.21986572304256866
+    },
+    {
+      "id": "gmm-timing-4-diag-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing",
+      "k": 4,
+      "parameters": {
+        "n_components": 4,
+        "covariance_type": "diag",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 2,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 819,
+          "share": 0.08621960206337509
+        },
+        {
+          "cluster": 1,
+          "count": 5045,
+          "share": 0.5311085377408148
+        },
+        {
+          "cluster": 2,
+          "count": 1075,
+          "share": 0.11316980734814192
+        },
+        {
+          "cluster": 3,
+          "count": 2560,
+          "share": 0.26950205284766815
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.467631799983792,
+      "preprocessing_seconds": 0.23272800000268035,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.13422169131791284,
+          "davies_bouldin": 2.1330609295451666,
+          "calinski_harabasz": 1210.0792835210548
+        },
+        "mixed_reference": {
+          "silhouette": 0.0303593765576888,
+          "davies_bouldin": 3.782739385535118,
+          "calinski_harabasz": 425.47408787765386
+        },
+        "native": {
+          "silhouette": 0.2929343628178981,
+          "davies_bouldin": 1.0309360871333886,
+          "calinski_harabasz": 4558.627388602453
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.2516787739911764,
+        "CustomerType": 0.10053505437195778,
+        "Meal": 0.11691323658063703,
+        "ReservedRoomType": 0.07245900292610867
+      },
+      "warnings": [],
+      "iterations": 18,
+      "converged": true,
+      "bic": 233515.40982823784,
+      "aic": 233350.12133521927,
+      "fit_log_likelihood": -2.631596938067848,
+      "evaluation_log_likelihood": -2.6216347034925382,
+      "mean_max_probability": 0.6835215536740974,
+      "uncertain_share": 0.7391304347826086,
+      "mean_entropy": 0.5332492220555493,
+      "min_weight": 0.10421399932450402
+    },
+    {
+      "id": "gmm-timing-4-full-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing",
+      "k": 4,
+      "parameters": {
+        "n_components": 4,
+        "covariance_type": "full",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 2,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 3680,
+          "share": 0.387409200968523
+        },
+        {
+          "cluster": 1,
+          "count": 2223,
+          "share": 0.2340246341720181
+        },
+        {
+          "cluster": 2,
+          "count": 2430,
+          "share": 0.2558164017264975
+        },
+        {
+          "cluster": 3,
+          "count": 1166,
+          "share": 0.12274976313296136
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.43964799999957904,
+      "preprocessing_seconds": 0.23272800000268035,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.11923816585129447,
+          "davies_bouldin": 2.203419442412912,
+          "calinski_harabasz": 1266.2023955000436
+        },
+        "mixed_reference": {
+          "silhouette": 0.035507137096210756,
+          "davies_bouldin": 3.9235425079029347,
+          "calinski_harabasz": 446.3101264298406
+        },
+        "native": {
+          "silhouette": 0.32193470886253095,
+          "davies_bouldin": 1.0492568440645877,
+          "calinski_harabasz": 5146.569710912913
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.25396969843992534,
+        "CustomerType": 0.1062000556953335,
+        "Meal": 0.13998544278063063,
+        "ReservedRoomType": 0.0923800452717492
+      },
+      "warnings": [],
+      "iterations": 11,
+      "converged": true,
+      "bic": 233237.4995742331,
+      "aic": 233037.41350373696,
+      "fit_log_likelihood": -2.627979578873164,
+      "evaluation_log_likelihood": -2.612057021124192,
+      "mean_max_probability": 0.7308542514776546,
+      "uncertain_share": 0.5742709758921992,
+      "mean_entropy": 0.4571028064531338,
+      "min_weight": 0.14304579332552722
+    },
+    {
+      "id": "gmm-timing_linear-2-diag-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_linear",
+      "k": 2,
+      "parameters": {
+        "n_components": 2,
+        "covariance_type": "diag",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 2,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 3294,
+          "share": 0.3467733445625855
+        },
+        {
+          "cluster": 1,
+          "count": 6205,
+          "share": 0.6532266554374144
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.2175229999993462,
+      "preprocessing_seconds": 0.23498269999981858,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.21630401663925544,
+          "davies_bouldin": 1.8758449819189549,
+          "calinski_harabasz": 2169.389118314192
+        },
+        "mixed_reference": {
+          "silhouette": 0.09023160188663212,
+          "davies_bouldin": 3.2576578322120286,
+          "calinski_harabasz": 784.0592033896647
+        },
+        "native": {
+          "silhouette": 0.30720734594693,
+          "davies_bouldin": 1.1176502781198256,
+          "calinski_harabasz": 4502.354230358971
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.32759879321318164,
+        "CustomerType": 0.14071893244243588,
+        "Meal": 0.14615534046216844,
+        "ReservedRoomType": 0.044890909591908834
+      },
+      "warnings": [],
+      "iterations": 8,
+      "converged": true,
+      "bic": 246508.62166404127,
+      "aic": 246430.3271147167,
+      "fit_log_likelihood": -2.7793580626081877,
+      "evaluation_log_likelihood": -2.794849627341517,
+      "mean_max_probability": 0.8524968013025813,
+      "uncertain_share": 0.34740498999894726,
+      "mean_entropy": 0.46238852427265165,
+      "min_weight": 0.35902620659801054
+    },
+    {
+      "id": "gmm-timing_linear-2-full-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_linear",
+      "k": 2,
+      "parameters": {
+        "n_components": 2,
+        "covariance_type": "full",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 2,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 5187,
+          "share": 0.5460574797347089
+        },
+        {
+          "cluster": 1,
+          "count": 4312,
+          "share": 0.4539425202652911
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.18001189999631606,
+      "preprocessing_seconds": 0.23498269999981858,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.1601782594137598,
+          "davies_bouldin": 2.1325408506374406,
+          "calinski_harabasz": 1745.4232595425235
+        },
+        "mixed_reference": {
+          "silhouette": 0.06399421378913156,
+          "davies_bouldin": 3.795900400800155,
+          "calinski_harabasz": 626.529094273975
+        },
+        "native": {
+          "silhouette": 0.3252130970598307,
+          "davies_bouldin": 1.1671117876166146,
+          "calinski_harabasz": 4747.108683211617
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.2442303234393235,
+        "CustomerType": 0.11449734778358235,
+        "Meal": 0.16027364419357598,
+        "ReservedRoomType": 0.04401098015349014
+      },
+      "warnings": [],
+      "iterations": 5,
+      "converged": true,
+      "bic": 243728.17287566498,
+      "aic": 243632.4795376016,
+      "fit_log_likelihood": -2.747755188901189,
+      "evaluation_log_likelihood": -2.76113281151162,
+      "mean_max_probability": 0.8515789523832332,
+      "uncertain_share": 0.3212969786293294,
+      "mean_entropy": 0.4675934732013503,
+      "min_weight": 0.45124126476068616
+    },
+    {
+      "id": "gmm-timing_linear-3-diag-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_linear",
+      "k": 3,
+      "parameters": {
+        "n_components": 3,
+        "covariance_type": "diag",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 2,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 3864,
+          "share": 0.4067796610169492
+        },
+        {
+          "cluster": 1,
+          "count": 2836,
+          "share": 0.2985577429203074
+        },
+        {
+          "cluster": 2,
+          "count": 2799,
+          "share": 0.2946625960627434
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.3567719999991823,
+      "preprocessing_seconds": 0.23498269999981858,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.09108424849339493,
+          "davies_bouldin": 2.5318783053771674,
+          "calinski_harabasz": 1388.3906002869455
+        },
+        "mixed_reference": {
+          "silhouette": 0.04283805633187209,
+          "davies_bouldin": 3.9323512961333438,
+          "calinski_harabasz": 562.3630599605056
+        },
+        "native": {
+          "silhouette": 0.3075923464186348,
+          "davies_bouldin": 1.1473590708171624,
+          "calinski_harabasz": 4701.79846536761
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.31158068480251866,
+        "CustomerType": 0.12697335398912646,
+        "Meal": 0.172518956491449,
+        "ReservedRoomType": 0.11103280218971937
+      },
+      "warnings": [],
+      "iterations": 10,
+      "converged": true,
+      "bic": 242917.61335577728,
+      "aic": 242795.8218346057,
+      "fit_log_likelihood": -2.7382506015769104,
+      "evaluation_log_likelihood": -2.73752648308367,
+      "mean_max_probability": 0.7199670046986599,
+      "uncertain_share": 0.6434361511738078,
+      "mean_entropy": 0.5553887885101675,
+      "min_weight": 0.28309977138983666
+    },
+    {
+      "id": "gmm-timing_linear-3-full-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_linear",
+      "k": 3,
+      "parameters": {
+        "n_components": 3,
+        "covariance_type": "full",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 2,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 3208,
+          "share": 0.3377197599747342
+        },
+        {
+          "cluster": 1,
+          "count": 3147,
+          "share": 0.3312980313717233
+        },
+        {
+          "cluster": 2,
+          "count": 3144,
+          "share": 0.3309822086535425
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.40050860002520494,
+      "preprocessing_seconds": 0.23498269999981858,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.08332546720423087,
+          "davies_bouldin": 2.7553489154378106,
+          "calinski_harabasz": 1156.6228372676762
+        },
+        "mixed_reference": {
+          "silhouette": 0.03178969140830276,
+          "davies_bouldin": 4.374337313840008,
+          "calinski_harabasz": 467.0675846186582
+        },
+        "native": {
+          "silhouette": 0.3040516223400761,
+          "davies_bouldin": 1.2949160155266164,
+          "calinski_harabasz": 4098.965275453578
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.2759894097807278,
+        "CustomerType": 0.11347609461979843,
+        "Meal": 0.15527409940438303,
+        "ReservedRoomType": 0.10214533545057632
+      },
+      "warnings": [],
+      "iterations": 10,
+      "converged": true,
+      "bic": 241167.82397602827,
+      "aic": 241019.93427174853,
+      "fit_log_likelihood": -2.7181521607948356,
+      "evaluation_log_likelihood": -2.719628913846641,
+      "mean_max_probability": 0.6965881393694021,
+      "uncertain_share": 0.6678597747131277,
+      "mean_entropy": 0.6025844029900075,
+      "min_weight": 0.30954243894716704
+    },
+    {
+      "id": "gmm-timing_linear-4-diag-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_linear",
+      "k": 4,
+      "parameters": {
+        "n_components": 4,
+        "covariance_type": "diag",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 2,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 4305,
+          "share": 0.45320560058953574
+        },
+        {
+          "cluster": 1,
+          "count": 838,
+          "share": 0.08821981261185388
+        },
+        {
+          "cluster": 2,
+          "count": 2769,
+          "share": 0.29150436888093484
+        },
+        {
+          "cluster": 3,
+          "count": 1587,
+          "share": 0.16707021791767554
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.7719043999968562,
+      "preprocessing_seconds": 0.23498269999981858,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.09339391477392159,
+          "davies_bouldin": 2.624691414086869,
+          "calinski_harabasz": 824.5284303588277
+        },
+        "mixed_reference": {
+          "silhouette": 0.01747874031019205,
+          "davies_bouldin": 4.405881112917491,
+          "calinski_harabasz": 336.53683216838846
+        },
+        "native": {
+          "silhouette": 0.38278352946472627,
+          "davies_bouldin": 0.8962040680119226,
+          "calinski_harabasz": 5268.475026042644
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.2529066441234301,
+        "CustomerType": 0.0878060288953632,
+        "Meal": 0.1505543900239462,
+        "ReservedRoomType": 0.09533177533808905
+      },
+      "warnings": [],
+      "iterations": 38,
+      "converged": true,
+      "bic": 219873.58641740007,
+      "aic": 219708.2979243815,
+      "fit_log_likelihood": -2.477726746874298,
+      "evaluation_log_likelihood": -2.459537650194711,
+      "mean_max_probability": 0.8113882924677208,
+      "uncertain_share": 0.38540899042004423,
+      "mean_entropy": 0.366539322182694,
+      "min_weight": 0.1559273654875419
+    },
+    {
+      "id": "gmm-timing_linear-4-full-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_linear",
+      "k": 4,
+      "parameters": {
+        "n_components": 4,
+        "covariance_type": "full",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 2,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 995,
+          "share": 0.10474786819665229
+        },
+        {
+          "cluster": 1,
+          "count": 2548,
+          "share": 0.26823876197494473
+        },
+        {
+          "cluster": 2,
+          "count": 4164,
+          "share": 0.4383619328350353
+        },
+        {
+          "cluster": 3,
+          "count": 1792,
+          "share": 0.18865143699336773
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.4410048999998253,
+      "preprocessing_seconds": 0.23498269999981858,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.02917690687122925,
+          "davies_bouldin": 2.966941116317888,
+          "calinski_harabasz": 962.8046378432265
+        },
+        "mixed_reference": {
+          "silhouette": 0.02012297784928068,
+          "davies_bouldin": 4.662012624024081,
+          "calinski_harabasz": 398.57456768975317
+        },
+        "native": {
+          "silhouette": 0.1644906818338338,
+          "davies_bouldin": 1.2419371716895309,
+          "calinski_harabasz": 2870.117772907559
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.268046741888885,
+        "CustomerType": 0.11365941100872337,
+        "Meal": 0.16373969873022234,
+        "ReservedRoomType": 0.09597664787601307
+      },
+      "warnings": [],
+      "iterations": 11,
+      "converged": true,
+      "bic": 240356.45860618164,
+      "aic": 240156.37253568548,
+      "fit_log_likelihood": -2.7082764390769642,
+      "evaluation_log_likelihood": -2.713330955296973,
+      "mean_max_probability": 0.6520845917854929,
+      "uncertain_share": 0.7215496368038741,
+      "mean_entropy": 0.5448711175072796,
+      "min_weight": 0.15793359966319226
+    },
+    {
+      "id": "gmm-timing_party-2-diag-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_party",
+      "k": 2,
+      "parameters": {
+        "n_components": 2,
+        "covariance_type": "diag",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 7429,
+          "share": 0.7820823244552058
+        },
+        {
+          "cluster": 1,
+          "count": 2070,
+          "share": 0.2179176755447942
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.23863230002461933,
+      "preprocessing_seconds": 0.5210550999909174,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.2900209129785433,
+          "davies_bouldin": 1.7006700356943782,
+          "calinski_harabasz": 2199.4023258950024
+        },
+        "mixed_reference": {
+          "silhouette": 0.13169007391014242,
+          "davies_bouldin": 2.8144238948374105,
+          "calinski_harabasz": 815.6194122810393
+        },
+        "native": {
+          "silhouette": 0.3571186044409857,
+          "davies_bouldin": 1.4818754502696767,
+          "calinski_harabasz": 2733.027464131241
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.4371057160549365,
+        "CustomerType": 0.12991824612732128,
+        "Meal": 0.1153213280356334,
+        "ReservedRoomType": 0.12206118543134238
+      },
+      "warnings": [],
+      "iterations": 8,
+      "converged": true,
+      "bic": 360407.44930246467,
+      "aic": 360294.3571756625,
+      "fit_log_likelihood": -4.063574152086247,
+      "evaluation_log_likelihood": -4.007360645389041,
+      "mean_max_probability": 0.921251044736186,
+      "uncertain_share": 0.1384356248026108,
+      "mean_entropy": 0.2881307825207792,
+      "min_weight": 0.2647065559344211
+    },
+    {
+      "id": "gmm-timing_party-2-full-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_party",
+      "k": 2,
+      "parameters": {
+        "n_components": 2,
+        "covariance_type": "full",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 6739,
+          "share": 0.7094430992736077
+        },
+        {
+          "cluster": 1,
+          "count": 2760,
+          "share": 0.29055690072639223
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.5689235999889206,
+      "preprocessing_seconds": 0.5210550999909174,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.2691457004553279,
+          "davies_bouldin": 2.0067213334087715,
+          "calinski_harabasz": 1955.0237805664292
+        },
+        "mixed_reference": {
+          "silhouette": 0.12292915864066704,
+          "davies_bouldin": 3.069240469852313,
+          "calinski_harabasz": 836.0639322820032
+        },
+        "native": {
+          "silhouette": 0.32288112015728754,
+          "davies_bouldin": 1.8798270502486742,
+          "calinski_harabasz": 2083.2625051814503
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.37937675980120683,
+        "CustomerType": 0.1627170840471983,
+        "Meal": 0.1161484481780472,
+        "ReservedRoomType": 0.27958082417134733
+      },
+      "warnings": [],
+      "iterations": 15,
+      "converged": true,
+      "bic": 355590.3371159617,
+      "aic": 355425.04862294317,
+      "fit_log_likelihood": -4.008516418404917,
+      "evaluation_log_likelihood": -3.9437188160341425,
+      "mean_max_probability": 0.8832399696117822,
+      "uncertain_share": 0.22402358142962417,
+      "mean_entropy": 0.3985684647926018,
+      "min_weight": 0.3562858817227324
+    },
+    {
+      "id": "gmm-timing_party-3-diag-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_party",
+      "k": 3,
+      "parameters": {
+        "n_components": 3,
+        "covariance_type": "diag",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 6657,
+          "share": 0.7008106116433309
+        },
+        {
+          "cluster": 1,
+          "count": 1734,
+          "share": 0.18254553110853775
+        },
+        {
+          "cluster": 2,
+          "count": 1108,
+          "share": 0.11664385724813138
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.43334029999095947,
+      "preprocessing_seconds": 0.5210550999909174,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.1217583565104608,
+          "davies_bouldin": 2.5816089380665725,
+          "calinski_harabasz": 857.9705706208119
+        },
+        "mixed_reference": {
+          "silhouette": 0.053924319812894576,
+          "davies_bouldin": 3.862426150565087,
+          "calinski_harabasz": 463.6603238092504
+        },
+        "native": {
+          "silhouette": 0.35006924880289503,
+          "davies_bouldin": 1.3765348735698468,
+          "calinski_harabasz": 2511.6660183000936
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3311112098675805,
+        "CustomerType": 0.11549723353204726,
+        "Meal": 0.1201290017998413,
+        "ReservedRoomType": 0.3720936290231816
+      },
+      "warnings": [],
+      "iterations": 11,
+      "converged": true,
+      "bic": 199549.13234481023,
+      "aic": 199375.14445742228,
+      "fit_log_likelihood": -2.248360491522731,
+      "evaluation_log_likelihood": -2.1179539758686734,
+      "mean_max_probability": 0.9996674703875185,
+      "uncertain_share": 0.0,
+      "mean_entropy": 0.0026032849275443846,
+      "min_weight": 0.12209974865747411
+    },
+    {
+      "id": "gmm-timing_party-3-full-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_party",
+      "k": 3,
+      "parameters": {
+        "n_components": 3,
+        "covariance_type": "full",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 1108,
+          "share": 0.11664385724813138
+        },
+        {
+          "cluster": 1,
+          "count": 1734,
+          "share": 0.18254553110853775
+        },
+        {
+          "cluster": 2,
+          "count": 6657,
+          "share": 0.7008106116433309
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.8996037000033539,
+      "preprocessing_seconds": 0.5210550999909174,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.1217583565104608,
+          "davies_bouldin": 2.5816089380665725,
+          "calinski_harabasz": 857.9705706208119
+        },
+        "mixed_reference": {
+          "silhouette": 0.053924319812894576,
+          "davies_bouldin": 3.862426150565087,
+          "calinski_harabasz": 463.66032380925043
+        },
+        "native": {
+          "silhouette": 0.35006924880289503,
+          "davies_bouldin": 1.3765348735698468,
+          "calinski_harabasz": 2511.666018300093
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3311112098675805,
+        "CustomerType": 0.11549723353204726,
+        "Meal": 0.1201290017998413,
+        "ReservedRoomType": 0.37209362902318155
+      },
+      "warnings": [],
+      "iterations": 28,
+      "converged": true,
+      "bic": 196601.48413063638,
+      "aic": 196349.20169392385,
+      "fit_log_likelihood": -2.2140269540698396,
+      "evaluation_log_likelihood": -2.111894856618753,
+      "mean_max_probability": 0.999662740152595,
+      "uncertain_share": 0.0,
+      "mean_entropy": 0.002623366172942513,
+      "min_weight": 0.122106945966498
+    },
+    {
+      "id": "gmm-timing_party-4-diag-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_party",
+      "k": 4,
+      "parameters": {
+        "n_components": 4,
+        "covariance_type": "diag",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 1734,
+          "share": 0.18254553110853775
+        },
+        {
+          "cluster": 1,
+          "count": 120,
+          "share": 0.012632908727234446
+        },
+        {
+          "cluster": 2,
+          "count": 6583,
+          "share": 0.693020317928203
+        },
+        {
+          "cluster": 3,
+          "count": 1062,
+          "share": 0.11180124223602485
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.5796677999896929,
+      "preprocessing_seconds": 0.5210550999909174,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.12090528259489493,
+          "davies_bouldin": 2.2103534502298823,
+          "calinski_harabasz": 707.5568003803014
+        },
+        "mixed_reference": {
+          "silhouette": 0.05021149286624363,
+          "davies_bouldin": 3.351848748818123,
+          "calinski_harabasz": 354.0609850892198
+        },
+        "native": {
+          "silhouette": 0.33364404184844726,
+          "davies_bouldin": 1.1991974438722375,
+          "calinski_harabasz": 1955.6775032149365
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.29070440379874524,
+        "CustomerType": 0.10396415780205662,
+        "Meal": 0.12064729349938828,
+        "ReservedRoomType": 0.3048231469786955
+      },
+      "warnings": [],
+      "iterations": 18,
+      "converged": true,
+      "bic": 196984.93551849527,
+      "aic": 196750.05187052154,
+      "fit_log_likelihood": -2.2185933798475213,
+      "evaluation_log_likelihood": -2.1026282213818424,
+      "mean_max_probability": 0.9937231679468709,
+      "uncertain_share": 0.012317086009053584,
+      "mean_entropy": 0.010678922095018016,
+      "min_weight": 0.029975509000435763
+    },
+    {
+      "id": "gmm-timing_party-4-full-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_party",
+      "k": 4,
+      "parameters": {
+        "n_components": 4,
+        "covariance_type": "full",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 6657,
+          "share": 0.7008106116433309
+        },
+        {
+          "cluster": 1,
+          "count": 869,
+          "share": 0.09148331403305611
+        },
+        {
+          "cluster": 2,
+          "count": 239,
+          "share": 0.02516054321507527
+        },
+        {
+          "cluster": 3,
+          "count": 1734,
+          "share": 0.18254553110853775
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 1.885903300018981,
+      "preprocessing_seconds": 0.5210550999909174,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.11141454792163785,
+          "davies_bouldin": 2.571362144763495,
+          "calinski_harabasz": 659.6997308391403
+        },
+        "mixed_reference": {
+          "silhouette": 0.03910061580363622,
+          "davies_bouldin": 3.53817651458088,
+          "calinski_harabasz": 354.61568405605317
+        },
+        "native": {
+          "silhouette": 0.3286022873883495,
+          "davies_bouldin": 1.450911780447771,
+          "calinski_harabasz": 1827.5997219052463
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.2723344871533497,
+        "CustomerType": 0.09534391129583311,
+        "Meal": 0.12167695864489574,
+        "ReservedRoomType": 0.49269123633297807
+      },
+      "warnings": [],
+      "iterations": 19,
+      "converged": true,
+      "bic": 177215.34866770782,
+      "aic": 176876.0722873013,
+      "fit_log_likelihood": -1.9941581389981875,
+      "evaluation_log_likelihood": -1.9011768000477798,
+      "mean_max_probability": 0.9999962056085915,
+      "uncertain_share": 0.0,
+      "mean_entropy": 3.0023346536751694e-05,
+      "min_weight": 0.02504406985157142
+    },
+    {
+      "id": "gmm-timing_requests-2-diag-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_requests",
+      "k": 2,
+      "parameters": {
+        "n_components": 2,
+        "covariance_type": "diag",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 3978,
+          "share": 0.4187809243078219
+        },
+        {
+          "cluster": 1,
+          "count": 5521,
+          "share": 0.5812190756921781
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.3012149999849498,
+      "preprocessing_seconds": 0.7211141000152566,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.19770217505738272,
+          "davies_bouldin": 2.0533639661296164,
+          "calinski_harabasz": 1839.1526806068073
+        },
+        "mixed_reference": {
+          "silhouette": 0.10768394117708545,
+          "davies_bouldin": 2.9332819602375215,
+          "calinski_harabasz": 1007.190106534577
+        },
+        "native": {
+          "silhouette": 0.31178238172092515,
+          "davies_bouldin": 1.5079083738607006,
+          "calinski_harabasz": 3171.5174037760817
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.45116611450069777,
+        "CustomerType": 0.09273461653097942,
+        "Meal": 0.17495734710594854,
+        "ReservedRoomType": 0.15720152532095164
+      },
+      "warnings": [],
+      "iterations": 2,
+      "converged": true,
+      "bic": 226461.76256924125,
+      "aic": 226348.6704424391,
+      "fit_log_likelihood": -2.5527608387561087,
+      "evaluation_log_likelihood": -2.5637400067930836,
+      "mean_max_probability": 0.999999143390518,
+      "uncertain_share": 0.0,
+      "mean_entropy": 1.7752876260433732e-05,
+      "min_weight": 0.38800874341114794
+    },
+    {
+      "id": "gmm-timing_requests-2-full-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_requests",
+      "k": 2,
+      "parameters": {
+        "n_components": 2,
+        "covariance_type": "full",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 3978,
+          "share": 0.4187809243078219
+        },
+        {
+          "cluster": 1,
+          "count": 5521,
+          "share": 0.5812190756921781
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.6626354000181891,
+      "preprocessing_seconds": 0.7211141000152566,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.19770217505738272,
+          "davies_bouldin": 2.0533639661296164,
+          "calinski_harabasz": 1839.1526806068073
+        },
+        "mixed_reference": {
+          "silhouette": 0.10768394117708545,
+          "davies_bouldin": 2.9332819602375215,
+          "calinski_harabasz": 1007.190106534577
+        },
+        "native": {
+          "silhouette": 0.31178238172092515,
+          "davies_bouldin": 1.5079083738607006,
+          "calinski_harabasz": 3171.5174037760817
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.45116611450069777,
+        "CustomerType": 0.09273461653097942,
+        "Meal": 0.17495734710594854,
+        "ReservedRoomType": 0.15720152532095164
+      },
+      "warnings": [],
+      "iterations": 2,
+      "converged": true,
+      "bic": 222574.56700332105,
+      "aic": 222409.27851030248,
+      "fit_log_likelihood": -2.508191911731626,
+      "evaluation_log_likelihood": -2.5509230212713376,
+      "mean_max_probability": 0.9999991633205199,
+      "uncertain_share": 0.0,
+      "mean_entropy": 1.7400766875987005e-05,
+      "min_weight": 0.38800873689505466
+    },
+    {
+      "id": "gmm-timing_requests-3-diag-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_requests",
+      "k": 3,
+      "parameters": {
+        "n_components": 3,
+        "covariance_type": "diag",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 5227,
+          "share": 0.5502684493104537
+        },
+        {
+          "cluster": 1,
+          "count": 946,
+          "share": 0.09958943046636488
+        },
+        {
+          "cluster": 2,
+          "count": 3326,
+          "share": 0.35014212022318136
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 1.509637200011639,
+      "preprocessing_seconds": 0.7211141000152566,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.19328077384498996,
+          "davies_bouldin": 1.9017438151761012,
+          "calinski_harabasz": 1397.9367791884974
+        },
+        "mixed_reference": {
+          "silhouette": 0.08994614169587516,
+          "davies_bouldin": 2.937134016761544,
+          "calinski_harabasz": 661.0277642006087
+        },
+        "native": {
+          "silhouette": 0.31567224221937074,
+          "davies_bouldin": 1.2088309179183392,
+          "calinski_harabasz": 3029.370423201655
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3517106251094076,
+        "CustomerType": 0.08730866296495882,
+        "Meal": 0.14147796941434612,
+        "ReservedRoomType": 0.11168044506394229
+      },
+      "warnings": [],
+      "iterations": 34,
+      "converged": true,
+      "bic": 212539.80134833688,
+      "aic": 212365.81346094894,
+      "fit_log_likelihood": -2.394886118127512,
+      "evaluation_log_likelihood": -2.436019367241091,
+      "mean_max_probability": 0.9768300438760997,
+      "uncertain_share": 0.04537319717865038,
+      "mean_entropy": 0.0527851045495129,
+      "min_weight": 0.1105884829832137
+    },
+    {
+      "id": "gmm-timing_requests-3-full-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_requests",
+      "k": 3,
+      "parameters": {
+        "n_components": 3,
+        "covariance_type": "full",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 5521,
+          "share": 0.5812190756921781
+        },
+        {
+          "cluster": 1,
+          "count": 3444,
+          "share": 0.3625644804716286
+        },
+        {
+          "cluster": 2,
+          "count": 534,
+          "share": 0.056216443836193286
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.740434200008167,
+      "preprocessing_seconds": 0.7211141000152566,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.1886065653137777,
+          "davies_bouldin": 1.766298228622393,
+          "calinski_harabasz": 1485.1127976494981
+        },
+        "mixed_reference": {
+          "silhouette": 0.0901097195419289,
+          "davies_bouldin": 2.682274782698066,
+          "calinski_harabasz": 683.1671973521142
+        },
+        "native": {
+          "silhouette": 0.2951269171164251,
+          "davies_bouldin": 1.2404799729081029,
+          "calinski_harabasz": 2554.04828819163
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.3500456034723196,
+        "CustomerType": 0.10621568592247084,
+        "Meal": 0.1346278315461115,
+        "ReservedRoomType": 0.11329773009090584
+      },
+      "warnings": [],
+      "iterations": 16,
+      "converged": true,
+      "bic": 220056.4374858981,
+      "aic": 219804.15504918556,
+      "fit_log_likelihood": -2.478582361988603,
+      "evaluation_log_likelihood": -2.5192640712625156,
+      "mean_max_probability": 0.9829015351247957,
+      "uncertain_share": 0.034108853563533006,
+      "mean_entropy": 0.03744004077485397,
+      "min_weight": 0.05562305571296655
+    },
+    {
+      "id": "gmm-timing_requests-4-diag-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_requests",
+      "k": 4,
+      "parameters": {
+        "n_components": 4,
+        "covariance_type": "diag",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 798,
+          "share": 0.08400884303610906
+        },
+        {
+          "cluster": 1,
+          "count": 1791,
+          "share": 0.1885461627539741
+        },
+        {
+          "cluster": 2,
+          "count": 3584,
+          "share": 0.37730287398673545
+        },
+        {
+          "cluster": 3,
+          "count": 3326,
+          "share": 0.35014212022318136
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 0.7230541000026278,
+      "preprocessing_seconds": 0.7211141000152566,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.15342651048532605,
+          "davies_bouldin": 1.9905333400234158,
+          "calinski_harabasz": 1348.2553500160218
+        },
+        "mixed_reference": {
+          "silhouette": 0.0658228282325674,
+          "davies_bouldin": 3.232731617142951,
+          "calinski_harabasz": 576.492380629253
+        },
+        "native": {
+          "silhouette": 0.2878832782547035,
+          "davies_bouldin": 1.2837737707103218,
+          "calinski_harabasz": 2803.1131612543495
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.32812281861438136,
+        "CustomerType": 0.0850017403400027,
+        "Meal": 0.14488963757465567,
+        "ReservedRoomType": 0.09749893105856007
+      },
+      "warnings": [],
+      "iterations": 33,
+      "converged": true,
+      "bic": 205244.12668306803,
+      "aic": 205009.2430350943,
+      "fit_log_likelihood": -2.3117512580375634,
+      "evaluation_log_likelihood": -2.386697074834827,
+      "mean_max_probability": 0.8787054434298389,
+      "uncertain_share": 0.25623749868407203,
+      "mean_entropy": 0.20217920449964985,
+      "min_weight": 0.09907939484452458
+    },
+    {
+      "id": "gmm-timing_requests-4-full-0.005-3",
+      "algorithm": "gmm",
+      "representation": "timing_requests",
+      "k": 4,
+      "parameters": {
+        "n_components": 4,
+        "covariance_type": "full",
+        "reg_covar": 0.005,
+        "n_init": 3,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "fit_rows": 44329,
+      "evaluation_rows": 9499,
+      "dimensions": 3,
+      "sizes": [
+        {
+          "cluster": 0,
+          "count": 1198,
+          "share": 0.12611853879355722
+        },
+        {
+          "cluster": 1,
+          "count": 4321,
+          "share": 0.4548899884198337
+        },
+        {
+          "cluster": 2,
+          "count": 1200,
+          "share": 0.12632908727234446
+        },
+        {
+          "cluster": 3,
+          "count": 2780,
+          "share": 0.29266238551426466
+        }
+      ],
+      "variance_retained": null,
+      "fit_seconds": 1.4034281999920495,
+      "preprocessing_seconds": 0.7211141000152566,
+      "metrics": {
+        "behaviour_reference": {
+          "silhouette": 0.16931313670298068,
+          "davies_bouldin": 2.209530889370963,
+          "calinski_harabasz": 1403.9161148100593
+        },
+        "mixed_reference": {
+          "silhouette": 0.07063848287570641,
+          "davies_bouldin": 3.3372177685932902,
+          "calinski_harabasz": 607.4661309898469
+        },
+        "native": {
+          "silhouette": 0.2534104395605721,
+          "davies_bouldin": 2.4889220103747154,
+          "calinski_harabasz": 1987.3511842266012
+        }
+      },
+      "category_cramers_v": {
+        "MarketSegment": 0.32799320451398717,
+        "CustomerType": 0.10585980780922499,
+        "Meal": 0.1586881480398153,
+        "ReservedRoomType": 0.11448805402639198
+      },
+      "warnings": [],
+      "iterations": 50,
+      "converged": true,
+      "bic": 180413.17049857363,
+      "aic": 180073.8941181671,
+      "fit_log_likelihood": -2.0302273243042603,
+      "evaluation_log_likelihood": -2.082213787453184,
+      "mean_max_probability": 0.9385303579797232,
+      "uncertain_share": 0.11485419517843984,
+      "mean_entropy": 0.10853745897465489,
+      "min_weight": 0.12435605440055993
+    }
+  ]
+}

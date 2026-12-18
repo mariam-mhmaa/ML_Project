@@ -1,0 +1,376 @@
+{
+  "representation": "mixed",
+  "k": 4,
+  "baseline_run_id": "39e37aa811cd479aba22a4e67b907275",
+  "path": "outputs/clustering/phase2/stability/39e37aa811cd479aba22a4e67b907275",
+  "trials": [
+    {
+      "mode": "initialization",
+      "seed": 17,
+      "run_id": "f75e73dbd34d4fbda69486547bbbecf7",
+      "fit_rows": 44329,
+      "fit_seconds": 0.369151699997019,
+      "cache_hit": false,
+      "iterations": 19,
+      "iteration_cap": false,
+      "cluster_sizes": [
+        {
+          "cluster": 0,
+          "count": 4413,
+          "share": 0.46457521844404676
+        },
+        {
+          "cluster": 1,
+          "count": 1599,
+          "share": 0.168333508790399
+        },
+        {
+          "cluster": 2,
+          "count": 2901,
+          "share": 0.3054005684808927
+        },
+        {
+          "cluster": 3,
+          "count": 586,
+          "share": 0.06169070428466154
+        }
+      ],
+      "ari_to_base": 0.9974489128660484,
+      "minimum_share": 0.06169070428466154,
+      "maximum_share": 0.46457521844404676,
+      "assigned_clusters": 4,
+      "warnings": []
+    },
+    {
+      "mode": "initialization",
+      "seed": 31,
+      "run_id": "a080d961bdbe43fdbaa722104fec2f68",
+      "fit_rows": 44329,
+      "fit_seconds": 0.32272749999538064,
+      "cache_hit": true,
+      "iterations": 14,
+      "iteration_cap": false,
+      "cluster_sizes": [
+        {
+          "cluster": 0,
+          "count": 4413,
+          "share": 0.46457521844404676
+        },
+        {
+          "cluster": 1,
+          "count": 2901,
+          "share": 0.3054005684808927
+        },
+        {
+          "cluster": 2,
+          "count": 586,
+          "share": 0.06169070428466154
+        },
+        {
+          "cluster": 3,
+          "count": 1599,
+          "share": 0.168333508790399
+        }
+      ],
+      "ari_to_base": 0.9974489128660484,
+      "minimum_share": 0.06169070428466154,
+      "maximum_share": 0.46457521844404676,
+      "assigned_clusters": 4,
+      "warnings": []
+    },
+    {
+      "mode": "initialization",
+      "seed": 73,
+      "run_id": "1905c5e90ff94b428cd8b6a6090c1490",
+      "fit_rows": 44329,
+      "fit_seconds": 0.344412900012685,
+      "cache_hit": true,
+      "iterations": 15,
+      "iteration_cap": false,
+      "cluster_sizes": [
+        {
+          "cluster": 0,
+          "count": 2901,
+          "share": 0.3054005684808927
+        },
+        {
+          "cluster": 1,
+          "count": 4413,
+          "share": 0.46457521844404676
+        },
+        {
+          "cluster": 2,
+          "count": 586,
+          "share": 0.06169070428466154
+        },
+        {
+          "cluster": 3,
+          "count": 1599,
+          "share": 0.168333508790399
+        }
+      ],
+      "ari_to_base": 0.9974489128660484,
+      "minimum_share": 0.06169070428466154,
+      "maximum_share": 0.46457521844404676,
+      "assigned_clusters": 4,
+      "warnings": []
+    },
+    {
+      "mode": "initialization",
+      "seed": 101,
+      "run_id": "f27580e458f7456fbc25c8f0fd08dd9e",
+      "fit_rows": 44329,
+      "fit_seconds": 0.2646198000002187,
+      "cache_hit": true,
+      "iterations": 10,
+      "iteration_cap": false,
+      "cluster_sizes": [
+        {
+          "cluster": 0,
+          "count": 2901,
+          "share": 0.3054005684808927
+        },
+        {
+          "cluster": 1,
+          "count": 1599,
+          "share": 0.168333508790399
+        },
+        {
+          "cluster": 2,
+          "count": 4413,
+          "share": 0.46457521844404676
+        },
+        {
+          "cluster": 3,
+          "count": 586,
+          "share": 0.06169070428466154
+        }
+      ],
+      "ari_to_base": 0.9974489128660484,
+      "minimum_share": 0.06169070428466154,
+      "maximum_share": 0.46457521844404676,
+      "assigned_clusters": 4,
+      "warnings": []
+    },
+    {
+      "mode": "group_subsample",
+      "seed": 29,
+      "run_id": "d2e07555f17646c89d5742c0d6955933",
+      "fit_rows": 35321,
+      "fit_seconds": 0.20313069998519495,
+      "cache_hit": false,
+      "iterations": 13,
+      "iteration_cap": false,
+      "cluster_sizes": [
+        {
+          "cluster": 0,
+          "count": 2886,
+          "share": 0.3038214548899884
+        },
+        {
+          "cluster": 1,
+          "count": 4440,
+          "share": 0.46741762290767447
+        },
+        {
+          "cluster": 2,
+          "count": 1585,
+          "share": 0.1668596694388883
+        },
+        {
+          "cluster": 3,
+          "count": 588,
+          "share": 0.06190125276344879
+        }
+      ],
+      "ari_to_base": 0.9808527925363414,
+      "minimum_share": 0.06190125276344879,
+      "maximum_share": 0.46741762290767447,
+      "assigned_clusters": 4,
+      "warnings": []
+    },
+    {
+      "mode": "group_subsample",
+      "seed": 53,
+      "run_id": "3c80603642ff4936aabd9c6652242bba",
+      "fit_rows": 35107,
+      "fit_seconds": 0.21277189999818802,
+      "cache_hit": false,
+      "iterations": 15,
+      "iteration_cap": false,
+      "cluster_sizes": [
+        {
+          "cluster": 0,
+          "count": 1638,
+          "share": 0.17243920412675018
+        },
+        {
+          "cluster": 1,
+          "count": 2878,
+          "share": 0.30297926097483946
+        },
+        {
+          "cluster": 2,
+          "count": 586,
+          "share": 0.06169070428466154
+        },
+        {
+          "cluster": 3,
+          "count": 4397,
+          "share": 0.4628908306137488
+        }
+      ],
+      "ari_to_base": 0.9880606094960819,
+      "minimum_share": 0.06169070428466154,
+      "maximum_share": 0.4628908306137488,
+      "assigned_clusters": 4,
+      "warnings": []
+    },
+    {
+      "mode": "group_subsample",
+      "seed": 79,
+      "run_id": "09a94c22eab74e049e0420db62378e66",
+      "fit_rows": 35104,
+      "fit_seconds": 0.23257490000105463,
+      "cache_hit": false,
+      "iterations": 34,
+      "iteration_cap": false,
+      "cluster_sizes": [
+        {
+          "cluster": 0,
+          "count": 4391,
+          "share": 0.46225918517738707
+        },
+        {
+          "cluster": 1,
+          "count": 2874,
+          "share": 0.302558164017265
+        },
+        {
+          "cluster": 2,
+          "count": 1646,
+          "share": 0.17328139804189915
+        },
+        {
+          "cluster": 3,
+          "count": 588,
+          "share": 0.06190125276344879
+        }
+      ],
+      "ari_to_base": 0.979896645111695,
+      "minimum_share": 0.06190125276344879,
+      "maximum_share": 0.46225918517738707,
+      "assigned_clusters": 4,
+      "warnings": []
+    },
+    {
+      "mode": "group_subsample",
+      "seed": 113,
+      "run_id": "397328f9f58a41659be978b7d2ab2353",
+      "fit_rows": 35452,
+      "fit_seconds": 0.23782330000540242,
+      "cache_hit": false,
+      "iterations": 9,
+      "iteration_cap": false,
+      "cluster_sizes": [
+        {
+          "cluster": 0,
+          "count": 1607,
+          "share": 0.16917570270554796
+        },
+        {
+          "cluster": 1,
+          "count": 2905,
+          "share": 0.3058216654384672
+        },
+        {
+          "cluster": 2,
+          "count": 4401,
+          "share": 0.4633119275713233
+        },
+        {
+          "cluster": 3,
+          "count": 586,
+          "share": 0.06169070428466154
+        }
+      ],
+      "ari_to_base": 0.9905953727640922,
+      "minimum_share": 0.06169070428466154,
+      "maximum_share": 0.4633119275713233,
+      "assigned_clusters": 4,
+      "warnings": []
+    }
+  ],
+  "ari": {
+    "group_subsample": {
+      "mean": 0.982315214605735,
+      "std": 0.005994203876999737,
+      "min": 0.9728060483052752,
+      "max": 0.9905953727640922
+    },
+    "initialization": {
+      "mean": 0.9989795651464194,
+      "std": 0.0013173757312691192,
+      "min": 0.9974489128660484,
+      "max": 1.0
+    }
+  },
+  "cluster_jaccard": [
+    {
+      "mode": "group_subsample",
+      "anchor": 0,
+      "mean": 0.9779494694114539,
+      "min": 0.9648271679805943,
+      "max": 0.9881987577639751
+    },
+    {
+      "mode": "group_subsample",
+      "anchor": 1,
+      "mean": 0.9931687940060228,
+      "min": 0.98943345323741,
+      "max": 0.9959202175883953
+    },
+    {
+      "mode": "group_subsample",
+      "anchor": 2,
+      "mean": 0.9862091482892175,
+      "min": 0.9815005138746146,
+      "max": 0.9914383561643836
+    },
+    {
+      "mode": "group_subsample",
+      "anchor": 3,
+      "mean": 0.9982993197278911,
+      "min": 0.9965986394557823,
+      "max": 1.0
+    },
+    {
+      "mode": "initialization",
+      "anchor": 0,
+      "mean": 0.9968730456535334,
+      "min": 0.9968730456535334,
+      "max": 0.9968730456535334
+    },
+    {
+      "mode": "initialization",
+      "anchor": 1,
+      "mean": 0.9990935871289373,
+      "min": 0.9990935871289373,
+      "max": 0.9990935871289373
+    },
+    {
+      "mode": "initialization",
+      "anchor": 2,
+      "mean": 0.9969072164948454,
+      "min": 0.9969072164948454,
+      "max": 0.9969072164948454
+    },
+    {
+      "mode": "initialization",
+      "anchor": 3,
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    }
+  ]
+}

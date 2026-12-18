@@ -1,0 +1,69 @@
+{
+  "id": "gmm-bounded-4-full-0.02-2",
+  "algorithm": "gmm",
+  "representation": "bounded",
+  "k": 4,
+  "parameters": {
+    "n_components": 4,
+    "covariance_type": "full",
+    "reg_covar": 0.02,
+    "n_init": 2,
+    "init_params": "kmeans",
+    "max_iter": 200,
+    "tol": 0.001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": 0.24934754305623796,
+      "davies_bouldin": 1.4909710630259445,
+      "calinski_harabasz": 846.4522549108626
+    },
+    "no_history": {
+      "silhouette": 0.27651207154761714,
+      "davies_bouldin": 1.4290888977298555,
+      "calinski_harabasz": 987.3703944487078
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 600,
+      "share": 0.06316454363617223
+    },
+    {
+      "cluster": 1,
+      "count": 8899,
+      "share": 0.9368354563638278
+    }
+  ],
+  "min_share": 0.06316454363617223,
+  "occupied": 2,
+  "preprocessor_warnings": [
+    "Constant fitting column MarketSegment=<Missing>",
+    "Constant fitting column MarketSegment=<Unseen>",
+    "Constant fitting column CustomerType=<Missing>",
+    "Constant fitting column CustomerType=<Unseen>",
+    "Constant fitting column Meal=<Missing>",
+    "Constant fitting column Meal=<Unseen>",
+    "Constant fitting column ReservedRoomType=<Missing>",
+    "Constant fitting column ReservedRoomType=<Unseen>"
+  ],
+  "warnings": [],
+  "fit_seconds": 3.5439393000269774,
+  "preprocessing_seconds": 0.8231498999812175,
+  "dimensions": 38,
+  "scoring_seconds": 0.43840410001575947,
+  "iterations": 17,
+  "converged": true,
+  "bic": -3120294.350461795,
+  "aic": -3147427.761499946,
+  "fit_log_likelihood": 35.57113584222457,
+  "evaluation_log_likelihood": 35.59980324242436,
+  "mean_max_probability": 0.4194971190878214,
+  "uncertain_share": 1.0,
+  "mean_entropy": 0.8021596527650208,
+  "min_weight": 0.009396291797215347
+}

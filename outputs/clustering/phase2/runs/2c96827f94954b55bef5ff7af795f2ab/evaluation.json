@@ -1,0 +1,287 @@
+{
+  "run_id": "2c96827f94954b55bef5ff7af795f2ab",
+  "purpose": "shared_5000_confirmation",
+  "representation": "history_bounded",
+  "k": 5,
+  "seed": 42,
+  "fit_rows": 44329,
+  "validation_rows": 9499,
+  "silhouette_rows": 5000,
+  "fit_ids_sha256": "5a75999458db4fb866e91e6c9c77ed37acb9f2ec6807c84ac7ea1ec5e68e87a2",
+  "sampling": null,
+  "metrics": [
+    {
+      "metric": "inertia",
+      "value": 161108.36594971415,
+      "population": "h2-987be5f609f33094/fit",
+      "space": "native:d0a35dfdd69f543c26257215a99dc31f2e7c170695b596b5968d876398d7fb87",
+      "rows": 44329,
+      "ids_sha256": "5a75999458db4fb866e91e6c9c77ed37acb9f2ec6807c84ac7ea1ec5e68e87a2",
+      "reason": null
+    },
+    {
+      "metric": "silhouette",
+      "value": 0.16337936199176614,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:d0a35dfdd69f543c26257215a99dc31f2e7c170695b596b5968d876398d7fb87",
+      "rows": 5000,
+      "ids_sha256": "39a747058bd922840927ee1876066caa6b4d6370f7e9f21539663978cf8dd3da",
+      "reason": null,
+      "view": "native"
+    },
+    {
+      "metric": "davies_bouldin",
+      "value": 1.7555871398903764,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:d0a35dfdd69f543c26257215a99dc31f2e7c170695b596b5968d876398d7fb87",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "native"
+    },
+    {
+      "metric": "calinski_harabasz",
+      "value": 1490.280184331417,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:d0a35dfdd69f543c26257215a99dc31f2e7c170695b596b5968d876398d7fb87",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "native"
+    },
+    {
+      "metric": "silhouette",
+      "value": 0.07053315708940286,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "primary:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 5000,
+      "ids_sha256": "39a747058bd922840927ee1876066caa6b4d6370f7e9f21539663978cf8dd3da",
+      "reason": null,
+      "view": "primary"
+    },
+    {
+      "metric": "davies_bouldin",
+      "value": 2.94181991367817,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "primary:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "primary"
+    },
+    {
+      "metric": "calinski_harabasz",
+      "value": 631.7266493228108,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "primary:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "primary"
+    },
+    {
+      "metric": "silhouette",
+      "value": 0.09607236138251847,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "no_history:e1bd71f95e1f6e929662a4dd8cb77f6469e764ff30823e1f8871cc90d0616fcf",
+      "rows": 5000,
+      "ids_sha256": "39a747058bd922840927ee1876066caa6b4d6370f7e9f21539663978cf8dd3da",
+      "reason": null,
+      "view": "no_history"
+    },
+    {
+      "metric": "davies_bouldin",
+      "value": 2.8364969358889707,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "no_history:e1bd71f95e1f6e929662a4dd8cb77f6469e764ff30823e1f8871cc90d0616fcf",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "no_history"
+    },
+    {
+      "metric": "calinski_harabasz",
+      "value": 735.8094030058223,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "no_history:e1bd71f95e1f6e929662a4dd8cb77f6469e764ff30823e1f8871cc90d0616fcf",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "no_history"
+    }
+  ],
+  "cluster_sizes": [
+    {
+      "cluster": 0,
+      "count": 802,
+      "share": 0.08442993999368355
+    },
+    {
+      "cluster": 1,
+      "count": 1054,
+      "share": 0.11095904832087589
+    },
+    {
+      "cluster": 2,
+      "count": 3466,
+      "share": 0.3648805137382882
+    },
+    {
+      "cluster": 3,
+      "count": 1492,
+      "share": 0.1570691651752816
+    },
+    {
+      "cluster": 4,
+      "count": 2685,
+      "share": 0.2826613327718707
+    }
+  ],
+  "fit_cluster_sizes": [
+    {
+      "cluster": 0,
+      "count": 3917,
+      "share": 0.08836202034785355
+    },
+    {
+      "cluster": 1,
+      "count": 4946,
+      "share": 0.11157481558347808
+    },
+    {
+      "cluster": 2,
+      "count": 14915,
+      "share": 0.3364614586388143
+    },
+    {
+      "cluster": 3,
+      "count": 7674,
+      "share": 0.17311466534322903
+    },
+    {
+      "cluster": 4,
+      "count": 12877,
+      "share": 0.290487040086625
+    }
+  ],
+  "silhouette_coverage": [
+    {
+      "cluster": 0,
+      "evaluation_count": 802,
+      "evaluation_share": 0.08442993999368355,
+      "panel_count": 444,
+      "below_one_percent": false,
+      "panel_share": 0.0888
+    },
+    {
+      "cluster": 1,
+      "evaluation_count": 1054,
+      "evaluation_share": 0.11095904832087589,
+      "panel_count": 538,
+      "below_one_percent": false,
+      "panel_share": 0.1076
+    },
+    {
+      "cluster": 2,
+      "evaluation_count": 3466,
+      "evaluation_share": 0.3648805137382882,
+      "panel_count": 1824,
+      "below_one_percent": false,
+      "panel_share": 0.3648
+    },
+    {
+      "cluster": 3,
+      "evaluation_count": 1492,
+      "evaluation_share": 0.1570691651752816,
+      "panel_count": 806,
+      "below_one_percent": false,
+      "panel_share": 0.1612
+    },
+    {
+      "cluster": 4,
+      "evaluation_count": 2685,
+      "evaluation_share": 0.2826613327718707,
+      "panel_count": 1388,
+      "below_one_percent": false,
+      "panel_share": 0.2776
+    }
+  ],
+  "timing_and_convergence": {
+    "fit_seconds": 0.8795026000007056,
+    "score_seconds": 0.7235294999845792,
+    "iterations": 17,
+    "converged": null,
+    "reached_iteration_cap": false
+  },
+  "diagnostics": {
+    "native_dimensions": 33,
+    "fit_label_count": 5,
+    "validation_label_count": 5,
+    "fit_cache_hit": true,
+    "transform_build_seconds": 0.0,
+    "same_encoded_input_collisions": 14
+  },
+  "warnings": [],
+  "categories": {
+    "MarketSegment": {
+      "fitting_counts": {
+        "Online TA": 21634,
+        "Offline TA/TO": 9126,
+        "Groups": 7856,
+        "Direct": 3536,
+        "Corporate": 1744,
+        "Complementary": 297,
+        "Aviation": 134,
+        "Undefined": 2
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "CustomerType": {
+      "fitting_counts": {
+        "Transient": 33037,
+        "Transient-Party": 9786,
+        "Contract": 1337,
+        "Group": 169
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "Meal": {
+      "fitting_counts": {
+        "BB": 35096,
+        "SC": 5974,
+        "HB": 3218,
+        "FB": 41
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "ReservedRoomType": {
+      "fitting_counts": {
+        "A": 34987,
+        "D": 6590,
+        "F": 1021,
+        "E": 841,
+        "B": 619,
+        "G": 268,
+        "C": 3
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    }
+  },
+  "paths": {
+    "configuration": "outputs/clustering/phase2/runs/2c96827f94954b55bef5ff7af795f2ab/configuration.json",
+    "evaluation": "outputs/clustering/phase2/runs/2c96827f94954b55bef5ff7af795f2ab/evaluation.json",
+    "summary_profiles": "outputs/clustering/phase2/runs/2c96827f94954b55bef5ff7af795f2ab/summary_profiles.csv"
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "run_id": "38899da7d8f1447ab0adfcc3481682d3",
+  "purpose": "feature_screen",
+  "representation": "history_flag",
+  "k": 4,
+  "seed": 42,
+  "fit_rows": 44329,
+  "validation_rows": 9499,
+  "silhouette_rows": 3000,
+  "fit_ids_sha256": "5a75999458db4fb866e91e6c9c77ed37acb9f2ec6807c84ac7ea1ec5e68e87a2",
+  "sampling": null,
+  "metrics": [
+    {
+      "metric": "inertia",
+      "value": 172921.97344818676,
+      "population": "h2-987be5f609f33094/fit",
+      "space": "native:7618a091ce7f47404a1e8a3e73911df68a688497ddeb7b08407fd3d4c31cfb51",
+      "rows": 44329,
+      "ids_sha256": "5a75999458db4fb866e91e6c9c77ed37acb9f2ec6807c84ac7ea1ec5e68e87a2",
+      "reason": null
+    },
+    {
+      "metric": "silhouette",
+      "value": 0.1837911813271666,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:7618a091ce7f47404a1e8a3e73911df68a688497ddeb7b08407fd3d4c31cfb51",
+      "rows": 3000,
+      "ids_sha256": "fc76496fe403b539138987a965643db53c5e5203e176c3a45940cd1469d53fdc",
+      "reason": null,
+      "view": "native"
+    },
+    {
+      "metric": "davies_bouldin",
+      "value": 1.7306047788932082,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:7618a091ce7f47404a1e8a3e73911df68a688497ddeb7b08407fd3d4c31cfb51",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "native"
+    },
+    {
+      "metric": "calinski_harabasz",
+      "value": 1568.6884567476945,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:7618a091ce7f47404a1e8a3e73911df68a688497ddeb7b08407fd3d4c31cfb51",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "native"
+    },
+    {
+      "metric": "silhouette",
+      "value": 0.071883809303605,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "primary:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 3000,
+      "ids_sha256": "fc76496fe403b539138987a965643db53c5e5203e176c3a45940cd1469d53fdc",
+      "reason": null,
+      "view": "primary"
+    },
+    {
+      "metric": "davies_bouldin",
+      "value": 2.8636099154569,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "primary:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "primary"
+    },
+    {
+      "metric": "calinski_harabasz",
+      "value": 652.1458950964376,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "primary:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "primary"
+    },
+    {
+      "metric": "silhouette",
+      "value": 0.09399241679016684,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "no_history:e1bd71f95e1f6e929662a4dd8cb77f6469e764ff30823e1f8871cc90d0616fcf",
+      "rows": 3000,
+      "ids_sha256": "fc76496fe403b539138987a965643db53c5e5203e176c3a45940cd1469d53fdc",
+      "reason": null,
+      "view": "no_history"
+    },
+    {
+      "metric": "davies_bouldin",
+      "value": 2.689859509421189,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "no_history:e1bd71f95e1f6e929662a4dd8cb77f6469e764ff30823e1f8871cc90d0616fcf",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "no_history"
+    },
+    {
+      "metric": "calinski_harabasz",
+      "value": 760.6292513743559,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "no_history:e1bd71f95e1f6e929662a4dd8cb77f6469e764ff30823e1f8871cc90d0616fcf",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "no_history"
+    }
+  ],
+  "cluster_sizes": [
+    {
+      "cluster": 0,
+      "count": 4662,
+      "share": 0.49078850405305824
+    },
+    {
+      "cluster": 1,
+      "count": 1525,
+      "share": 0.16054321507527108
+    },
+    {
+      "cluster": 2,
+      "count": 2280,
+      "share": 0.24002526581745448
+    },
+    {
+      "cluster": 3,
+      "count": 1032,
+      "share": 0.10864301505421624
+    }
+  ],
+  "fit_cluster_sizes": [
+    {
+      "cluster": 0,
+      "count": 20774,
+      "share": 0.46863227232737037
+    },
+    {
+      "cluster": 1,
+      "count": 8304,
+      "share": 0.18732658079361142
+    },
+    {
+      "cluster": 2,
+      "count": 10227,
+      "share": 0.2307067608112071
+    },
+    {
+      "cluster": 3,
+      "count": 5024,
+      "share": 0.11333438606781114
+    }
+  ],
+  "silhouette_coverage": [
+    {
+      "cluster": 0,
+      "evaluation_count": 4662,
+      "evaluation_share": 0.49078850405305824,
+      "panel_count": 1511,
+      "below_one_percent": false,
+      "panel_share": 0.5036666666666667
+    },
+    {
+      "cluster": 1,
+      "evaluation_count": 1525,
+      "evaluation_share": 0.16054321507527108,
+      "panel_count": 461,
+      "below_one_percent": false,
+      "panel_share": 0.15366666666666667
+    },
+    {
+      "cluster": 2,
+      "evaluation_count": 2280,
+      "evaluation_share": 0.24002526581745448,
+      "panel_count": 718,
+      "below_one_percent": false,
+      "panel_share": 0.23933333333333334
+    },
+    {
+      "cluster": 3,
+      "evaluation_count": 1032,
+      "evaluation_share": 0.10864301505421624,
+      "panel_count": 310,
+      "below_one_percent": false,
+      "panel_share": 0.10333333333333333
+    }
+  ],
+  "timing_and_convergence": {
+    "fit_seconds": 0.8328198999806773,
+    "score_seconds": 0.6736800000071526,
+    "iterations": 34,
+    "converged": null,
+    "reached_iteration_cap": false
+  },
+  "diagnostics": {
+    "native_dimensions": 31,
+    "fit_label_count": 4,
+    "validation_label_count": 4,
+    "fit_cache_hit": false,
+    "transform_build_seconds": 2.142774500011001,
+    "same_encoded_input_collisions": 76
+  },
+  "warnings": [],
+  "categories": {
+    "MarketSegment": {
+      "fitting_counts": {
+        "Online TA": 21634,
+        "Offline TA/TO": 9126,
+        "Groups": 7856,
+        "Direct": 3536,
+        "Corporate": 1744,
+        "Complementary": 297,
+        "Aviation": 134,
+        "Undefined": 2
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "CustomerType": {
+      "fitting_counts": {
+        "Transient": 33037,
+        "Transient-Party": 9786,
+        "Contract": 1337,
+        "Group": 169
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "Meal": {
+      "fitting_counts": {
+        "BB": 35096,
+        "SC": 5974,
+        "HB": 3218,
+        "FB": 41
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "ReservedRoomType": {
+      "fitting_counts": {
+        "A": 34987,
+        "D": 6590,
+        "F": 1021,
+        "E": 841,
+        "B": 619,
+        "G": 268,
+        "C": 3
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    }
+  },
+  "paths": {
+    "configuration": "outputs/clustering/phase2/runs/38899da7d8f1447ab0adfcc3481682d3/configuration.json",
+    "evaluation": "outputs/clustering/phase2/runs/38899da7d8f1447ab0adfcc3481682d3/evaluation.json",
+    "summary_profiles": "outputs/clustering/phase2/runs/38899da7d8f1447ab0adfcc3481682d3/summary_profiles.csv"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "gmm-numeric-4-diag-0.001-2",
+  "rows": 9501,
+  "panel": {
+    "method": "uniform_without_replacement",
+    "seed": 42,
+    "requested": 3000,
+    "rows": 3000,
+    "parent_rows": 9501,
+    "parent_ordered_ids_sha256": "88c81c74437b33ab786542118cbb026732f04388d2ae3dd1613e7b0fa25c29c0",
+    "ordered_ids_sha256": "d2cc7edb4a26cafdd5d149b2d2bb2a975e860410c36f8962bbb3f5d0ee98478f"
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 1009,
+      "share": 0.10619934743711189
+    },
+    {
+      "cluster": 1,
+      "count": 945,
+      "share": 0.09946321439848436
+    },
+    {
+      "cluster": 2,
+      "count": 5188,
+      "share": 0.5460477844437428
+    },
+    {
+      "cluster": 3,
+      "count": 2359,
+      "share": 0.24828965372066097
+    }
+  ],
+  "metrics": {
+    "primary": {
+      "silhouette": 0.009991662434741389,
+      "davies_bouldin": 4.358479111388091,
+      "calinski_harabasz": 305.6513147164566
+    },
+    "no_history": {
+      "silhouette": 0.03498359698919846,
+      "davies_bouldin": 4.271342993525067,
+      "calinski_harabasz": 348.721161583202
+    },
+    "native": {
+      "silhouette": 0.19097553675587317,
+      "davies_bouldin": 1.8067547683305523,
+      "calinski_harabasz": 1662.4632431287898
+    }
+  },
+  "details": {
+    "iterations": 22,
+    "converged": true,
+    "bic": 271046.1963448178,
+    "aic": 270672.1223869337,
+    "fit_log_likelihood": -3.052021502706284,
+    "evaluation_log_likelihood": -3.078593963519712,
+    "mean_max_probability": 0.9770202652682807,
+    "uncertain_share": 0.04431112514472161,
+    "mean_entropy": 0.039555506239027434,
+    "min_weight": 0.10289984418335427,
+    "uncertainty": {
+      "mean_max_probability": 0.9770202652682807,
+      "mean_normalized_entropy": 0.039555506239027434,
+      "share_max_probability_below_0_8": 0.04431112514472161,
+      "effective_component_membership": {
+        "0": 1018.8525257904229,
+        "1": 929.7965601026282,
+        "2": 5182.921513044168,
+        "3": 2369.429401062781
+      }
+    },
+    "inference_seconds": 0.0006939999875612557
+  },
+  "collisions": 5620,
+  "sensitivity": {
+    "metrics": {
+      "silhouette": 0.07208996794677747,
+      "davies_bouldin": 4.067015008582013,
+      "calinski_harabasz": 171.044046992893
+    },
+    "panel": {
+      "method": "uniform_without_replacement",
+      "seed": 42,
+      "requested": 3000,
+      "rows": 3000,
+      "parent_rows": 3881,
+      "parent_ordered_ids_sha256": "dec4f47f9d725a40e4c65e7b9962f9ecefba43d55297d298cdedc5737f43b397",
+      "ordered_ids_sha256": "69c32f4ac1dba4943d63715a57a1a2550924ba6c14af1e197b795fc578c16cea"
+    },
+    "rows": 3881
+  },
+  "categories": {}
+}

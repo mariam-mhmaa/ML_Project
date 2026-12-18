@@ -1,0 +1,258 @@
+{
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "spaces": {
+    "primary": [
+      {
+        "group": "booking",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 0.07759466313934034,
+        "share_of_total_mean": 0.4174312367216041,
+        "p95_squared_distance": 0.14792200509047904,
+        "observed_max": 0.19999999999999996,
+        "nonzero_pair_share": 0.9974,
+        "conditional_mean_when_different": 0.07779693517078437
+      },
+      {
+        "group": "stay",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 0.021595252776342232,
+        "share_of_total_mean": 0.11617465311443362,
+        "p95_squared_distance": 0.1,
+        "observed_max": 0.12276446917052651,
+        "nonzero_pair_share": 0.8941,
+        "conditional_mean_when_different": 0.02415306204713369
+      },
+      {
+        "group": "guests",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 0.016090625,
+        "share_of_total_mean": 0.08656174563593398,
+        "p95_squared_distance": 0.125,
+        "observed_max": 0.15625,
+        "nonzero_pair_share": 0.4747,
+        "conditional_mean_when_different": 0.03389640825784706
+      },
+      {
+        "group": "history",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 0.025960000000000004,
+        "share_of_total_mean": 0.13965541529361641,
+        "p95_squared_distance": 0.19999999999999998,
+        "observed_max": 0.19999999999999998,
+        "nonzero_pair_share": 0.1298,
+        "conditional_mean_when_different": 0.19999999999999998
+      },
+      {
+        "group": "service",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 0.04464555555555554,
+        "share_of_total_mean": 0.24017694923441185,
+        "p95_squared_distance": 0.10555555555555551,
+        "observed_max": 0.19999999999999996,
+        "nonzero_pair_share": 0.8033,
+        "conditional_mean_when_different": 0.055577686487682736
+      }
+    ],
+    "no_history": [
+      {
+        "group": "booking",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 0.09699332892417542,
+        "share_of_total_mean": 0.48519075280059326,
+        "p95_squared_distance": 0.18490250636309882,
+        "observed_max": 0.24999999999999994,
+        "nonzero_pair_share": 0.9974,
+        "conditional_mean_when_different": 0.09724616896348048
+      },
+      {
+        "group": "stay",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 0.026994065970427788,
+        "share_of_total_mean": 0.13503270105905463,
+        "p95_squared_distance": 0.12500000000000003,
+        "observed_max": 0.15345558646315816,
+        "nonzero_pair_share": 0.8941,
+        "conditional_mean_when_different": 0.030191327558917118
+      },
+      {
+        "group": "guests",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 0.020113281250000007,
+        "share_of_total_mean": 0.10061287904250085,
+        "p95_squared_distance": 0.15625000000000003,
+        "observed_max": 0.19531250000000006,
+        "nonzero_pair_share": 0.4747,
+        "conditional_mean_when_different": 0.04237051032230884
+      },
+      {
+        "group": "service",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 0.05580694444444444,
+        "share_of_total_mean": 0.2791636670978511,
+        "p95_squared_distance": 0.13194444444444442,
+        "observed_max": 0.24999999999999997,
+        "nonzero_pair_share": 0.8033,
+        "conditional_mean_when_different": 0.06947210810960344
+      }
+    ],
+    "native_mixed": [
+      {
+        "group": "booking",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 3.8202459941128937,
+        "share_of_total_mean": 0.28828804719740897,
+        "p95_squared_distance": 10.04265960174739,
+        "observed_max": 20.25544126424684,
+        "nonzero_pair_share": 0.9975,
+        "conditional_mean_when_different": 3.8298205454765855
+      },
+      {
+        "group": "stay",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 2.0599867433571353,
+        "share_of_total_mean": 0.15545322380028623,
+        "p95_squared_distance": 7.565738575133777,
+        "observed_max": 47.37893307036373,
+        "nonzero_pair_share": 0.8941,
+        "conditional_mean_when_different": 2.303978015162884
+      },
+      {
+        "group": "guests",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 1.9310867521277346,
+        "share_of_total_mean": 0.1457260159679759,
+        "p95_squared_distance": 10.877512253143278,
+        "observed_max": 40.51004901257311,
+        "nonzero_pair_share": 0.4747,
+        "conditional_mean_when_different": 4.068015066626784
+      },
+      {
+        "group": "history",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 2.011731006674267,
+        "share_of_total_mean": 0.15181169073780423,
+        "p95_squared_distance": 6.008931008123954,
+        "observed_max": 189.18363404403004,
+        "nonzero_pair_share": 0.1357,
+        "conditional_mean_when_different": 14.8248416114537
+      },
+      {
+        "group": "service",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 3.428438877815449,
+        "share_of_total_mean": 0.25872102229652494,
+        "p95_squared_distance": 8.652404037070948,
+        "observed_max": 43.57752523169343,
+        "nonzero_pair_share": 0.8033,
+        "conditional_mean_when_different": 4.2679433310288175
+      }
+    ],
+    "native_history_none": [
+      {
+        "group": "booking",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 3.8202459941128937,
+        "share_of_total_mean": 0.3398868435809718,
+        "p95_squared_distance": 10.04265960174739,
+        "observed_max": 20.25544126424684,
+        "nonzero_pair_share": 0.9975,
+        "conditional_mean_when_different": 3.8298205454765855
+      },
+      {
+        "group": "stay",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 2.0599867433571353,
+        "share_of_total_mean": 0.18327678193950653,
+        "p95_squared_distance": 7.565738575133777,
+        "observed_max": 47.37893307036373,
+        "nonzero_pair_share": 0.8941,
+        "conditional_mean_when_different": 2.303978015162884
+      },
+      {
+        "group": "guests",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 1.9310867521277346,
+        "share_of_total_mean": 0.17180856465085795,
+        "p95_squared_distance": 10.877512253143278,
+        "observed_max": 40.51004901257311,
+        "nonzero_pair_share": 0.4747,
+        "conditional_mean_when_different": 4.068015066626784
+      },
+      {
+        "group": "service",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 3.428438877815449,
+        "share_of_total_mean": 0.3050278098286637,
+        "p95_squared_distance": 8.652404037070948,
+        "observed_max": 43.57752523169343,
+        "nonzero_pair_share": 0.8033,
+        "conditional_mean_when_different": 4.2679433310288175
+      }
+    ],
+    "native_bounded": [
+      {
+        "group": "booking",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 0.09699332892417542,
+        "share_of_total_mean": 0.48519075280059326,
+        "p95_squared_distance": 0.18490250636309882,
+        "observed_max": 0.24999999999999994,
+        "nonzero_pair_share": 0.9974,
+        "conditional_mean_when_different": 0.09724616896348048
+      },
+      {
+        "group": "stay",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 0.026994065970427788,
+        "share_of_total_mean": 0.13503270105905463,
+        "p95_squared_distance": 0.12500000000000003,
+        "observed_max": 0.15345558646315816,
+        "nonzero_pair_share": 0.8941,
+        "conditional_mean_when_different": 0.030191327558917118
+      },
+      {
+        "group": "guests",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 0.020113281250000007,
+        "share_of_total_mean": 0.10061287904250085,
+        "p95_squared_distance": 0.15625000000000003,
+        "observed_max": 0.19531250000000006,
+        "nonzero_pair_share": 0.4747,
+        "conditional_mean_when_different": 0.04237051032230884
+      },
+      {
+        "group": "service",
+        "pairs": 10000,
+        "seed": 42,
+        "mean_squared_distance": 0.05580694444444444,
+        "share_of_total_mean": 0.2791636670978511,
+        "p95_squared_distance": 0.13194444444444442,
+        "observed_max": 0.24999999999999997,
+        "nonzero_pair_share": 0.8033,
+        "conditional_mean_when_different": 0.06947210810960344
+      }
+    ]
+  },
+  "market_channel_cramers_v": 0.7670324289735637
+}

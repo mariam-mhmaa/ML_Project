@@ -1,0 +1,74 @@
+{
+  "id": "gmm-bounded-3-spherical-0.005-4",
+  "algorithm": "gmm",
+  "representation": "bounded",
+  "k": 3,
+  "parameters": {
+    "n_components": 3,
+    "covariance_type": "spherical",
+    "reg_covar": 0.005,
+    "n_init": 4,
+    "init_params": "kmeans",
+    "max_iter": 200,
+    "tol": 0.001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": 0.21929409032715763,
+      "davies_bouldin": 1.6674799320155058,
+      "calinski_harabasz": 1366.3547070628442
+    },
+    "no_history": {
+      "silhouette": 0.23953522767919497,
+      "davies_bouldin": 1.5625929788167194,
+      "calinski_harabasz": 1648.5672561082304
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 6879,
+      "share": 0.7241814927887146
+    },
+    {
+      "cluster": 1,
+      "count": 599,
+      "share": 0.06305926939677861
+    },
+    {
+      "cluster": 2,
+      "count": 2021,
+      "share": 0.21275923781450679
+    }
+  ],
+  "min_share": 0.06305926939677861,
+  "occupied": 3,
+  "preprocessor_warnings": [
+    "Constant fitting column MarketSegment=<Missing>",
+    "Constant fitting column MarketSegment=<Unseen>",
+    "Constant fitting column CustomerType=<Missing>",
+    "Constant fitting column CustomerType=<Unseen>",
+    "Constant fitting column Meal=<Missing>",
+    "Constant fitting column Meal=<Unseen>",
+    "Constant fitting column ReservedRoomType=<Missing>",
+    "Constant fitting column ReservedRoomType=<Unseen>"
+  ],
+  "warnings": [],
+  "fit_seconds": 0.8965917000023182,
+  "preprocessing_seconds": 0.9320608999987599,
+  "dimensions": 38,
+  "scoring_seconds": 0.2783954000042286,
+  "iterations": 9,
+  "converged": true,
+  "bic": -4712574.415822171,
+  "aic": -4713609.643752129,
+  "fit_log_likelihood": 53.168892189674125,
+  "evaluation_log_likelihood": 53.22332496482547,
+  "mean_max_probability": 0.9887085122283178,
+  "uncertain_share": 0.01073797241814928,
+  "mean_entropy": 0.03736645691650366,
+  "min_weight": 0.06816897742328214
+}

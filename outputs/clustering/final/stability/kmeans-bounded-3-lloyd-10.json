@@ -1,0 +1,269 @@
+{
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "runs": [
+    {
+      "id": "kmeans-bounded-3-lloyd-10",
+      "kind": "initialization",
+      "seed": 17,
+      "fit_rows": 44329,
+      "ari": 1.0,
+      "min_jaccard": 1.0,
+      "fit_seconds": 0.24223889998393133,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 2,
+          "jaccard": 1.0,
+          "anchor_share": 0.46510158964101483,
+          "other_share": 0.46510158964101483
+        },
+        {
+          "anchor": 1,
+          "other": 0,
+          "jaccard": 1.0,
+          "anchor_share": 0.3220338983050847,
+          "other_share": 0.3220338983050847
+        },
+        {
+          "anchor": 2,
+          "other": 1,
+          "jaccard": 1.0,
+          "anchor_share": 0.21286451205390042,
+          "other_share": 0.21286451205390042
+        }
+      ]
+    },
+    {
+      "id": "kmeans-bounded-3-lloyd-10",
+      "kind": "initialization",
+      "seed": 31,
+      "fit_rows": 44329,
+      "ari": 1.0,
+      "min_jaccard": 1.0,
+      "fit_seconds": 0.2583087999955751,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 2,
+          "jaccard": 1.0,
+          "anchor_share": 0.46510158964101483,
+          "other_share": 0.46510158964101483
+        },
+        {
+          "anchor": 1,
+          "other": 1,
+          "jaccard": 1.0,
+          "anchor_share": 0.3220338983050847,
+          "other_share": 0.3220338983050847
+        },
+        {
+          "anchor": 2,
+          "other": 0,
+          "jaccard": 1.0,
+          "anchor_share": 0.21286451205390042,
+          "other_share": 0.21286451205390042
+        }
+      ]
+    },
+    {
+      "id": "kmeans-bounded-3-lloyd-10",
+      "kind": "initialization",
+      "seed": 73,
+      "fit_rows": 44329,
+      "ari": 0.9996426048109178,
+      "min_jaccard": 0.9996730957829356,
+      "fit_seconds": 0.2634065999882296,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 2,
+          "jaccard": 0.9997737044580222,
+          "anchor_share": 0.46510158964101483,
+          "other_share": 0.46520686388040844
+        },
+        {
+          "anchor": 1,
+          "other": 0,
+          "jaccard": 0.9996730957829356,
+          "anchor_share": 0.3220338983050847,
+          "other_share": 0.3219286240656911
+        },
+        {
+          "anchor": 2,
+          "other": 1,
+          "jaccard": 1.0,
+          "anchor_share": 0.21286451205390042,
+          "other_share": 0.21286451205390042
+        }
+      ]
+    },
+    {
+      "id": "kmeans-bounded-3-lloyd-10",
+      "kind": "initialization",
+      "seed": 101,
+      "fit_rows": 44329,
+      "ari": 1.0,
+      "min_jaccard": 1.0,
+      "fit_seconds": 0.23767050000606105,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 2,
+          "jaccard": 1.0,
+          "anchor_share": 0.46510158964101483,
+          "other_share": 0.46510158964101483
+        },
+        {
+          "anchor": 1,
+          "other": 1,
+          "jaccard": 1.0,
+          "anchor_share": 0.3220338983050847,
+          "other_share": 0.3220338983050847
+        },
+        {
+          "anchor": 2,
+          "other": 0,
+          "jaccard": 1.0,
+          "anchor_share": 0.21286451205390042,
+          "other_share": 0.21286451205390042
+        }
+      ]
+    },
+    {
+      "id": "kmeans-bounded-3-lloyd-10",
+      "kind": "group_subsample",
+      "seed": 17,
+      "fit_rows": 35383,
+      "ari": 0.9977777182969482,
+      "min_jaccard": 0.9980411361410382,
+      "fit_seconds": 0.14940970001043752,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 1,
+          "jaccard": 0.9988682661837935,
+          "anchor_share": 0.46510158964101483,
+          "other_share": 0.46457521844404676
+        },
+        {
+          "anchor": 1,
+          "other": 0,
+          "jaccard": 0.9980411361410382,
+          "anchor_share": 0.3220338983050847,
+          "other_share": 0.322244446783872
+        },
+        {
+          "anchor": 2,
+          "other": 2,
+          "jaccard": 0.9985185185185185,
+          "anchor_share": 0.21286451205390042,
+          "other_share": 0.21318033477208126
+        }
+      ]
+    },
+    {
+      "id": "kmeans-bounded-3-lloyd-10",
+      "kind": "group_subsample",
+      "seed": 31,
+      "fit_rows": 35611,
+      "ari": 0.9980568747666322,
+      "min_jaccard": 0.9970355731225297,
+      "fit_seconds": 0.17268809999222867,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 1,
+          "jaccard": 0.9993211133740665,
+          "anchor_share": 0.46510158964101483,
+          "other_share": 0.46499631540162123
+        },
+        {
+          "anchor": 1,
+          "other": 2,
+          "jaccard": 0.9983676134508651,
+          "anchor_share": 0.3220338983050847,
+          "other_share": 0.3223497210232656
+        },
+        {
+          "anchor": 2,
+          "other": 0,
+          "jaccard": 0.9970355731225297,
+          "anchor_share": 0.21286451205390042,
+          "other_share": 0.21265396357511318
+        }
+      ]
+    },
+    {
+      "id": "kmeans-bounded-3-lloyd-10",
+      "kind": "group_subsample",
+      "seed": 73,
+      "fit_rows": 35403,
+      "ari": 0.9994492446978145,
+      "min_jaccard": 0.9990118577075099,
+      "fit_seconds": 0.20023799999034964,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 1,
+          "jaccard": 0.9997736532367587,
+          "anchor_share": 0.46510158964101483,
+          "other_share": 0.46499631540162123
+        },
+        {
+          "anchor": 1,
+          "other": 0,
+          "jaccard": 0.9996730957829356,
+          "anchor_share": 0.3220338983050847,
+          "other_share": 0.3219286240656911
+        },
+        {
+          "anchor": 2,
+          "other": 2,
+          "jaccard": 0.9990118577075099,
+          "anchor_share": 0.21286451205390042,
+          "other_share": 0.21307506053268765
+        }
+      ]
+    },
+    {
+      "id": "kmeans-bounded-3-lloyd-10",
+      "kind": "group_subsample",
+      "seed": 101,
+      "fit_rows": 35420,
+      "ari": 0.9969913787426078,
+      "min_jaccard": 0.9950568462679189,
+      "fit_seconds": 0.31450489998678677,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 0,
+          "jaccard": 0.9979670205556811,
+          "anchor_share": 0.46510158964101483,
+          "other_share": 0.46604905779555744
+        },
+        {
+          "anchor": 1,
+          "other": 2,
+          "jaccard": 0.9996730957829356,
+          "anchor_share": 0.3220338983050847,
+          "other_share": 0.3219286240656911
+        },
+        {
+          "anchor": 2,
+          "other": 1,
+          "jaccard": 0.9950568462679189,
+          "anchor_share": 0.21286451205390042,
+          "other_share": 0.21202231813875144
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "gmm-pca90-3-tied-0.05-4",
+  "algorithm": "gmm",
+  "representation": "pca90",
+  "k": 3,
+  "parameters": {
+    "n_components": 3,
+    "covariance_type": "tied",
+    "reg_covar": 0.05,
+    "n_init": 4,
+    "init_params": "kmeans",
+    "max_iter": 200,
+    "tol": 0.001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": 0.06399594569561509,
+      "davies_bouldin": 3.3530849905864586,
+      "calinski_harabasz": 322.74345788034816
+    },
+    "no_history": {
+      "silhouette": 0.07164514970580209,
+      "davies_bouldin": 3.141179832070956,
+      "calinski_harabasz": 372.6656624504641
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 7374,
+      "share": 0.7762922412885567
+    },
+    {
+      "cluster": 1,
+      "count": 1146,
+      "share": 0.12064427834508895
+    },
+    {
+      "cluster": 2,
+      "count": 979,
+      "share": 0.10306348036635435
+    }
+  ],
+  "min_share": 0.10306348036635435,
+  "occupied": 3,
+  "preprocessor_warnings": [],
+  "warnings": [],
+  "fit_seconds": 2.037906000012299,
+  "preprocessing_seconds": 0.9924639000091702,
+  "dimensions": 9,
+  "scoring_seconds": 0.3182815999898594,
+  "iterations": 24,
+  "converged": true,
+  "bic": 791436.1566176591,
+  "aic": 790792.4014343238,
+  "fit_log_likelihood": -8.917913797224433,
+  "evaluation_log_likelihood": -8.948382739223105,
+  "mean_max_probability": 0.9554855080709159,
+  "uncertain_share": 0.06274344667859774,
+  "mean_entropy": 0.12445025953739425,
+  "min_weight": 0.12520180421053043
+}

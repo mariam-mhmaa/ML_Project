@@ -1,0 +1,81 @@
+{
+  "id": "kmeans-seasonal-6-lloyd-10",
+  "algorithm": "kmeans",
+  "representation": "seasonal",
+  "k": 6,
+  "parameters": {
+    "n_clusters": 6,
+    "n_init": 10,
+    "init": "k-means++",
+    "algorithm": "lloyd",
+    "max_iter": 300,
+    "tol": 0.0001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": 0.20824511021601005,
+      "davies_bouldin": 1.6409530723703067,
+      "calinski_harabasz": 1376.660969974148
+    },
+    "no_history": {
+      "silhouette": 0.23928231241127068,
+      "davies_bouldin": 1.5190539101793668,
+      "calinski_harabasz": 1727.8792301194599
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 1917,
+      "share": 0.20181071691757027
+    },
+    {
+      "cluster": 1,
+      "count": 1664,
+      "share": 0.17517633435098431
+    },
+    {
+      "cluster": 2,
+      "count": 1429,
+      "share": 0.15043688809348352
+    },
+    {
+      "cluster": 3,
+      "count": 604,
+      "share": 0.0635856405937467
+    },
+    {
+      "cluster": 4,
+      "count": 2666,
+      "share": 0.28066112222339196
+    },
+    {
+      "cluster": 5,
+      "count": 1219,
+      "share": 0.12832929782082325
+    }
+  ],
+  "min_share": 0.0635856405937467,
+  "occupied": 6,
+  "preprocessor_warnings": [
+    "Constant fitting column MarketSegment=<Missing>",
+    "Constant fitting column MarketSegment=<Unseen>",
+    "Constant fitting column CustomerType=<Missing>",
+    "Constant fitting column CustomerType=<Unseen>",
+    "Constant fitting column Meal=<Missing>",
+    "Constant fitting column Meal=<Unseen>",
+    "Constant fitting column ReservedRoomType=<Missing>",
+    "Constant fitting column ReservedRoomType=<Unseen>"
+  ],
+  "warnings": [],
+  "fit_seconds": 0.3969119999965187,
+  "preprocessing_seconds": 0.8717962999944575,
+  "dimensions": 40,
+  "scoring_seconds": 0.19673119997605681,
+  "iterations": 17,
+  "inertia": 2782.440098377162,
+  "converged": true
+}

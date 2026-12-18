@@ -1,0 +1,62 @@
+{
+  "id": "kmeans-history_none-4-lloyd-10",
+  "algorithm": "kmeans",
+  "representation": "history_none",
+  "k": 4,
+  "parameters": {
+    "n_clusters": 4,
+    "n_init": 10,
+    "init": "k-means++",
+    "algorithm": "lloyd",
+    "max_iter": 300,
+    "tol": 0.0001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": 0.07259657711881824,
+      "davies_bouldin": 2.861524744162714,
+      "calinski_harabasz": 652.4600649719121
+    },
+    "no_history": {
+      "silhouette": 0.09417729176217597,
+      "davies_bouldin": 2.687046270393566,
+      "calinski_harabasz": 761.6477633419281
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 1528,
+      "share": 0.16085903779345195
+    },
+    {
+      "cluster": 1,
+      "count": 4665,
+      "share": 0.49110432677123905
+    },
+    {
+      "cluster": 2,
+      "count": 2278,
+      "share": 0.23981471733866722
+    },
+    {
+      "cluster": 3,
+      "count": 1028,
+      "share": 0.10822191809664175
+    }
+  ],
+  "min_share": 0.10822191809664175,
+  "occupied": 4,
+  "preprocessor_warnings": [],
+  "warnings": [],
+  "fit_seconds": 0.35200859999167733,
+  "preprocessing_seconds": 0.8209206000028644,
+  "dimensions": 30,
+  "scoring_seconds": 0.20475380000425503,
+  "iterations": 37,
+  "inertia": 169499.88451765754,
+  "converged": true
+}

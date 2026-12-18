@@ -1,0 +1,80 @@
+{
+  "id": "gmm-pca90-6-full-0.05-4",
+  "algorithm": "gmm",
+  "representation": "pca90",
+  "k": 6,
+  "parameters": {
+    "n_components": 6,
+    "covariance_type": "full",
+    "reg_covar": 0.05,
+    "n_init": 4,
+    "init_params": "kmeans",
+    "max_iter": 200,
+    "tol": 0.001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": 0.14446028376052147,
+      "davies_bouldin": 3.0970861853755767,
+      "calinski_harabasz": 875.5731394806614
+    },
+    "no_history": {
+      "silhouette": 0.15693230059662333,
+      "davies_bouldin": 3.027588893326905,
+      "calinski_harabasz": 1054.6760957356626
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 2412,
+      "share": 0.25392146541741234
+    },
+    {
+      "cluster": 1,
+      "count": 2308,
+      "share": 0.24297294452047585
+    },
+    {
+      "cluster": 2,
+      "count": 520,
+      "share": 0.0547426044846826
+    },
+    {
+      "cluster": 3,
+      "count": 571,
+      "share": 0.06011159069375724
+    },
+    {
+      "cluster": 4,
+      "count": 1773,
+      "share": 0.18665122644488893
+    },
+    {
+      "cluster": 5,
+      "count": 1915,
+      "share": 0.20160016843878303
+    }
+  ],
+  "min_share": 0.0547426044846826,
+  "occupied": 6,
+  "preprocessor_warnings": [],
+  "warnings": [],
+  "fit_seconds": 5.41331339997123,
+  "preprocessing_seconds": 0.9924639000091702,
+  "dimensions": 9,
+  "scoring_seconds": 0.3125513000122737,
+  "iterations": 48,
+  "converged": true,
+  "bic": 542367.5123416261,
+  "aic": 539505.4115940942,
+  "fit_log_likelihood": -6.077820519232266,
+  "evaluation_log_likelihood": -5.994340828904578,
+  "mean_max_probability": 0.9841084732528743,
+  "uncertain_share": 0.01989683124539425,
+  "mean_entropy": 0.029610920091132777,
+  "min_weight": 0.05943255190244062
+}

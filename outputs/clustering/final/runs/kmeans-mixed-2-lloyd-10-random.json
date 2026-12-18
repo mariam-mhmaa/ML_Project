@@ -1,0 +1,52 @@
+{
+  "id": "kmeans-mixed-2-lloyd-10-random",
+  "algorithm": "kmeans",
+  "representation": "mixed",
+  "k": 2,
+  "parameters": {
+    "n_clusters": 2,
+    "n_init": 10,
+    "init": "random",
+    "algorithm": "lloyd",
+    "max_iter": 300,
+    "tol": 0.0001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": 0.10996642288318716,
+      "davies_bouldin": 2.678371594539499,
+      "calinski_harabasz": 1137.599136793069
+    },
+    "no_history": {
+      "silhouette": 0.1264881138343524,
+      "davies_bouldin": 2.588556499462625,
+      "calinski_harabasz": 1269.6560382198988
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 5613,
+      "share": 0.5909043057163912
+    },
+    {
+      "cluster": 1,
+      "count": 3886,
+      "share": 0.4090956942836088
+    }
+  ],
+  "min_share": 0.4090956942836088,
+  "occupied": 2,
+  "preprocessor_warnings": [],
+  "warnings": [],
+  "fit_seconds": 0.18580830001155846,
+  "preprocessing_seconds": 1.0173549999890383,
+  "dimensions": 33,
+  "scoring_seconds": 0.20942999998806044,
+  "iterations": 14,
+  "inertia": 267193.96438646404,
+  "converged": true
+}

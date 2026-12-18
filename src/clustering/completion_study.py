@@ -1,0 +1,198 @@
+"""Targeted clustering comparison using the benchmark fit and validation rows only."""
+
+import argparse
+from itertools import product
+from time import perf_counter
+
+import numpy as np
+import pandas as pd
+from scipy.stats.contingency import association
+from sklearn.decomposition import PCA
+from sklearn.metrics import adjusted_rand_score, pairwise_distances
+from threadpoolctl import threadpool_limits
+
+from src.clustering.evaluation import cluster_sizes
+from src.clustering.final_evaluation import read_json
+from src.clustering.final_study import (
+    BASELINES, Comparison, configuration, fit_model, model_details, open_population,
+    representations, scores, write_csv, write_json,
+)
+from src.clustering.phase2_stability import cluster_alignment, group_subsample
+from src.clustering.profiles import booking_profiles
+from src.preprocessing.clustering.completion.features import completion_features, completion_references
+from src.preprocessing.clustering.population import ROOT, digest_json, fingerprint
+from src.preprocessing.clustering.transformers import BookingPreprocessor
+
+
+OUTPUT = ROOT / "outputs/clustering/completion"
+ARTIFACTS = ROOT / "artifacts/clustering/completion"
+BENCHMARK = "64613329d2471e3e773d586559bde2753675dea7"
+PROTOCOL = "h2-clustering-completion-v2"
+THREADS = 2
+
+
+def anchors():
+    return [configuration("kmeans", "mixed", 4), configuration("kmeans", "bounded", 8),
+            configuration("gmm", "numeric", 4, "diag", .001), configuration("gmm", "pca90", 3, "tied", .005, 4)]
+
+
+def candidates():
+    yield from anchors()
+    for name, k in product(("behaviour", "bounded_numeric", "compact", "compact_mixed", "pca3", "pca5"), range(2, 7)):
+        yield configuration("kmeans", name, k)
+    yield configuration("kmeans", "behaviour", 1)
+    for name, k, covariance in product(("timing", "timing_party", "timing_requests", "timing_linear"), (2, 3, 4), ("diag", "full")):
+        yield configuration("gmm", name, k, covariance, .005, 3)
+    for name, k in product(("pca3", "pca5"), (2, 3, 4)):
+        yield configuration("gmm", name, k, "tied", .005, 3)
+    for k, covariance in product((3, 4), ("tied", "full")):
+        yield configuration("gmm", "compact", k, covariance, .02, 3)
+
+
+def category_dependence(raw, labels):
+    fields = ("MarketSegment", "CustomerType", "Meal", "ReservedRoomType")
+    values = {}
+    for field in fields:
+        joint = pd.crosstab(labels, raw[field].str.strip())
+        values[field] = float(association(joint.to_numpy())) if min(joint.shape) > 1 else None
+    return values
+
+
+def fit_prepared(raw, evaluation, spec):
+    start = perf_counter()
+    prep = BookingPreprocessor(spec).fit(raw)
+    return prep, prep.transform(raw), prep.transform(evaluation), perf_counter() - start
+
+
+def validated_labels(model, values, raw):
+    return pd.Series(model.predict(values), index=raw.index, name="cluster")
+
+
+class Study:
+    def __init__(self):
+        self.population = open_population()
+        self.fit = self.population.load_development("fit")
+        self.validation = self.population.load_development("validation")
+        self.specs = completion_features(representations()[0])
+        reference_specs = completion_references()
+        references = {name: BookingPreprocessor(spec).fit(self.fit) for name, spec in reference_specs.items()}
+        self.comparison = Comparison(self.validation, references, "reused_validation")
+        audit = read_json(ROOT / "outputs/clustering/final/freeze.json")
+        self.protocol = {
+            "name": PROTOCOL, "benchmark": BENCHMARK, "manifest": self.population.metadata,
+            "software": audit["software"], "threads": THREADS, "references": reference_specs, "representations": self.specs,
+            "screen": ["Inspect convergence, occupied clusters and sizes before score ranking.",
+                       "Compare both neutral geometries, requiring practical profiles and checking category dependence.",
+                       "Use native metrics and inertia or likelihood/AIC/BIC within a matched feature space.",
+                       "Check shortlisted models under seed changes and whole-group 80% subsampling."],
+            "validation_panel": self.comparison.panel_metadata,
+            "validation_panel_ids": self.comparison.panel,
+        }
+        self.key = digest_json(self.protocol)
+
+    def run(self):
+        write_json(OUTPUT / "protocol.json", self.protocol)
+        ledger = []
+        last_name = None
+        for config in sorted(candidates(), key=lambda row: (row["representation"], row["algorithm"], row["k"], row["id"])):
+            name, key = config["representation"], config["id"]
+            if last_name != name:
+                prep, X, Y, prep_s = fit_prepared(self.fit, self.validation, self.specs[name])
+                panel = self.comparison.panel
+                distance = pd.DataFrame(pairwise_distances(pd.DataFrame(Y, index=self.validation.index).loc[panel]),
+                                        index=panel, columns=panel)
+                last_name = name
+            model, elapsed, warnings = fit_model(config, X)
+            label = validated_labels(model, Y, self.validation)
+            native = scores(Y, label, label.index, ("reused_validation", name), panel, distance)
+            common = self.comparison.evaluate(label)
+            details = model_details(model, X, Y)
+            sizes = cluster_sizes(label)
+            cat = category_dependence(self.validation, label)
+            metrics = dict(common, native=native)
+            variance = None if prep.pca_ is None else float(prep.pca_.explained_variance_ratio_.sum())
+            record = dict(config, fit_rows=len(X), evaluation_rows=len(Y), dimensions=X.shape[1], sizes=sizes,
+                          variance_retained=variance, fit_seconds=elapsed, preprocessing_seconds=prep_s,
+                          metrics=metrics, category_cramers_v=cat, warnings=warnings, **details)
+            ledger.append(record)
+            print(f"{key:<42} num={common['behaviour_reference']['silhouette']} native={native['silhouette']}", flush=True)
+        self.export(ledger)
+
+    def export(self, ledger):
+        write_json(OUTPUT / "search.json", {"study_key": self.key, "runs": ledger})
+        write_csv(OUTPUT / "search.csv", pd.DataFrame([
+            {**{k: v for k, v in row.items() if k not in {"metrics", "parameters", "sizes", "category_cramers_v"}},
+             **{f"parameter_{k}": v for k, v in row["parameters"].items()}, "min_share": min(c["share"] for c in row["sizes"]),
+             "occupied": len(row["sizes"]), **{f"v_{k}": v for k, v in row["category_cramers_v"].items()},
+             **{f"{space}_{metric}": val for space, values in row["metrics"].items() for metric, val in values.items()}}
+            for row in ledger]))
+        market = self.validation.MarketSegment.str.strip()
+        major = market.value_counts().loc[lambda x: x >= .03 * len(market)].index
+        market_rule = pd.Series(pd.factorize(market.where(market.isin(major), "Other"), sort=True)[0], index=market.index)
+        lead = pd.to_numeric(self.validation.LeadTime)
+        lead_rule = pd.Series(np.digitize(lead, [7, 30, 90]), index=lead.index)
+        write_json(OUTPUT / "rule_controls.json", {
+            name: {"metrics": self.comparison.evaluate(label), "sizes": cluster_sizes(label)}
+            for name, label in (("market_segment", market_rule), ("lead_time_bands", lead_rule))})
+        projection = {}
+        for name, spec in (("benchmark_primary", representations()[1]["primary"]),
+                           ("completion_mixed", completion_references()["mixed_reference"])):
+            prep = BookingPreprocessor(spec).fit(self.fit)
+            pca = PCA(n_components=2, svd_solver="full").fit(prep.transform(self.fit))
+            fields = pd.Series([entry["conceptual_feature"] for entry in prep.manifest()["output_columns"]])
+            squared = pd.DataFrame(pca.components_.T ** 2, columns=["pc1", "pc2"]).groupby(fields).sum()
+            projection[name] = {"fitting_rows": len(self.fit), "variance": pca.explained_variance_ratio_.tolist(),
+                                "squared_loading_share_by_field": squared.to_dict(orient="index")}
+        write_json(OUTPUT / "projection_loadings.json", projection)
+
+    def stability(self, selected):
+        archive = read_json(OUTPUT / "search.json")
+        if archive["study_key"] != self.key:
+            raise ValueError("Run the current development screen before stability")
+        options = {row["id"]: row for row in archive["runs"]}
+        lineage = self.population.membership.set_index("booking_id")
+        files = OUTPUT / "stability"
+        for key in selected:
+            trial = options[key]
+            spec = self.specs[trial["representation"]]
+            prep, X, Y, _ = fit_prepared(self.fit, self.validation, spec)
+            model, _, _ = fit_model(trial, X)
+            label = validated_labels(model, Y, self.validation)
+            rows = []
+            for seed, mode in product((17, 31, 73), ("seed", "sample")):
+                if mode == "seed":
+                    variant = dict(trial, parameters=dict(trial["parameters"], random_state=seed))
+                    fit, val = X, Y
+                else:
+                    variant = trial
+                    _, fit, val, _ = fit_prepared(group_subsample(self.fit, lineage, seed), self.validation, spec)
+                other, _, warnings = fit_model(variant, fit)
+                labels = validated_labels(other, val, self.validation)
+                matches = cluster_alignment(label, labels)
+                rows.append(dict(seed=seed, kind=mode, ari=float(adjusted_rand_score(label, labels)),
+                                 min_jaccard=min(c["jaccard"] for c in matches), matches=matches, warnings=warnings))
+            write_json(files / f"{key}.json", {"study_key": self.key, "id": key, "runs": rows})
+            write_csv(files / f"{key}-profiles.csv", booking_profiles(self.validation, label))
+            print(f"{key} minimum ARI={min(r['ari'] for r in rows):.3f}", flush=True)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage", choices=("screen", "stability", "export"))
+    parser.add_argument("ids", nargs="*")
+    args = parser.parse_args(argv)
+    with threadpool_limits(limits=THREADS):
+        study = Study()
+        if args.stage == "screen":
+            study.run()
+        elif args.stage == "stability":
+            study.stability(args.ids)
+        else:
+            archive = read_json(OUTPUT / "search.json")
+            if archive["study_key"] != study.key:
+                raise ValueError("Export requires the current development study")
+            study.export(archive["runs"])
+
+
+if __name__ == "__main__":
+    main()

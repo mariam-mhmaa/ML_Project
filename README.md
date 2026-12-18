@@ -200,6 +200,25 @@ previous clustering outputs were archived. See
    [the Milestone 2 regression note](docs/regression_milestone2.md) for search
    spaces, results, the PCA comparison and interpretation.
 
+## Complete City Hotel clustering
+
+Open the [offline cluster explorer](outputs/clustering/completion/index.html) for
+named segments, original-unit booking profiles, baseline comparisons and the
+full eligible H2 segmentation. The [completion report](docs/clustering/completion_report.md)
+documents development and results. The [earlier review benchmark](docs/clustering/final_report.md)
+preserves its original independent test results.
+
+```powershell
+python -m src.clustering.completion restore
+python -m src.clustering.completion assign --algorithm gmm --input outputs/clustering/final/demo_bookings.csv
+python -m src.clustering.completion_dashboard
+```
+
+The restoration command regenerates the fitted artifacts and checks all saved
+assignments. The assignment command loads those artifacts. Package the course
+ZIP from a Git checkout so `.gitattributes` preserves frozen byte fingerprints.
+Keep serialized pipelines local for the discussion.
+
 ## Task folder convention
 
 | Content | Location |

@@ -1,0 +1,47 @@
+{
+  "id": "kmeans-mixed-1-lloyd-10",
+  "algorithm": "kmeans",
+  "representation": "mixed",
+  "k": 1,
+  "parameters": {
+    "n_clusters": 1,
+    "n_init": 10,
+    "init": "k-means++",
+    "algorithm": "lloyd",
+    "max_iter": 300,
+    "tol": 0.0001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": null,
+      "davies_bouldin": null,
+      "calinski_harabasz": null
+    },
+    "no_history": {
+      "silhouette": null,
+      "davies_bouldin": null,
+      "calinski_harabasz": null
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 9499,
+      "share": 1.0
+    }
+  ],
+  "min_share": 1.0,
+  "occupied": 1,
+  "preprocessor_warnings": [],
+  "warnings": [],
+  "fit_seconds": 0.055713299982016906,
+  "preprocessing_seconds": 1.0000268000003416,
+  "dimensions": 33,
+  "scoring_seconds": 0.015124400000786409,
+  "iterations": 2,
+  "inertia": 311951.74778314313,
+  "converged": true
+}

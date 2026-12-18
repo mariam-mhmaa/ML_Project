@@ -1,0 +1,24 @@
+{
+  "kmeans_optimized": {
+    "0": {"name": "Longer stays with requests", "why": "These bookings average 3.60 nights and 1.35 requests. Online agents account for 76.8% versus 48.9% overall, although the model fits only booking behaviour.", "use": "Anticipate service requests and review staffing for longer bookings with recorded requests.", "limits": "Requests are recorded counts and their content is unknown."},
+    "1": {"name": "Larger parties", "why": "These bookings average 3.22 guests. Children or babies are recorded on about 51% of bookings with known composition.", "use": "Review family-room capacity, breakfast demand and bedding needs.", "limits": "Party size describes individual bookings and gives limited evidence about household relationships."},
+    "2": {"name": "Short-notice short stays", "why": "Median lead time is five days and the median stay is one night. Direct and corporate bookings are more common here than overall.", "use": "Monitor late pickup, front desk workload and inventory turnover.", "limits": "The group can overlap with other segments on either lead time or nights alone."},
+    "3": {"name": "Advance bookings with few requests", "why": "Median lead time is 120 days and almost no requests are recorded. Groups and offline agents are prominent in the profile.", "use": "Compare advance block patterns and plan base staffing before additional requests arrive.", "limits": "Few recorded requests may reflect booking channel or data collection practices."}
+  },
+  "gmm_optimized": {
+    "0": {"name": "Advance arrivals", "why": "Median lead time is 109 days and median stay is three nights. Group and offline-agent bookings are somewhat more common here.", "use": "Use the advance profile to monitor pipeline occupancy and plan staffing ahead of arrival.", "limits": "The broad component combines several kinds of booking; use membership probabilities near its boundary."},
+    "1": {"name": "Near-arrival bookings", "why": "Median lead time is six days and median stay is two nights. Direct bookings account for 16.8% versus 7.7% overall.", "use": "Monitor near-term pickup and reserve flexibility for short-notice stays.", "limits": "The model uses lead time and nights; the market-category differences are descriptive."}
+  },
+  "kmeans_baseline": {
+    "0": {"name": "Advance, low-request bookings", "why": "Median lead time is 115 days and requests average 0.11. Offline agents and groups are prominent.", "use": "Track advance inventory blocks.", "limits": "This historical input set includes booking-history fields."},
+    "1": {"name": "Short-lead short stays", "why": "Median lead time is five days and median duration is one night. Direct bookings are common relative to the population.", "use": "Review near-term room turnover.", "limits": "Hard assignments hide borderline bookings."},
+    "2": {"name": "Online, higher-request stays", "why": "Online agents account for 88.5% and requests average 1.31. These stays average 3.76 nights.", "use": "Review demand for service support on online bookings.", "limits": "Both recording differences and service needs can affect request counts."},
+    "3": {"name": "Recorded prior history", "why": "All bookings in this segment have recorded prior history. The historical baseline gives these inputs direct weight.", "use": "Use as a check on how prior history affects segmentation.", "limits": "Recorded prior activity can depend on customer-record coverage."}
+  },
+  "gmm_baseline": {
+    "0": {"name": "Longer, higher-request stays", "why": "These stays average 3.68 nights and 1.23 requests. Online agents are common in the profile.", "use": "Review service demand for longer stays.", "limits": "The diagonal mixture can follow discrete request and duration levels."},
+    "1": {"name": "Advance bookings with zero requests", "why": "Median lead time is 102 days and the fitted group is concentrated at zero requests and two guests.", "use": "Track the advance bookings that have yet to record requests.", "limits": "This cluster is sensitive to the discrete inputs and changes under complete-cohort refitting."},
+    "2": {"name": "Solo bookings", "why": "This fitted group has a median of one guest and two nights. Corporate bookings are more common here than overall.", "use": "Review single-occupancy demand.", "limits": "Guest count is a repeated discrete value."},
+    "3": {"name": "Short-lead bookings with requests", "why": "Median lead time is eight days and requests average 1.31. Children or babies are recorded for about 24% of known bookings.", "use": "Review immediate service needs on shorter-notice stays.", "limits": "The full-cohort baseline partition shifted substantially from the development fit."}
+  }
+}

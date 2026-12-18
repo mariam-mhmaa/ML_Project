@@ -1,0 +1,35 @@
+{
+  "automated_tests_passed": 59,
+  "original_frozen_files_verified": 24,
+  "dashboard_embedded_figures": 19,
+  "dashboard_model_partition_views": 8,
+  "dashboard_local_links": 8,
+  "hierarchical_scoring_interface_reproduces_saved_reference_scores": true,
+  "reproduced_pipelines_agree_on_demo_bookings": true,
+  "source_protection": {
+    "data/raw/H2.csv": {
+      "expected": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+      "actual": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4"
+    },
+    "data/preprocessed/H2_preprocessed.csv": {
+      "expected": "0430b3c9213cc26b469eea843146d16197bcb762a06878f2e3321009d6439ab9",
+      "actual": "0430b3c9213cc26b469eea843146d16197bcb762a06878f2e3321009d6439ab9"
+    },
+    "data/preprocessed/train.csv": {
+      "expected": "37e383e8ae9f723bdaffcacd27c2da93542d430ea5dc6a055f498933a3446511",
+      "actual": "37e383e8ae9f723bdaffcacd27c2da93542d430ea5dc6a055f498933a3446511"
+    },
+    "data/preprocessed/test.csv": {
+      "expected": "7dc9702fc38e8b3f6ef0d1643c404e2bff54499ef60c0469d67f0511c2abec79",
+      "actual": "7dc9702fc38e8b3f6ef0d1643c404e2bff54499ef60c0469d67f0511c2abec79"
+    },
+    "data/preprocessed/classification/train_classification.csv": {
+      "expected": "e0ea53c443d34344f56adeb49c1429bf8505334c056971179b5ccbbf8d779278",
+      "actual": "e0ea53c443d34344f56adeb49c1429bf8505334c056971179b5ccbbf8d779278"
+    },
+    "data/preprocessed/regression/train_regression.csv": {
+      "expected": "d2e997b811b5ce44b6ebee36fd7053d9a3307e86efd530b519c461af8159cfb7",
+      "actual": "d2e997b811b5ce44b6ebee36fd7053d9a3307e86efd530b519c461af8159cfb7"
+    }
+  }
+}
