@@ -18,3 +18,10 @@
 /outputs/clustering/final/*.json text eol=lf
 /outputs/clustering/final/runs/*.json text eol=lf
 /outputs/clustering/final/stability/*.json text eol=lf
+
+# Completion protocol records exact fingerprints for source and results.
+/src/clustering/completion*.py text eol=lf
+/src/clustering/configs/completion*.json text eol=lf
+/src/preprocessing/clustering/completion/*.py text eol=lf
+/outputs/clustering/completion/**/*.json text eol=lf
+/outputs/clustering/completion/**/*.csv text eol=lf
