@@ -291,6 +291,9 @@ class Population:
         ids = list(allowed if ids is None else ids)
         if not ids or len(set(ids)) != len(ids) or set(ids) - set(allowed):
             raise ValueError("Requested booking IDs are outside the declared development partition")
+        return self._load_rows(ids)
+
+    def _load_rows(self, ids):
         chosen = self.membership.set_index("booking_id").loc[ids]
         inherited = chosen["shared_train_record_number"].gt(0)
 
@@ -301,7 +304,7 @@ class Population:
             frame = pd.read_csv(self.root / filename, dtype=str, keep_default_na=False,
                                 usecols=list(SOURCES), skiprows=lambda line: line != 0 and line not in keys)
             if fingerprint(self.root / filename) != self.metadata["sources"][filename]:
-                raise ValueError(f"Population source changed during development access: {filename}")
+                raise ValueError(f"Population source changed during partition access: {filename}")
             if len(frame) != len(keys):
                 raise ValueError("Manifest records could not be read")
             frame.index = records.sort_values().index

@@ -1,0 +1,20 @@
+# Frozen H2 results verify source files by their exact checkout bytes.
+/data/raw/H2.csv text eol=crlf
+/data/preprocessed/H2_preprocessed.csv text eol=crlf
+/data/preprocessed/train.csv text eol=crlf
+/data/preprocessed/test.csv text eol=crlf
+/data/preprocessed/classification/train_classification.csv text eol=crlf
+/data/preprocessed/regression/train_regression.csv text eol=crlf
+/outputs/data_quality/preprocessing_exclusions.csv text eol=crlf
+/src/clustering/configs/phase1.json text eol=lf
+/src/clustering/configs/final_selection.json text eol=lf
+/src/clustering/evaluation.py text eol=lf
+/src/clustering/experiments.py text eol=lf
+/src/clustering/phase2_stability.py text eol=lf
+/src/clustering/final_*.py text eol=lf
+/src/preprocessing/shared.py text eol=lf
+/src/preprocessing/clustering/*.py text eol=lf
+/src/preprocessing/clustering/preprocessing.py text eol=crlf
+/outputs/clustering/final/*.json text eol=lf
+/outputs/clustering/final/runs/*.json text eol=lf
+/outputs/clustering/final/stability/*.json text eol=lf
