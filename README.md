@@ -2,14 +2,18 @@
 
 ## City Hotel application
 
-On a configured Windows computer, double-click either launcher in the project root.
+**First time on Windows?** Install 64-bit Python 3.13 with its launcher, then double-click **City Hotel - Setup (optional).cmd** in a trusted, complete Git checkout. Use a short local path such as `C:\ML_Project`. Internet is needed to install dependencies. Keep the console open while the models are prepared. This can take several minutes. A successful setup verifies a sample prediction and opens the browser.
+
+Setup follows the existing launcher order, using the project runtime or `.venv` if present and creating `.venv` otherwise. It installs missing or mismatched requirements there, prepares missing supervised models, and restores missing or outdated clustering models. Never copy another computer's virtual environment or load untrusted model files. Use Git to clone the repository so the clustering input checksums match.
+
+**Already configured?** Skip setup and double-click either original launcher in the project root.
 
 | Launcher | What opens |
 | --- | --- |
 | **City Hotel - Desktop.cmd** | A dedicated Microsoft Edge app window. Closing the window stops its private server when its Edge process exits. |
 | **City Hotel - Browser.cmd** | The same application in the default browser. Keep the console open during the demo. |
 
-Both launchers use the same local project, saved models and preprocessing. Desktop mode requires Edge and Python. Keep the launchers beside `Launch Hotel.cmd`, which selects the project Python environment. The local shortcut is optional. The checkout includes the final supervised evaluation tables in Models. The Member 5 report predates those tables.
+Both launchers use the same local project, saved models and preprocessing. Desktop mode requires Edge and Python. Keep the launchers beside `Launch Hotel.cmd`, which selects the project Python environment. The local shortcut is optional. The checkout includes the final supervised evaluation tables in Models. The [Member 5 report](docs/Member_5_Report.pdf) summarizes the final scores, clustering comparison and demo.
 
 For the TA demonstration, open **Test a booking**, choose **Load example** or enter a reservation manually, then choose **Predict booking**. No CSV is required.
 

@@ -1,4 +1,4 @@
-﻿nav{gap:clamp(12px,2vw,32px)}
+nav{gap:clamp(12px,2vw,32px)}
 .booking-link{border-radius:30px;padding:10px 17px;background:var(--ice);border:0}
 .booking-link:hover,.booking-link.active{background:var(--ink);color:var(--paper,#fffaf2)}
 .sheet h1{font-size:clamp(40px,4.4vw,66px)}
@@ -137,3 +137,68 @@ body:has(.viewer[open]){overflow:hidden}
  .viewer header{flex-wrap:wrap}
  .viewer header b{width:100%}
 }
+
+/* Supervised comparisons */
+.study{--forest:#246555;--tree:#924d29;--linear:#365f85;min-width:0}
+.study-section{margin:40px 0 54px}
+.study-section h2{margin-bottom:18px}
+.study .scroll{margin:18px 0}
+.study .scroll td:first-child{white-space:nowrap}
+.study .scroll th,.study .scroll td{padding:15px 12px}
+.study .scores th button{font:inherit;color:inherit;padding:4px 0;border:none;white-space:nowrap}
+.study .scores th button:hover,.study .scores th[aria-sort] button{background:transparent;color:#205375;text-decoration:underline;text-underline-offset:5px}
+.study .leading{font-weight:700;color:#215744;background:#e6f0ec}
+.family{display:inline-block;border-left:3px solid;padding-left:9px;font-weight:600}
+.rf{color:var(--forest)}.dt{color:var(--tree)}.ridge,.lr{color:var(--linear)}
+.variant{display:inline-block;font-size:12px;line-height:1.5;padding:2px 7px;border-radius:5px;margin-left:4px;background:#eeeae6}
+.variant.tuned{background:#d9e9df;color:#255948}
+.variant.pca{background:#d8e7f4;color:#315877}
+.variant.lda{background:#f4dfce;color:#773e24}
+.study .picked{display:block;font-size:10px;letter-spacing:1px;margin:6px 0 0 12px;color:#386957}
+.decision{display:grid;align-items:center;gap:9px 24px;background:#e6f0f5}
+.study>.decision{grid-template-columns:1fr auto;max-width:100%}
+.study>.decision a{grid-area:2/2}
+.study>.decision div{grid-area:1/2}
+.decision b{margin-left:9px;white-space:nowrap}
+.final-summary{background:#40281f;color:#fff8ef;padding:28px;border-radius:20px;margin-bottom:30px}
+.final-summary p{color:inherit;margin-top:8px}
+.decisions,.curve-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.decisions .decision{color:var(--ink);background:#fffaf2;padding:20px}
+.decisions .decision div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.decisions b{margin:0}
+.switches{display:inline-flex;border-bottom:1px solid var(--rule);gap:16px}
+.switches button{border:none;border-radius:0;padding:12px 6px;border-bottom:3px solid transparent}
+.switches button[aria-pressed=true]{border-color:#39759d;color:#2b5677;font-weight:700}
+.switches button:hover{background:#e4eff5;color:var(--ink)}
+.dimension-flow,.branches{display:flex;align-items:center;justify-content:space-evenly;gap:14px;flex-wrap:wrap}
+.dimension-flow{background:#f2ebe3;border-radius:16px;padding:24px;margin:20px 0;text-align:center}
+.dimension-flow span{color:#775a49;font-size:14px}
+.dimension-flow small{letter-spacing:1px}
+.dimension-flow strong{display:block;font-size:34px;margin-top:8px}
+.branches>div{background:#fffaf3;border:1px solid var(--rule);border-radius:12px;min-width:90px;padding:12px 16px}
+.branches>div:nth-child(2){background:#d8e7f4}.branches>div:nth-child(3){background:#f4dfce}
+.study details td:last-child{white-space:normal;max-width:650px;line-height:1.65;overflow-wrap:anywhere}
+.study label{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:20px 0}
+.curve-pair .plate{display:block;margin:10px 0}
+.curve-pair .plate aside{display:none}
+.curve-pair .plate figure{padding:18px}
+.curve-pair .plate h2{font-size:22px;margin:0}
+.study .plate header h2{margin:0}
+@media(max-width:850px){
+ .decisions,.curve-pair,.study>.decision{grid-template-columns:1fr}
+ .study>.decision a,.study>.decision div{grid-area:auto}
+ .final-summary,.study .decision{padding:16px}
+ .dimension-flow{flex-direction:column;gap:10px;padding:16px 8px}
+ .branches{gap:6px}
+ .branches>div{min-width:0;padding:10px 8px}
+ .dimension-flow span{font-size:0}
+ .dimension-flow span:after{content:'↓';font-size:20px}
+ .study .scroll td:first-child{white-space:normal;min-width:155px}
+ .study .scores th button{white-space:normal}
+ .study details td:last-child{min-width:170px}
+ .study .scores td:last-child{min-width:auto}
+ .sheet:has(.study)>.tabs{display:grid;grid-template-columns:1fr 1fr}
+}
+
+.study .search-settings{overflow-wrap:anywhere}
+.sheet:has(.study)>.tabs{align-items:stretch}

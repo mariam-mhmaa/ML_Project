@@ -72,28 +72,6 @@ function analysisFigures(){
  ['Skew and long tails','../outputs/figures/fig11_skewed_variables.png'],
  ['Outliers by field','../outputs/figures/fig12_outlier_boxplots.png']])
 }
-function models(){
- const cls=task===1
- const group=cls?'classification':'regression'
- const rows=reports[group], best=rows[0]
- const heading=cls?['Accuracy','Precision','Recall','F1','ROC AUC','Inputs']:['MAE','MSE','RMSE','R²']
- const root='../outputs/supervised_comparison/'+group+'/'
- app.innerHTML='<small>02 / Supervised learning</small><h1>Model comparison</h1><p>Five-fold development averages. Times are in seconds and vary by hardware.</p>'
- tabs(['Room rate','Cancellation'],task,i=>{task=i;models()})
- app.insertAdjacentHTML('beforeend',`<div class="panel feature row"><div><small>Selected model</small><h2>${best.configuration}</h2>
- <p>${cls?'Highest cancellation F1 · '+percent(best.val_f1_mean):'Lowest RMSE · '+money(best.rmse)}</p></div><a href="#booking" class="primary">Test a booking →</a></div>`+
- table(['Configuration',...heading,'Fit (s)','Search (s)'],rows.map(r=>[r.configuration,...(cls?
- [percent(r.val_accuracy_mean),percent(r.val_precision_mean),percent(r.val_recall_mean),fixed(r.val_f1_mean,4),fixed(r.val_roc_auc_mean,4),r.model_input_features]:
- [money(r.mae),fixed(r.mse,2),money(r.rmse),fixed(r.r2)]),fixed(cls?r.fit_seconds_mean:r.fit_seconds,2),fixed(r.search_seconds,1)]))+
- '<p>Fit time per fold. Missing values appear as dashes. <a href="#tuning">Inspect settings and search scores ↗</a></p>'+
- '<h2>Final test results</h2><p>Models were selected by cross-validation before testing.</p>'+
- table(['Model','Bookings',...heading.filter(h=>h!=='Inputs')],reports.tests[group].map(r=>[
-  safe(r.model_name),fmt(+r.test_records),...(cls?
-  [percent(r.test_accuracy),percent(r.test_precision),percent(r.test_recall),fixed(r.test_f1,4),fixed(r.test_roc_auc,4)]:
-  [money(r.test_mae),fixed(r.test_mse,2),money(r.test_rmse),fixed(r.test_r2)])]))+
- figures((cls?[['Confusion matrices','04_confusion_matrices'],['ROC curves','05_roc_curves'],['Precision and recall','06_precision_recall_curves']]:
- [['Baseline and tuned results','03_baseline_vs_tuned'],['PCA trade-off','06_pca_tradeoff'],['Training times','05_runtime']]).map(([label,file])=>[label,root+file+'.svg'])))
-}
 function tuning(){
  const names=Object.keys(reports.searches)
  app.innerHTML=`<small>04 / Parameter search</small><h1>Tuning results</h1>
@@ -106,9 +84,9 @@ function tuning(){
   const criterion=hierarchy?'Maximize the lower validation silhouette across both shared views, requiring at least 1% in every group. Break ties by lower worst Davies-Bouldin then fewer groups. One tree fit per set of cuts.':
    cluster?'Validation in the behaviour reference. Single groups have no separation score. '+reports.rationale[name==='GMM'?'gmm':'kmeans']:
    name.startsWith('ADR')?'Minimize mean validation RMSE in euros across five folds.':'Maximize mean cancellation F1 across five validation folds.'
-  const headings=cluster?['Parameters','Silhouette','Davies–Bouldin','Fit (s)',hierarchy?'Eligible':'Run']:['Parameters',name.startsWith('ADR')?'RMSE (€)':'F1','Mean fit (s)']
+  const headings=cluster?['Parameters','Silhouette','Davies–Bouldin','Fit (s)',hierarchy?'Eligible':'Run']:['Parameters',name.startsWith('ADR')?'RMSE (€)':'F1 (%)','Mean fit (s)']
   document.querySelector('#trials').innerHTML=`<div class="panel feature"><small>${rows.length} trials · selected settings</small><h3>${safe(chosen[0])}</h3><p>${safe(criterion)}</p></div>`+
-    table(headings,rows.map(r=>[(r===chosen?'★ ':'')+safe(r[0]),fixed(r[1],4),fixed(r[2],4),...(cluster?[fixed(r[3]),safe(r[4])]:[])]))
+    table(headings,rows.map(r=>[(r===chosen?'★ ':'')+safe(r[0]),name.startsWith('Cancellation /')?fixed(100*r[1],4)+'%':fixed(r[1],4),fixed(r[2],4),...(cluster?[fixed(r[3]),safe(r[4])]:[])]))
  }
  selector.onchange=show
  show()
