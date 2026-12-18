@@ -1,0 +1,270 @@
+{
+  "baseline": {
+    "name": "mixed_initial",
+    "features": [
+      {
+        "name": "LeadTime",
+        "transform": "log1p",
+        "scaler": "standard"
+      },
+      {
+        "name": "MarketSegment"
+      },
+      {
+        "name": "CustomerType"
+      },
+      {
+        "name": "TotalNights",
+        "transform": "log1p",
+        "scaler": "standard"
+      },
+      {
+        "name": "WeekendRatio"
+      },
+      {
+        "name": "TotalGuests",
+        "scaler": "standard"
+      },
+      {
+        "name": "HasChildren"
+      },
+      {
+        "name": "IsRepeatedGuest"
+      },
+      {
+        "name": "TotalPreviousBookings",
+        "transform": "log1p",
+        "scaler": "standard"
+      },
+      {
+        "name": "HistoricalCancellationRatio"
+      },
+      {
+        "name": "Meal"
+      },
+      {
+        "name": "ReservedRoomType"
+      },
+      {
+        "name": "HasParkingRequest"
+      },
+      {
+        "name": "TotalOfSpecialRequests",
+        "scaler": "standard"
+      }
+    ]
+  },
+  "reference": {
+    "name": "five_groups_provisional_v1",
+    "group_weights": {
+      "booking": 0.2,
+      "stay": 0.2,
+      "guests": 0.2,
+      "history": 0.2,
+      "service": 0.2
+    },
+    "features": [
+      {
+        "name": "LeadTime",
+        "weight": 0.3333333333333333,
+        "transform": "log1p",
+        "scaler": "bounded",
+        "upper_quantile": 0.99
+      },
+      {
+        "name": "MarketSegment",
+        "weight": 0.3333333333333333,
+        "normalize_onehot": true,
+        "missing": "indicator",
+        "unseen": "indicator"
+      },
+      {
+        "name": "CustomerType",
+        "weight": 0.3333333333333333,
+        "normalize_onehot": true,
+        "missing": "indicator",
+        "unseen": "indicator"
+      },
+      {
+        "name": "TotalNights",
+        "weight": 0.5,
+        "transform": "log1p",
+        "scaler": "bounded",
+        "upper_quantile": 0.99
+      },
+      {
+        "name": "WeekendRatio",
+        "weight": 0.5
+      },
+      {
+        "name": "TotalGuests",
+        "weight": 0.5,
+        "transform": "identity",
+        "scaler": "bounded",
+        "upper_quantile": 0.99
+      },
+      {
+        "name": "HasChildren",
+        "weight": 0.5
+      },
+      {
+        "name": "HasRecordedHistory",
+        "weight": 1
+      },
+      {
+        "name": "Meal",
+        "weight": 0.25,
+        "normalize_onehot": true,
+        "missing": "indicator",
+        "unseen": "indicator"
+      },
+      {
+        "name": "ReservedRoomType",
+        "weight": 0.25,
+        "normalize_onehot": true,
+        "missing": "indicator",
+        "unseen": "indicator"
+      },
+      {
+        "name": "HasParkingRequest",
+        "weight": 0.25
+      },
+      {
+        "name": "TotalOfSpecialRequests",
+        "weight": 0.25,
+        "transform": "identity",
+        "scaler": "bounded",
+        "upper_quantile": 0.99
+      }
+    ]
+  },
+  "smoke_runs": [
+    {
+      "purpose": "phase1_smoke",
+      "fit_rows": 1000,
+      "validation_rows": 600,
+      "silhouette_rows": 400,
+      "fit_seed": 731,
+      "evaluation_seed": 732,
+      "silhouette_seed": 733,
+      "threads": 2,
+      "save_artifact": true,
+      "algorithm": "kmeans",
+      "hypothesis": "Exercise mixed preprocessing, clustering, reference scoring and reload on small development samples.",
+      "preprocessing": {
+        "name": "mixed_initial",
+        "features": [
+          {
+            "name": "LeadTime",
+            "transform": "log1p",
+            "scaler": "standard"
+          },
+          {
+            "name": "MarketSegment"
+          },
+          {
+            "name": "CustomerType"
+          },
+          {
+            "name": "TotalNights",
+            "transform": "log1p",
+            "scaler": "standard"
+          },
+          {
+            "name": "WeekendRatio"
+          },
+          {
+            "name": "TotalGuests",
+            "scaler": "standard"
+          },
+          {
+            "name": "HasChildren"
+          },
+          {
+            "name": "IsRepeatedGuest"
+          },
+          {
+            "name": "TotalPreviousBookings",
+            "transform": "log1p",
+            "scaler": "standard"
+          },
+          {
+            "name": "HistoricalCancellationRatio"
+          },
+          {
+            "name": "Meal"
+          },
+          {
+            "name": "ReservedRoomType"
+          },
+          {
+            "name": "HasParkingRequest"
+          },
+          {
+            "name": "TotalOfSpecialRequests",
+            "scaler": "standard"
+          }
+        ]
+      },
+      "hyperparameters": {
+        "n_clusters": 4,
+        "init": "k-means++",
+        "n_init": 3,
+        "random_state": 42,
+        "max_iter": 150,
+        "tol": 0.0001,
+        "algorithm": "lloyd"
+      }
+    },
+    {
+      "purpose": "phase1_smoke",
+      "fit_rows": 1000,
+      "validation_rows": 600,
+      "silhouette_rows": 400,
+      "fit_seed": 731,
+      "evaluation_seed": 732,
+      "silhouette_seed": 733,
+      "threads": 2,
+      "save_artifact": true,
+      "algorithm": "gmm",
+      "hypothesis": "Exercise independent numeric preprocessing, GMM probabilities, uncertainty, weighted profiles and reload.",
+      "preprocessing": {
+        "name": "compact_numeric_gmm_smoke",
+        "drop_constants": true,
+        "features": [
+          {
+            "name": "LeadTime",
+            "transform": "log1p",
+            "scaler": "standard"
+          },
+          {
+            "name": "TotalNights",
+            "transform": "log1p",
+            "scaler": "standard"
+          },
+          {
+            "name": "WeekendRatio"
+          },
+          {
+            "name": "TotalGuests",
+            "scaler": "standard"
+          },
+          {
+            "name": "TotalOfSpecialRequests",
+            "scaler": "standard"
+          }
+        ]
+      },
+      "hyperparameters": {
+        "n_components": 4,
+        "covariance_type": "diag",
+        "reg_covar": 0.001,
+        "n_init": 2,
+        "init_params": "kmeans",
+        "random_state": 42,
+        "max_iter": 200,
+        "tol": 0.001
+      }
+    }
+  ]
+}
