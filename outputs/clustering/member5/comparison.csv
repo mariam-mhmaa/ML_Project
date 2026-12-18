@@ -1,0 +1,37 @@
+model,configuration,scope,space,rows,fit_seconds,silhouette,davies_bouldin,calinski_harabasz,k,fit_rows
+kmeans_baseline,kmeans-mixed-4-lloyd-10,reused_validation,behaviour_reference,9499,0.691857400001,0.0553416972652,3.04020624366,1173.56571525,4,44329
+kmeans_baseline,kmeans-mixed-4-lloyd-10,reused_validation,mixed_reference,9499,0.691857400001,0.0449930584469,3.3690983824,784.729675461,4,44329
+kmeans_baseline,kmeans-mixed-4-lloyd-10,reused_validation,native,9499,0.691857400001,0.176708842526,1.72188482422,1440.14588748,4,44329
+kmeans_baseline,kmeans-mixed-4-lloyd-10,complete_descriptive_in_sample,behaviour_reference,79163,0.685792600008,0.0768339956121,4.21632224629,10991.1439939,4,79163
+kmeans_baseline,kmeans-mixed-4-lloyd-10,complete_descriptive_in_sample,mixed_reference,79163,0.685792600008,0.0580973267355,4.21339329818,6638.96926043,4,79163
+kmeans_baseline,kmeans-mixed-4-lloyd-10,complete_descriptive_in_sample,native,79163,0.685792600008,0.174430647032,1.69931163945,13159.7471738,4,79163
+gmm_baseline,gmm-numeric-4-diag-0.001-2,reused_validation,behaviour_reference,9499,1.24768320002,0.153017651126,2.20214355641,1163.63635053,4,44329
+gmm_baseline,gmm-numeric-4-diag-0.001-2,reused_validation,mixed_reference,9499,1.24768320002,0.0573367522665,3.30960893052,525.185708752,4,44329
+gmm_baseline,gmm-numeric-4-diag-0.001-2,reused_validation,native,9499,1.24768320002,0.189012254067,1.79294612528,1599.09352074,4,44329
+gmm_baseline,gmm-numeric-4-diag-0.001-2,complete_descriptive_in_sample,behaviour_reference,79163,1.1337111,0.12668047881,2.34054987693,8855.623532,4,79163
+gmm_baseline,gmm-numeric-4-diag-0.001-2,complete_descriptive_in_sample,mixed_reference,79163,1.1337111,0.0512226597425,3.95358844495,4586.28060723,4,79163
+gmm_baseline,gmm-numeric-4-diag-0.001-2,complete_descriptive_in_sample,native,79163,1.1337111,0.226329117307,1.72422263328,15261.2425297,4,79163
+kmeans_optimized,kmeans-compact-4-lloyd-10,reused_validation,behaviour_reference,9499,0.337481800001,0.198908426466,1.7380949448,1807.4618537,4,44329
+kmeans_optimized,kmeans-compact-4-lloyd-10,reused_validation,mixed_reference,9499,0.337481800001,0.100752468181,2.5280651221,798.219690695,4,44329
+kmeans_optimized,kmeans-compact-4-lloyd-10,reused_validation,native,9499,0.337481800001,0.275444150312,1.32451467735,2652.73206119,4,44329
+kmeans_optimized,kmeans-compact-4-lloyd-10,complete_descriptive_in_sample,behaviour_reference,79163,0.236527699977,0.208858042294,1.711364658,16807.4098581,4,79163
+kmeans_optimized,kmeans-compact-4-lloyd-10,complete_descriptive_in_sample,mixed_reference,79163,0.236527699977,0.100946240707,2.4734805139,7157.22186438,4,79163
+kmeans_optimized,kmeans-compact-4-lloyd-10,complete_descriptive_in_sample,native,79163,0.236527699977,0.278637513664,1.29090128695,24179.4981091,4,79163
+gmm_optimized,gmm-timing-2-diag-0.005-3,reused_validation,behaviour_reference,9499,0.166009399982,0.296976556392,1.60495211547,2273.38895157,2,44329
+gmm_optimized,gmm-timing-2-diag-0.005-3,reused_validation,mixed_reference,9499,0.166009399982,0.131687102342,2.6969420014,820.803575903,2,44329
+gmm_optimized,gmm-timing-2-diag-0.005-3,reused_validation,native,9499,0.166009399982,0.420744982213,1.05292180429,4713.5474798,2,44329
+gmm_optimized,gmm-timing-2-diag-0.005-3,complete_descriptive_in_sample,behaviour_reference,79163,0.318106999999,0.282977425677,1.55452504984,22295.4998026,2,79163
+gmm_optimized,gmm-timing-2-diag-0.005-3,complete_descriptive_in_sample,mixed_reference,79163,0.318106999999,0.127393205392,2.66213217476,7956.78415462,2,79163
+gmm_optimized,gmm-timing-2-diag-0.005-3,complete_descriptive_in_sample,native,79163,0.318106999999,0.429141718869,0.992379301601,49904.7011839,2,79163
+hierarchical_baseline,compact ward euclidean 4,reused_validation,behaviour_reference,9499,0.7525682999985293,0.18461228742800218,1.7483635389187775,1678.9170120812748,4,5000
+hierarchical_baseline,compact ward euclidean 4,reused_validation,mixed_reference,9499,0.7525682999985293,0.09307523721812387,2.583400035604138,750.637354015488,4,5000
+hierarchical_baseline,compact ward euclidean 4,reused_validation,native,9499,0.7525682999985293,0.2685251303841458,1.3153984744404197,2642.140422662896,4,5000
+hierarchical_baseline,compact ward euclidean 4,complete_descriptive_in_sample,behaviour_reference,79163,0.7525682999985293,0.19266133022182264,1.729945570998956,15332.623881622378,4,5000
+hierarchical_baseline,compact ward euclidean 4,complete_descriptive_in_sample,mixed_reference,79163,0.7525682999985293,0.08904967068586779,2.5549475835606557,6661.96066118989,4,5000
+hierarchical_baseline,compact ward euclidean 4,complete_descriptive_in_sample,native,79163,0.7525682999985293,0.26986879399983005,1.2828322036890452,23534.314376024526,4,5000
+hierarchical_optimized,compact average euclidean 2,reused_validation,behaviour_reference,9499,0.7992292999988422,0.3832004708858745,1.5127559148669179,810.0815249780147,2,5000
+hierarchical_optimized,compact average euclidean 2,reused_validation,mixed_reference,9499,0.7992292999988422,0.2038127143521368,1.997480047157639,400.18312890859016,2,5000
+hierarchical_optimized,compact average euclidean 2,reused_validation,native,9499,0.7992292999988422,0.37255239472382123,1.2714669210442748,1002.9605139719415,2,5000
+hierarchical_optimized,compact average euclidean 2,complete_descriptive_in_sample,behaviour_reference,79163,0.7992292999988422,0.36594147441193503,1.487887728831767,6586.1741344255315,2,5000
+hierarchical_optimized,compact average euclidean 2,complete_descriptive_in_sample,mixed_reference,79163,0.7992292999988422,0.1920985409618553,1.9877043967275723,3256.1678903470133,2,5000
+hierarchical_optimized,compact average euclidean 2,complete_descriptive_in_sample,native,79163,0.7992292999988422,0.3602901893768461,1.2756195880075971,7794.836025830709,2,5000
