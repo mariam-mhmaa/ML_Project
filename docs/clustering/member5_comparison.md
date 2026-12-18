@@ -116,17 +116,35 @@ Bookings in the smaller group were made about 65 days closer to arrival and incl
 
 For routine planning, the baseline retains useful detail. Its short-stay group averaged 1.59 nights, whereas the group with more requests averaged 3.68. The two-group model largely loses this distinction. A high separation score alone cannot tell the hotel which segmentation to use.
 
-## 6    Validation results for 9,499 bookings
+## 6    Comparison design and validation
 
-All six configurations were evaluated on the same validation bookings. K-Means and GMM retained their approved settings. No additional tuning of either model was performed during integration.
+The comparison addressed two questions. First, did optimization improve each method relative to its own baseline? Second, when all methods were assessed on the same reservations, which grouping was most useful for a particular hotel decision? The answers depend on both the scoring measure and the booking characteristics used to calculate distances.
 
-### 6.1    Common evaluation protocol
+### 6.1    Differences between the six configurations
 
-Each table scores the same booking IDs using one definition of distance. The behavioural view includes lead time, nights, weekend share, party size, requests, children and parking. The mixed view adds market segment, customer type, room type and meal.
+- **K-Means.** The baseline grouped bookings using a mixture of numeric, historical and categorical features. The selected model retained four centres but used only the five numeric features in Table 1. Both used K-Means++ with ten initializations. The compact representation preserved a distinct larger-party group while excluding categories from fitting.
 
-- Silhouette compares each booking with its own group and the closest alternative. Higher is better. All methods used the same 3,000 sampled validation IDs.
+- **Gaussian mixture model.** The baseline fitted four diagonal Gaussian components to five numerical inputs. The selected model fitted two diagonal components to standardized log lead time and stay length. Covariance regularization increased from 0.001 to 0.005 and initializations from two to three. The resulting probabilities describe timing patterns.
 
-- Davies–Bouldin (DB) compares group spread with separation. Lower is better. Calinski–Harabasz (CH) compares between-group and within-group variation. Higher is better. Both used all 9,499 validation bookings.
+- **Hierarchical clustering.** Both configurations used the same five-feature sample and Euclidean distance. The baseline cut a Ward tree into four groups. The selected model cut an average-linkage tree into two. A change in the scores therefore reflects both the merge rule and the number of groups.
+
+### 6.2    Controls for a fair comparison
+
+Each method was allowed to use its own fitting representation. The resulting group labels were then attached to two common representations of the same bookings. This prevents a method from receiving a scoring advantage simply because it was evaluated in a more favourable feature space.
+
+- The behavioural view contains lead time, total nights, weekend share, party size, special requests, presence of children and a parking request indicator.
+
+- The mixed view adds market segment, customer type, reserved room type and meal plan. It tests whether behaviour-based groups remain distinct when categorical differences also count.
+
+The scoring transformations were fitted on 44,329 development records. Booking IDs were checked for uniqueness and coverage before labels were aligned. The fixed silhouette samples used seed 42. Each population had its own sample, shared across all six configurations and both views.
+
+## 6.3    Validation results for 9,499 bookings
+
+Member 4’s approved K-Means and GMM validation results were retained. Both used 44,329 fitting rows. The hierarchy used 5,000 of those rows and assigned validation bookings by nearest centroid. Validation informed model selection, so these results describe development performance.
+
+- Silhouette compares each booking with its own group and the nearest alternative. Higher values indicate clearer separation. All six configurations used the same 3,000 validation IDs for this calculation.
+
+- Davies–Bouldin (DB) measures group spread relative to separation. Lower is better. Calinski–Harabasz (CH) compares between-group and within-group variation. Higher is better. Both used all 9,499 bookings.
 
 ### Table 3. Behavioural features
 
@@ -150,11 +168,13 @@ Each table scores the same booking IDs using one definition of distance. The beh
 | Hierarchy baseline | 4 | 0.753 | 0.0931 | 2.583 | 750.6 |
 | Hierarchy optimized | 2 | 0.799 | 0.2038 | 1.997 | 400.2 |
 
-Shading indicates the best score in each column. Fit rows total 44,329 for K-Means and GMM and 5,000 for the hierarchy. Times exclude preprocessing and assignment.
+Shading marks the best value for each quality measure. Fit times exclude preprocessing and assignment. The same fit appears in both tables. Hardware differences and the smaller tree sample limit runtime comparisons.
+
+The selected hierarchy led both views on silhouette and DB. GMM led on CH. In the mixed view, K-Means had lower DB than GMM despite a lower silhouette. The two metrics capture different aspects of separation.
 
 ## 7    Full-cohort results for 79,163 bookings
 
-After selection, K-Means and GMM were refitted on all eligible bookings. The hierarchy retained its 5,000-row tree and assigned the rest by nearest mean. Preprocessing remained fitted on the 44,329 development rows. These are descriptive results under different fitting budgets.
+K-Means and GMM were refitted on all eligible bookings after selection. The hierarchy retained its sample tree. The 5,000 original labels were preserved and the other 74,163 bookings received nearest-centroid assignments. Preprocessing parameters remained fixed.
 
 ### Table 5. Behavioural features
 
@@ -178,15 +198,57 @@ After selection, K-Means and GMM were refitted on all eligible bookings. The hie
 | Hierarchy baseline | 4 | 0.753 | 0.0890 | 2.555 | 6,662.0 |
 | Hierarchy optimized | 2 | 0.799 | 0.1921 | 1.988 | 3,256.2 |
 
-### 7.1    Interpretation of the comparison
+### 7.1    Consistency across populations and features
 
-The hierarchy improved its behavioural silhouette from 0.1927 to 0.3659 and reduced DB from 1.730 to 1.488. Yet CH fell from 15,333 to 6,586. The selected partition separates a small, distinctive group while leaving considerable variation within the majority. The same trade-off appears in the mixed view.
+The leading methods remained the same as in validation. For the optimized hierarchy, behavioural silhouette changed from 0.3832 to 0.3659 and mixed silhouette from 0.2038 to 0.1921. Because the full population includes development bookings, these differences cannot be interpreted as independent test errors.
 
-- **Capacity checks.** The hierarchy leads on silhouette and DB in both views. It highlights the smaller group, but describes the remaining 95.7% with a single label.
+All three optimized silhouettes were lower in the mixed view. The hierarchy still led at 0.1921, followed by GMM at 0.1274 and K-Means at 0.1009. The modest values indicate overlap once category differences are included. The profiles therefore describe tendencies rather than sharply separated customer types.
 
-- **Service planning.** Optimized K-Means keeps four groups using the five numeric inputs. It distinguishes longer stays with requests, larger parties, short-notice short stays and advance bookings with few requests.
+CH depends on the number of evaluated records. Its magnitude should be compared within one table. The larger full-cohort CH values alone do not establish better performance than on validation.
 
-- **Timing uncertainty.** The optimized GMM uses lead time and nights to distinguish advance and near-arrival bookings. It leads on CH in both views. About 14.15% of bookings have maximum membership below 0.8, so a hard label alone hides uncertainty.
+## 7.2    Effect of optimization on each method
+
+All three methods improved on silhouette and Davies–Bouldin after tuning. Each pair of bars shows how one method changed. A longer bar is better on the left and a shorter bar is better on the right.
+
+![Figure 5](member5_figures/tuning_effect.png)
+
+*Figure 5. Baseline and optimized scores for behavioural features. Silhouette uses the same 3,000 bookings for every method. Davies–Bouldin uses all 79,163 bookings.*
+
+- **K-Means.** Silhouette increased from 0.0768 to 0.2089. DB fell from 4.216 to 1.711. Since the number of groups stayed at four, the improvement is associated with the change in representation.
+
+- **GMM.** Behavioural silhouette rose from 0.1267 to 0.2830. DB declined from 2.341 to 1.555 and CH more than doubled. Both timing groups contain substantial shares of bookings. The model captures a broad timing distinction even though it excludes party size and special requests from fitting.
+
+- **Hierarchy.** Silhouette rose from 0.1927 to 0.3659 and DB fell from 1.730 to 1.488. CH declined from 15,333 to 6,586. In the mixed view, CH also fell, from 6,662 to 3,256. The selected cut improved the criteria used for selection while sacrificing detail within the majority group.
+
+### Why the measures favour different methods
+
+Silhouette evaluates distances around individual bookings. DB focuses on how close each group is to its most similar neighbour relative to its spread. CH measures the dispersion explained by the entire partition, adjusted for group count. A small, distinctive group can separate well while leaving substantial variation inside the remaining group. The hierarchy’s results are consistent with that pattern.
+
+## 7.3    Which optimized method performed best?
+
+Hierarchical clustering produced the clearest separation on two measures in both feature views. GMM led on the third measure. Table 7 compares the selected models directly on the same 79,163 bookings.
+
+### Table 7. Optimized methods on behavioural features
+
+| Model and version | Groups | Fit (s) | Silhouette ↑ | DB ↓ | CH ↑ |
+| --- | --- | --- | --- | --- | --- |
+| K-Means | 4 | 0.237 | 0.2089 | 1.711 | 16,807.4 |
+| GMM | 2 | 0.318 | 0.2830 | 1.555 | 22,295.5 |
+| Hierarchical | 2 | 0.799 | 0.3659 | 1.488 | 6,586.2 |
+
+The hierarchy had the highest silhouette (0.3659) and lowest Davies–Bouldin index (1.488). GMM explained more variation relative to the spread inside its groups, giving it the highest Calinski–Harabasz score (22,295.5).
+
+### 7.4    What the groups mean for the hotel
+
+- **Room capacity — Hierarchical clustering.** The smaller group contained 3,427 bookings (4.33%). They averaged 3.57 guests and 1.06 requests, compared with 1.88 guests and 0.52 requests in the main group. Staff could use this shortlist to check bedding and requests. The large remaining group hides differences between stays.
+
+- **Service planning — K-Means.** Four groups offered more detail. For example, 35,047 advance bookings with few requests were distinct from 20,211 longer stays with requests. This distinction could help staff plan service across different types of stay.
+
+- **Booking timing — GMM.** Median lead times were 109 days for advance bookings and six days for near-arrival bookings. Membership probabilities show when a booking falls between the two patterns. Appendix E compares individual bookings across all three methods.
+
+### Conclusion
+
+For identifying a distinct larger-party segment, the two-group hierarchy was the strongest choice on silhouette and Davies–Bouldin. K-Means retained more detail for service planning, while GMM captured uncertainty about timing. The methods used different inputs and fitting samples, so the scores reflect the complete procedures. Fit time alone cannot establish which algorithm is fastest.
 
 ## 8    Application design and integration
 
@@ -200,9 +262,9 @@ The interface connects the team’s saved experiments and fitted models to one b
 
 - **Displayed results.** The result includes a nightly rate, cancellation decision and estimated probability. K-Means and GMM supply live segments. The hierarchy is available through the clustering analysis and comparison views.
 
-![Figure 5](member5_figures/booking.png)
+![Figure 6](member5_figures/booking.png)
 
-*Figure 5. The example booking returns €115.88 per night and a 48.5% cancellation probability. Increasing only the lead time from 30 to 180 days changed the estimates to €99.36 and 50.5%.*
+*Figure 6. The example booking returns €115.88 per night and a 48.5% cancellation probability. Increasing only the lead time from 30 to 180 days changed the estimates to €99.36 and 50.5%.*
 
 The change crosses the classifier’s decision boundary. The two probabilities are still close to 50%, so neither decision is especially certain. This demonstration shows how the model responds to an input. It does not establish a causal effect or measure accuracy.
 
@@ -212,7 +274,7 @@ The change crosses the classifier’s decision boundary. The two probabilities a
 
 The team selected tuned Random Forests using five-fold cross-validation (CV) before evaluating the reserved test rows. The application presents these final test scores separately from the development rankings.
 
-### Table 7. Performance of the selected Random Forest models
+### Table 8. Performance of the selected Random Forest models
 
 | Task | Selection criterion | Reserved test performance |
 | --- | --- | --- |
@@ -317,13 +379,13 @@ There are two separate paths through the application. Opening a chart reads save
 
 ### C.1    Presentation of stored results
 
-**[gui/build.py](../../gui/build.py#L25) · 25–73**
+**[gui/build.py](../../gui/build.py#L25) · 25–128**
 
 build() reads the experiment outputs, writes the report data into gui/reports.js and copies the hierarchy images into gui/hierarchy/. The monthly dataset summaries go into gui/months.js. The builder refreshes the displayed results after an experiment changes.
 
-**[gui/results.js](../../gui/results.js#L75) · 75–152**
+**[gui/results.js](../../gui/results.js#L75) · 75–130**
 
-models() shows the supervised scores, tuning() displays the trials and segments() switches between the clustering views. The page filters rows by population and scoring space. It does not calculate new scores.
+tuning() displays the trials and segments() filters the clustering tables by population and scoring space. The supervised comparisons are displayed by models() in gui/models.js, lines 167–188.
 
 - **Example of data provenance.** In outputs/clustering/member5/comparison.csv, find hierarchical_optimized, scope complete_descriptive_in_sample and space behaviour_reference. The silhouette of 0.365941… appears as 0.3659 under Clustering → Comparison → Booking behaviour.
 
@@ -386,6 +448,32 @@ The code restores the sampled rows’ tree labels, checks the validation assignm
 **[src/clustering/common.py](../../src/clustering/common.py#L106) · 106–123**
 
 Comparison fixes the scoring rows and reference features. evaluate() scores each set of labels against those same distances.
+
+## Appendix E    Agreement on individual bookings
+
+Aggregate scores cannot establish whether two models assign the same reservations to similar profiles. The optimized assignment files were joined by booking ID, with exactly one record per model for each of the 79,163 bookings. The comparison below uses interpreted profiles because cluster numbers have no shared meaning across models.
+
+### Table E1. K-Means profiles within each hierarchy group
+
+| K-Means profile | Main group | Larger parties | Total |
+| --- | --- | --- | --- |
+| Longer stays with requests | 20,211 | 0 | 20,211 |
+| Larger parties | 6,252 | 3,110 | 9,362 |
+| Short-notice short stays | 14,226 | 317 | 14,543 |
+| Advance, few requests | 35,047 | 0 | 35,047 |
+| Total | 75,736 | 3,427 | 79,163 |
+
+Of the 3,427 bookings in the hierarchy’s smaller group, K-Means also placed 3,110 in its larger-party group (90.75%). In the reverse direction, only 3,110 of the 9,362 K-Means larger-party bookings (33.22%) entered the hierarchy’s smaller group. The hierarchy therefore identified a narrower group. Neither assignment is a ground-truth label.
+
+### Timing patterns within the two hierarchy groups
+
+![Figure E1](member5_figures/timing_overlap.png)
+
+*Figure E1. Optimized GMM assignments by hierarchy group. Percentages use each bar’s own total. The displayed component is the one with the highest membership probability.*
+
+GMM placed 53.92% of the smaller group in the near-arrival component, compared with 22.33% of the main group. The difference of 31.59 percentage points supports the lead-time pattern in Table 2. Both models use lead time, so this overlap is descriptive evidence rather than independent confirmation.
+
+GMM assigned 60,402 bookings to advance arrivals and 18,761 to near-arrival bookings. For 11,198 bookings (14.15%), the highest membership probability was below 0.80. A single group label conceals that uncertainty.
 
 ## Supporting files
 
