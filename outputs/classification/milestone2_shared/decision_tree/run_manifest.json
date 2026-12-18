@@ -157,5 +157,5 @@
     "model__min_samples_leaf": 1
   },
   "selection_cv_f1": 0.7961465963589317,
-  "total_seconds": 734.1726583999698
+  "total_seconds": 663.290712099988
 }

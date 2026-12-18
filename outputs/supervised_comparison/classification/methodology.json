@@ -1,0 +1,11 @@
+{
+  "configurations": 8,
+  "development_rows": 63329,
+  "folds": 5,
+  "std_ddof": 0,
+  "positive_class": 1,
+  "selection": "maximum mean fold F1",
+  "test_data_used": false,
+  "training_performed": false,
+  "note": "Tuned curves reuse selection folds; not independent final test estimates."
+}

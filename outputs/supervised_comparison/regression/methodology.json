@@ -1,0 +1,10 @@
+{
+  "configurations": 7,
+  "development_rows": 63125,
+  "folds": 5,
+  "std_ddof": 0,
+  "selection": "minimum mean fold RMSE",
+  "test_data_used": false,
+  "training_performed": false,
+  "note": "GridSearchCV test_* fields are validation scores, not reserved test-set scores. Errors are sign-corrected."
+}
