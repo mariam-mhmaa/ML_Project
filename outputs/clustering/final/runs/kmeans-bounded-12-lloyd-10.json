@@ -1,0 +1,111 @@
+{
+  "id": "kmeans-bounded-12-lloyd-10",
+  "algorithm": "kmeans",
+  "representation": "bounded",
+  "k": 12,
+  "parameters": {
+    "n_clusters": 12,
+    "n_init": 10,
+    "init": "k-means++",
+    "algorithm": "lloyd",
+    "max_iter": 300,
+    "tol": 0.0001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": 0.2649618172766399,
+      "davies_bouldin": 1.5612625516271808,
+      "calinski_harabasz": 1130.1852161935183
+    },
+    "no_history": {
+      "silhouette": 0.31270196514285203,
+      "davies_bouldin": 1.4067763713781323,
+      "calinski_harabasz": 1521.5165973059131
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 1025,
+      "share": 0.1079060953784609
+    },
+    {
+      "cluster": 1,
+      "count": 712,
+      "share": 0.0749552584482577
+    },
+    {
+      "cluster": 2,
+      "count": 940,
+      "share": 0.09895778503000316
+    },
+    {
+      "cluster": 3,
+      "count": 1036,
+      "share": 0.10906411201179071
+    },
+    {
+      "cluster": 4,
+      "count": 422,
+      "share": 0.0444257290241078
+    },
+    {
+      "cluster": 5,
+      "count": 599,
+      "share": 0.06305926939677861
+    },
+    {
+      "cluster": 6,
+      "count": 925,
+      "share": 0.09737867143909885
+    },
+    {
+      "cluster": 7,
+      "count": 1078,
+      "share": 0.11348563006632277
+    },
+    {
+      "cluster": 8,
+      "count": 528,
+      "share": 0.05558479839983156
+    },
+    {
+      "cluster": 9,
+      "count": 1126,
+      "share": 0.11853879355721655
+    },
+    {
+      "cluster": 10,
+      "count": 759,
+      "share": 0.07990314769975787
+    },
+    {
+      "cluster": 11,
+      "count": 349,
+      "share": 0.03674070954837351
+    }
+  ],
+  "min_share": 0.03674070954837351,
+  "occupied": 12,
+  "preprocessor_warnings": [
+    "Constant fitting column MarketSegment=<Missing>",
+    "Constant fitting column MarketSegment=<Unseen>",
+    "Constant fitting column CustomerType=<Missing>",
+    "Constant fitting column CustomerType=<Unseen>",
+    "Constant fitting column Meal=<Missing>",
+    "Constant fitting column Meal=<Unseen>",
+    "Constant fitting column ReservedRoomType=<Missing>",
+    "Constant fitting column ReservedRoomType=<Unseen>"
+  ],
+  "warnings": [],
+  "fit_seconds": 0.7605638999957591,
+  "preprocessing_seconds": 1.0608951000031084,
+  "dimensions": 38,
+  "scoring_seconds": 0.255694699997548,
+  "iterations": 9,
+  "inertia": 1695.4666036866142,
+  "converged": true
+}

@@ -1,0 +1,66 @@
+{
+  "id": "kmeans-seasonal-3-lloyd-10",
+  "algorithm": "kmeans",
+  "representation": "seasonal",
+  "k": 3,
+  "parameters": {
+    "n_clusters": 3,
+    "n_init": 10,
+    "init": "k-means++",
+    "algorithm": "lloyd",
+    "max_iter": 300,
+    "tol": 0.0001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": 0.1971722408719013,
+      "davies_bouldin": 1.822244077191223,
+      "calinski_harabasz": 1465.7707133578974
+    },
+    "no_history": {
+      "silhouette": 0.21430031824122323,
+      "davies_bouldin": 1.73596041467194,
+      "calinski_harabasz": 1723.568283233287
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 4317,
+      "share": 0.45446889146225916
+    },
+    {
+      "cluster": 1,
+      "count": 4578,
+      "share": 0.4819454679439941
+    },
+    {
+      "cluster": 2,
+      "count": 604,
+      "share": 0.0635856405937467
+    }
+  ],
+  "min_share": 0.0635856405937467,
+  "occupied": 3,
+  "preprocessor_warnings": [
+    "Constant fitting column MarketSegment=<Missing>",
+    "Constant fitting column MarketSegment=<Unseen>",
+    "Constant fitting column CustomerType=<Missing>",
+    "Constant fitting column CustomerType=<Unseen>",
+    "Constant fitting column Meal=<Missing>",
+    "Constant fitting column Meal=<Unseen>",
+    "Constant fitting column ReservedRoomType=<Missing>",
+    "Constant fitting column ReservedRoomType=<Unseen>"
+  ],
+  "warnings": [],
+  "fit_seconds": 0.2659259999927599,
+  "preprocessing_seconds": 0.8717962999944575,
+  "dimensions": 40,
+  "scoring_seconds": 0.21353489998728037,
+  "iterations": 24,
+  "inertia": 3623.0448613052076,
+  "converged": true
+}

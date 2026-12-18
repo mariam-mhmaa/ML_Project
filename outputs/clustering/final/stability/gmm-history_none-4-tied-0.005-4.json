@@ -1,0 +1,325 @@
+{
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "runs": [
+    {
+      "id": "gmm-history_none-4-tied-0.005-4",
+      "kind": "initialization",
+      "seed": 17,
+      "fit_rows": 44329,
+      "ari": 0.9848883747933096,
+      "min_jaccard": 0.7698675496688742,
+      "fit_seconds": 3.292009800003143,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 2,
+          "jaccard": 0.9092558983666061,
+          "anchor_share": 0.10548478787240763,
+          "other_share": 0.11601221181176966
+        },
+        {
+          "anchor": 1,
+          "other": 1,
+          "jaccard": 0.9897287332104293,
+          "anchor_share": 0.39562059164122537,
+          "other_share": 0.39972628697757656
+        },
+        {
+          "anchor": 2,
+          "other": 3,
+          "jaccard": 1.0,
+          "anchor_share": 0.4353089798926203,
+          "other_share": 0.4353089798926203
+        },
+        {
+          "anchor": 3,
+          "other": 0,
+          "jaccard": 0.7698675496688742,
+          "anchor_share": 0.0635856405937467,
+          "other_share": 0.04895252131803348
+        }
+      ]
+    },
+    {
+      "id": "gmm-history_none-4-tied-0.005-4",
+      "kind": "initialization",
+      "seed": 31,
+      "fit_rows": 44329,
+      "ari": 1.0,
+      "min_jaccard": 1.0,
+      "fit_seconds": 2.4561731000139844,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 2,
+          "jaccard": 1.0,
+          "anchor_share": 0.10548478787240763,
+          "other_share": 0.10548478787240763
+        },
+        {
+          "anchor": 1,
+          "other": 0,
+          "jaccard": 1.0,
+          "anchor_share": 0.39562059164122537,
+          "other_share": 0.39562059164122537
+        },
+        {
+          "anchor": 2,
+          "other": 1,
+          "jaccard": 1.0,
+          "anchor_share": 0.4353089798926203,
+          "other_share": 0.4353089798926203
+        },
+        {
+          "anchor": 3,
+          "other": 3,
+          "jaccard": 1.0,
+          "anchor_share": 0.0635856405937467,
+          "other_share": 0.0635856405937467
+        }
+      ]
+    },
+    {
+      "id": "gmm-history_none-4-tied-0.005-4",
+      "kind": "initialization",
+      "seed": 73,
+      "fit_rows": 44329,
+      "ari": 0.7489706653430069,
+      "min_jaccard": 0.010332950631458095,
+      "fit_seconds": 3.4072757000103593,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 2,
+          "jaccard": 0.9092558983666061,
+          "anchor_share": 0.10548478787240763,
+          "other_share": 0.11601221181176966
+        },
+        {
+          "anchor": 1,
+          "other": 1,
+          "jaccard": 0.9897287332104293,
+          "anchor_share": 0.39562059164122537,
+          "other_share": 0.39972628697757656
+        },
+        {
+          "anchor": 2,
+          "other": 0,
+          "jaccard": 0.6540811872544741,
+          "anchor_share": 0.4353089798926203,
+          "other_share": 0.3625644804716286
+        },
+        {
+          "anchor": 3,
+          "other": 3,
+          "jaccard": 0.010332950631458095,
+          "anchor_share": 0.0635856405937467,
+          "other_share": 0.12169702073902516
+        }
+      ]
+    },
+    {
+      "id": "gmm-history_none-4-tied-0.005-4",
+      "kind": "initialization",
+      "seed": 101,
+      "fit_rows": 44329,
+      "ari": 1.0,
+      "min_jaccard": 1.0,
+      "fit_seconds": 2.437299699988216,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 2,
+          "jaccard": 1.0,
+          "anchor_share": 0.10548478787240763,
+          "other_share": 0.10548478787240763
+        },
+        {
+          "anchor": 1,
+          "other": 1,
+          "jaccard": 1.0,
+          "anchor_share": 0.39562059164122537,
+          "other_share": 0.39562059164122537
+        },
+        {
+          "anchor": 2,
+          "other": 3,
+          "jaccard": 1.0,
+          "anchor_share": 0.4353089798926203,
+          "other_share": 0.4353089798926203
+        },
+        {
+          "anchor": 3,
+          "other": 0,
+          "jaccard": 1.0,
+          "anchor_share": 0.0635856405937467,
+          "other_share": 0.0635856405937467
+        }
+      ]
+    },
+    {
+      "id": "gmm-history_none-4-tied-0.005-4",
+      "kind": "group_subsample",
+      "seed": 17,
+      "fit_rows": 35383,
+      "ari": 0.7057957423398384,
+      "min_jaccard": 0.04766107678729038,
+      "fit_seconds": 2.0504056999925524,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 1,
+          "jaccard": 0.4723320158102767,
+          "anchor_share": 0.10548478787240763,
+          "other_share": 0.05137382882408675
+        },
+        {
+          "anchor": 1,
+          "other": 0,
+          "jaccard": 0.9897287332104293,
+          "anchor_share": 0.39562059164122537,
+          "other_share": 0.39972628697757656
+        },
+        {
+          "anchor": 2,
+          "other": 2,
+          "jaccard": 0.6540811872544741,
+          "anchor_share": 0.4353089798926203,
+          "other_share": 0.3625644804716286
+        },
+        {
+          "anchor": 3,
+          "other": 3,
+          "jaccard": 0.04766107678729038,
+          "anchor_share": 0.0635856405937467,
+          "other_share": 0.18633540372670807
+        }
+      ]
+    },
+    {
+      "id": "gmm-history_none-4-tied-0.005-4",
+      "kind": "group_subsample",
+      "seed": 31,
+      "fit_rows": 35611,
+      "ari": 1.0,
+      "min_jaccard": 1.0,
+      "fit_seconds": 2.2129535999847576,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 0,
+          "jaccard": 1.0,
+          "anchor_share": 0.10548478787240763,
+          "other_share": 0.10548478787240763
+        },
+        {
+          "anchor": 1,
+          "other": 1,
+          "jaccard": 1.0,
+          "anchor_share": 0.39562059164122537,
+          "other_share": 0.39562059164122537
+        },
+        {
+          "anchor": 2,
+          "other": 2,
+          "jaccard": 1.0,
+          "anchor_share": 0.4353089798926203,
+          "other_share": 0.4353089798926203
+        },
+        {
+          "anchor": 3,
+          "other": 3,
+          "jaccard": 1.0,
+          "anchor_share": 0.0635856405937467,
+          "other_share": 0.0635856405937467
+        }
+      ]
+    },
+    {
+      "id": "gmm-history_none-4-tied-0.005-4",
+      "kind": "group_subsample",
+      "seed": 73,
+      "fit_rows": 35403,
+      "ari": 1.0,
+      "min_jaccard": 1.0,
+      "fit_seconds": 2.4101031000027433,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 0,
+          "jaccard": 1.0,
+          "anchor_share": 0.10548478787240763,
+          "other_share": 0.10548478787240763
+        },
+        {
+          "anchor": 1,
+          "other": 2,
+          "jaccard": 1.0,
+          "anchor_share": 0.39562059164122537,
+          "other_share": 0.39562059164122537
+        },
+        {
+          "anchor": 2,
+          "other": 1,
+          "jaccard": 1.0,
+          "anchor_share": 0.4353089798926203,
+          "other_share": 0.4353089798926203
+        },
+        {
+          "anchor": 3,
+          "other": 3,
+          "jaccard": 1.0,
+          "anchor_share": 0.0635856405937467,
+          "other_share": 0.0635856405937467
+        }
+      ]
+    },
+    {
+      "id": "gmm-history_none-4-tied-0.005-4",
+      "kind": "group_subsample",
+      "seed": 101,
+      "fit_rows": 35420,
+      "ari": 0.9848883747933096,
+      "min_jaccard": 0.7698675496688742,
+      "fit_seconds": 2.0840613000036683,
+      "warnings": [],
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 0,
+          "jaccard": 0.9092558983666061,
+          "anchor_share": 0.10548478787240763,
+          "other_share": 0.11601221181176966
+        },
+        {
+          "anchor": 1,
+          "other": 1,
+          "jaccard": 0.9897287332104293,
+          "anchor_share": 0.39562059164122537,
+          "other_share": 0.39972628697757656
+        },
+        {
+          "anchor": 2,
+          "other": 3,
+          "jaccard": 1.0,
+          "anchor_share": 0.4353089798926203,
+          "other_share": 0.4353089798926203
+        },
+        {
+          "anchor": 3,
+          "other": 2,
+          "jaccard": 0.7698675496688742,
+          "anchor_share": 0.0635856405937467,
+          "other_share": 0.04895252131803348
+        }
+      ]
+    }
+  ]
+}

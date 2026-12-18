@@ -1,0 +1,305 @@
+{
+  "run_id": "443907f6210642baa735701ef160768a",
+  "purpose": "cluster_count",
+  "representation": "mixed",
+  "k": 6,
+  "seed": 42,
+  "fit_rows": 44329,
+  "validation_rows": 9499,
+  "silhouette_rows": 3000,
+  "fit_ids_sha256": "5a75999458db4fb866e91e6c9c77ed37acb9f2ec6807c84ac7ea1ec5e68e87a2",
+  "sampling": null,
+  "metrics": [
+    {
+      "metric": "inertia",
+      "value": 176786.53602621032,
+      "population": "h2-987be5f609f33094/fit",
+      "space": "native:05a317ef78fa260163db947c50a00c43693aa6338b9538d8859692da8d2ddcf7",
+      "rows": 44329,
+      "ids_sha256": "5a75999458db4fb866e91e6c9c77ed37acb9f2ec6807c84ac7ea1ec5e68e87a2",
+      "reason": null
+    },
+    {
+      "metric": "silhouette",
+      "value": 0.17052856289097884,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:05a317ef78fa260163db947c50a00c43693aa6338b9538d8859692da8d2ddcf7",
+      "rows": 3000,
+      "ids_sha256": "fc76496fe403b539138987a965643db53c5e5203e176c3a45940cd1469d53fdc",
+      "reason": null,
+      "view": "native"
+    },
+    {
+      "metric": "davies_bouldin",
+      "value": 1.5896642389794398,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:05a317ef78fa260163db947c50a00c43693aa6338b9538d8859692da8d2ddcf7",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "native"
+    },
+    {
+      "metric": "calinski_harabasz",
+      "value": 1333.331205605433,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:05a317ef78fa260163db947c50a00c43693aa6338b9538d8859692da8d2ddcf7",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "native"
+    },
+    {
+      "metric": "silhouette",
+      "value": 0.111878740879617,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "primary:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 3000,
+      "ids_sha256": "fc76496fe403b539138987a965643db53c5e5203e176c3a45940cd1469d53fdc",
+      "reason": null,
+      "view": "primary"
+    },
+    {
+      "metric": "davies_bouldin",
+      "value": 2.7377141320024214,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "primary:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "primary"
+    },
+    {
+      "metric": "calinski_harabasz",
+      "value": 819.0649398164384,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "primary:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "primary"
+    },
+    {
+      "metric": "silhouette",
+      "value": 0.008985096698798024,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "no_history:e1bd71f95e1f6e929662a4dd8cb77f6469e764ff30823e1f8871cc90d0616fcf",
+      "rows": 3000,
+      "ids_sha256": "fc76496fe403b539138987a965643db53c5e5203e176c3a45940cd1469d53fdc",
+      "reason": null,
+      "view": "no_history"
+    },
+    {
+      "metric": "davies_bouldin",
+      "value": 3.563975867676143,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "no_history:e1bd71f95e1f6e929662a4dd8cb77f6469e764ff30823e1f8871cc90d0616fcf",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "no_history"
+    },
+    {
+      "metric": "calinski_harabasz",
+      "value": 504.3730050998326,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "no_history:e1bd71f95e1f6e929662a4dd8cb77f6469e764ff30823e1f8871cc90d0616fcf",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "no_history"
+    }
+  ],
+  "cluster_sizes": [
+    {
+      "cluster": 0,
+      "count": 1531,
+      "share": 0.1611748605116328
+    },
+    {
+      "cluster": 1,
+      "count": 3405,
+      "share": 0.3584587851352774
+    },
+    {
+      "cluster": 2,
+      "count": 1086,
+      "share": 0.11432782398147173
+    },
+    {
+      "cluster": 3,
+      "count": 2906,
+      "share": 0.30592693967786083
+    },
+    {
+      "cluster": 4,
+      "count": 100,
+      "share": 0.010527423939362039
+    },
+    {
+      "cluster": 5,
+      "count": 471,
+      "share": 0.0495841667543952
+    }
+  ],
+  "fit_cluster_sizes": [
+    {
+      "cluster": 0,
+      "count": 7793,
+      "share": 0.1757991382616346
+    },
+    {
+      "cluster": 1,
+      "count": 14231,
+      "share": 0.3210313790069706
+    },
+    {
+      "cluster": 2,
+      "count": 5053,
+      "share": 0.11398858535044779
+    },
+    {
+      "cluster": 3,
+      "count": 13697,
+      "share": 0.30898508876807507
+    },
+    {
+      "cluster": 4,
+      "count": 546,
+      "share": 0.012316993390331385
+    },
+    {
+      "cluster": 5,
+      "count": 3009,
+      "share": 0.06787881522254055
+    }
+  ],
+  "silhouette_coverage": [
+    {
+      "cluster": 0,
+      "evaluation_count": 1531,
+      "evaluation_share": 0.1611748605116328,
+      "panel_count": 460,
+      "below_one_percent": false,
+      "panel_share": 0.15333333333333332
+    },
+    {
+      "cluster": 1,
+      "evaluation_count": 3405,
+      "evaluation_share": 0.3584587851352774,
+      "panel_count": 1101,
+      "below_one_percent": false,
+      "panel_share": 0.367
+    },
+    {
+      "cluster": 2,
+      "evaluation_count": 1086,
+      "evaluation_share": 0.11432782398147173,
+      "panel_count": 344,
+      "below_one_percent": false,
+      "panel_share": 0.11466666666666667
+    },
+    {
+      "cluster": 3,
+      "evaluation_count": 2906,
+      "evaluation_share": 0.30592693967786083,
+      "panel_count": 913,
+      "below_one_percent": false,
+      "panel_share": 0.30433333333333334
+    },
+    {
+      "cluster": 4,
+      "evaluation_count": 100,
+      "evaluation_share": 0.010527423939362039,
+      "panel_count": 25,
+      "below_one_percent": false,
+      "panel_share": 0.008333333333333333
+    },
+    {
+      "cluster": 5,
+      "evaluation_count": 471,
+      "evaluation_share": 0.0495841667543952,
+      "panel_count": 157,
+      "below_one_percent": false,
+      "panel_share": 0.052333333333333336
+    }
+  ],
+  "timing_and_convergence": {
+    "fit_seconds": 1.0116866999887861,
+    "score_seconds": 0.5166524999949615,
+    "iterations": 29,
+    "converged": null,
+    "reached_iteration_cap": false
+  },
+  "diagnostics": {
+    "native_dimensions": 33,
+    "fit_label_count": 6,
+    "validation_label_count": 6,
+    "fit_cache_hit": true,
+    "transform_build_seconds": 0.0,
+    "same_encoded_input_collisions": 5
+  },
+  "warnings": [],
+  "categories": {
+    "MarketSegment": {
+      "fitting_counts": {
+        "Online TA": 21634,
+        "Offline TA/TO": 9126,
+        "Groups": 7856,
+        "Direct": 3536,
+        "Corporate": 1744,
+        "Complementary": 297,
+        "Aviation": 134,
+        "Undefined": 2
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "CustomerType": {
+      "fitting_counts": {
+        "Transient": 33037,
+        "Transient-Party": 9786,
+        "Contract": 1337,
+        "Group": 169
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "Meal": {
+      "fitting_counts": {
+        "BB": 35096,
+        "SC": 5974,
+        "HB": 3218,
+        "FB": 41
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "ReservedRoomType": {
+      "fitting_counts": {
+        "A": 34987,
+        "D": 6590,
+        "F": 1021,
+        "E": 841,
+        "B": 619,
+        "G": 268,
+        "C": 3
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    }
+  },
+  "paths": {
+    "configuration": "outputs/clustering/phase2/runs/443907f6210642baa735701ef160768a/configuration.json",
+    "evaluation": "outputs/clustering/phase2/runs/443907f6210642baa735701ef160768a/evaluation.json",
+    "summary_profiles": "outputs/clustering/phase2/runs/443907f6210642baa735701ef160768a/summary_profiles.csv"
+  }
+}

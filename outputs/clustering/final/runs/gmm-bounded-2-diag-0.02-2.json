@@ -1,0 +1,69 @@
+{
+  "id": "gmm-bounded-2-diag-0.02-2",
+  "algorithm": "gmm",
+  "representation": "bounded",
+  "k": 2,
+  "parameters": {
+    "n_components": 2,
+    "covariance_type": "diag",
+    "reg_covar": 0.02,
+    "n_init": 2,
+    "init_params": "kmeans",
+    "max_iter": 200,
+    "tol": 0.001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": 0.24632932435357424,
+      "davies_bouldin": 1.2227625153357269,
+      "calinski_harabasz": 391.3597179565184
+    },
+    "no_history": {
+      "silhouette": 0.27721779289555376,
+      "davies_bouldin": 1.174232104130852,
+      "calinski_harabasz": 453.18170876810694
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 9279,
+      "share": 0.9768396673334035
+    },
+    {
+      "cluster": 1,
+      "count": 220,
+      "share": 0.023160332666596485
+    }
+  ],
+  "min_share": 0.023160332666596485,
+  "occupied": 2,
+  "preprocessor_warnings": [
+    "Constant fitting column MarketSegment=<Missing>",
+    "Constant fitting column MarketSegment=<Unseen>",
+    "Constant fitting column CustomerType=<Missing>",
+    "Constant fitting column CustomerType=<Unseen>",
+    "Constant fitting column Meal=<Missing>",
+    "Constant fitting column Meal=<Unseen>",
+    "Constant fitting column ReservedRoomType=<Missing>",
+    "Constant fitting column ReservedRoomType=<Unseen>"
+  ],
+  "warnings": [],
+  "fit_seconds": 0.679365299991332,
+  "preprocessing_seconds": 0.8231498999812175,
+  "dimensions": 38,
+  "scoring_seconds": 0.30304910000995733,
+  "iterations": 14,
+  "converged": true,
+  "bic": -3124441.55527446,
+  "aic": -3125772.562612978,
+  "fit_log_likelihood": 35.25997160564165,
+  "evaluation_log_likelihood": 35.29319113183849,
+  "mean_max_probability": 0.9682514020016356,
+  "uncertain_share": 0.05821665438467207,
+  "mean_entropy": 0.13583655909402004,
+  "min_weight": 0.04014671548496658
+}

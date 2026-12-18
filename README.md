@@ -200,6 +200,25 @@ previous clustering outputs were archived. See
    [the Milestone 2 regression note](docs/regression_milestone2.md) for search
    spaces, results, the PCA comparison and interpretation.
 
+## Final K-Means and Gaussian mixture clustering
+
+Open the [offline clustering dashboard](outputs/clustering/final/index.html) for the
+baseline and tuned models, search results, validation and independent test scores,
+and booking profiles. The [clustering report](docs/clustering/final_report.md)
+documents the study, course requirements, reproduction commands, and the shared
+comparison protocol for hierarchical clustering.
+
+```powershell
+python -m src.clustering.final_restore
+python -m src.clustering.final_cli results
+python -m src.clustering.final_cli assign --algorithm gmm --input outputs/clustering/final/demo_bookings.csv
+```
+
+The restoration command regenerates and verifies the fitted artifacts. The
+assignment command loads them. Package the submission ZIP from a Git checkout
+so `.gitattributes` supplies the exact line endings needed for frozen evidence.
+Keep fitted artifact files local for the discussion.
+
 ## Task folder convention
 
 | Content | Location |

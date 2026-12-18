@@ -1,0 +1,74 @@
+{
+  "id": "gmm-bounded-6-diag-0.02-2",
+  "algorithm": "gmm",
+  "representation": "bounded",
+  "k": 6,
+  "parameters": {
+    "n_components": 6,
+    "covariance_type": "diag",
+    "reg_covar": 0.02,
+    "n_init": 2,
+    "init_params": "kmeans",
+    "max_iter": 200,
+    "tol": 0.001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": 0.16916282909645547,
+      "davies_bouldin": 1.4096637240674985,
+      "calinski_harabasz": 375.17673835178687
+    },
+    "no_history": {
+      "silhouette": 0.2042061421876227,
+      "davies_bouldin": 1.365659441166618,
+      "calinski_harabasz": 436.75959761411065
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 1,
+      "count": 8989,
+      "share": 0.9463101379092536
+    },
+    {
+      "cluster": 2,
+      "count": 505,
+      "share": 0.053163490893778295
+    },
+    {
+      "cluster": 5,
+      "count": 5,
+      "share": 0.0005263711969681019
+    }
+  ],
+  "min_share": 0.0005263711969681019,
+  "occupied": 3,
+  "preprocessor_warnings": [
+    "Constant fitting column MarketSegment=<Missing>",
+    "Constant fitting column MarketSegment=<Unseen>",
+    "Constant fitting column CustomerType=<Missing>",
+    "Constant fitting column CustomerType=<Unseen>",
+    "Constant fitting column Meal=<Missing>",
+    "Constant fitting column Meal=<Unseen>",
+    "Constant fitting column ReservedRoomType=<Missing>",
+    "Constant fitting column ReservedRoomType=<Unseen>"
+  ],
+  "warnings": [],
+  "fit_seconds": 1.473131700011436,
+  "preprocessing_seconds": 0.8231498999812175,
+  "dimensions": 38,
+  "scoring_seconds": 0.2973751000245102,
+  "iterations": 26,
+  "converged": true,
+  "bic": -3122331.8009958393,
+  "aic": -3126342.2218001317,
+  "fit_log_likelihood": 35.27334500891213,
+  "evaluation_log_likelihood": 35.306270694808674,
+  "mean_max_probability": 0.4441028392897098,
+  "uncertain_share": 1.0,
+  "mean_entropy": 0.758919449163859,
+  "min_weight": 0.012096599856260846
+}

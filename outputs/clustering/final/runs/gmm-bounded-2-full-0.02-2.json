@@ -1,0 +1,69 @@
+{
+  "id": "gmm-bounded-2-full-0.02-2",
+  "algorithm": "gmm",
+  "representation": "bounded",
+  "k": 2,
+  "parameters": {
+    "n_components": 2,
+    "covariance_type": "full",
+    "reg_covar": 0.02,
+    "n_init": 2,
+    "init_params": "kmeans",
+    "max_iter": 200,
+    "tol": 0.001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": 0.25257943401691596,
+      "davies_bouldin": 1.276575774958109,
+      "calinski_harabasz": 426.8731416425901
+    },
+    "no_history": {
+      "silhouette": 0.283714927826554,
+      "davies_bouldin": 1.230919159903518,
+      "calinski_harabasz": 494.10928971535736
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 245,
+      "share": 0.025792188651436992
+    },
+    {
+      "cluster": 1,
+      "count": 9254,
+      "share": 0.974207811348563
+    }
+  ],
+  "min_share": 0.025792188651436992,
+  "occupied": 2,
+  "preprocessor_warnings": [
+    "Constant fitting column MarketSegment=<Missing>",
+    "Constant fitting column MarketSegment=<Unseen>",
+    "Constant fitting column CustomerType=<Missing>",
+    "Constant fitting column CustomerType=<Unseen>",
+    "Constant fitting column Meal=<Missing>",
+    "Constant fitting column Meal=<Unseen>",
+    "Constant fitting column ReservedRoomType=<Missing>",
+    "Constant fitting column ReservedRoomType=<Unseen>"
+  ],
+  "warnings": [],
+  "fit_seconds": 2.0574943000101484,
+  "preprocessing_seconds": 0.8231498999812175,
+  "dimensions": 38,
+  "scoring_seconds": 0.3721836000040639,
+  "iterations": 12,
+  "converged": true,
+  "bic": -3138334.721656996,
+  "aic": -3151897.0774788866,
+  "fit_log_likelihood": 35.58635517921549,
+  "evaluation_log_likelihood": 35.61509961868471,
+  "mean_max_probability": 0.8406673954491259,
+  "uncertain_share": 0.06390146331192757,
+  "mean_entropy": 0.6107097122520081,
+  "min_weight": 0.1887242739069146
+}

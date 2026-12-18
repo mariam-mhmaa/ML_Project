@@ -1,0 +1,34 @@
+position,name,conceptual_feature,sources,group,engineering,transformation,scaling,encoding,multiplier,fitted_upper_bound,children_imputation,category,missing_policy,unseen_policy,rare_threshold,constant_on_fit,retained
+0,LeadTime,LeadTime,LeadTime,booking,LeadTime,log1p,standard,numeric,1.0,,,,,,,False,True
+1,MarketSegment=Aviation,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,1.0,,,Aviation,observed,ignore,0.0,False,True
+2,MarketSegment=Complementary,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,1.0,,,Complementary,observed,ignore,0.0,False,True
+3,MarketSegment=Corporate,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,1.0,,,Corporate,observed,ignore,0.0,False,True
+4,MarketSegment=Direct,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,1.0,,,Direct,observed,ignore,0.0,False,True
+5,MarketSegment=Groups,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,1.0,,,Groups,observed,ignore,0.0,False,True
+6,MarketSegment=Offline TA/TO,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,1.0,,,Offline TA/TO,observed,ignore,0.0,False,True
+7,MarketSegment=Online TA,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,1.0,,,Online TA,observed,ignore,0.0,False,True
+8,MarketSegment=Undefined,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,1.0,,,Undefined,observed,ignore,0.0,False,True
+9,CustomerType=Contract,CustomerType,CustomerType,booking,CustomerType,identity,none,one_hot,1.0,,,Contract,observed,ignore,0.0,False,True
+10,CustomerType=Group,CustomerType,CustomerType,booking,CustomerType,identity,none,one_hot,1.0,,,Group,observed,ignore,0.0,False,True
+11,CustomerType=Transient,CustomerType,CustomerType,booking,CustomerType,identity,none,one_hot,1.0,,,Transient,observed,ignore,0.0,False,True
+12,CustomerType=Transient-Party,CustomerType,CustomerType,booking,CustomerType,identity,none,one_hot,1.0,,,Transient-Party,observed,ignore,0.0,False,True
+13,TotalNights,TotalNights,StaysInWeekendNights | StaysInWeekNights,stay,weekday nights + weekend nights,log1p,standard,numeric,1.0,,,,,,,False,True
+14,WeekendRatio,WeekendRatio,StaysInWeekendNights | StaysInWeekNights,stay,"weekend nights / total nights, zero if undefined",identity,none,ratio,1.0,,,,,,,False,True
+15,TotalGuests,TotalGuests,Adults | Children | Babies,guests,adults + imputed children + babies,identity,standard,numeric,1.0,,fit_median_before_engineering,,,,,False,True
+16,HasChildren,HasChildren,Children | Babies,guests,imputed children + babies > 0,identity,none,binary,1.0,,fit_median_before_engineering,,,,,False,True
+17,IsRepeatedGuest,IsRepeatedGuest,IsRepeatedGuest,history,IsRepeatedGuest,identity,none,binary,1.0,,,,,,,False,True
+18,TotalPreviousBookings,TotalPreviousBookings,PreviousCancellations | PreviousBookingsNotCanceled,history,previous canceled + previous non-canceled,log1p,standard,numeric,1.0,,,,,,,False,True
+19,HistoricalCancellationRatio,HistoricalCancellationRatio,PreviousCancellations | PreviousBookingsNotCanceled,history,"previous canceled / prior total, zero if undefined",identity,none,ratio,1.0,,,,,,,False,True
+20,Meal=BB,Meal,Meal,service,Meal,identity,none,one_hot,1.0,,,BB,observed,ignore,0.0,False,True
+21,Meal=FB,Meal,Meal,service,Meal,identity,none,one_hot,1.0,,,FB,observed,ignore,0.0,False,True
+22,Meal=HB,Meal,Meal,service,Meal,identity,none,one_hot,1.0,,,HB,observed,ignore,0.0,False,True
+23,Meal=SC,Meal,Meal,service,Meal,identity,none,one_hot,1.0,,,SC,observed,ignore,0.0,False,True
+24,ReservedRoomType=A,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,1.0,,,A,observed,ignore,0.0,False,True
+25,ReservedRoomType=B,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,1.0,,,B,observed,ignore,0.0,False,True
+26,ReservedRoomType=C,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,1.0,,,C,observed,ignore,0.0,False,True
+27,ReservedRoomType=D,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,1.0,,,D,observed,ignore,0.0,False,True
+28,ReservedRoomType=E,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,1.0,,,E,observed,ignore,0.0,False,True
+29,ReservedRoomType=F,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,1.0,,,F,observed,ignore,0.0,False,True
+30,ReservedRoomType=G,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,1.0,,,G,observed,ignore,0.0,False,True
+31,HasParkingRequest,HasParkingRequest,RequiredCarParkingSpaces,service,requested parking spaces > 0,identity,none,binary,1.0,,,,,,,False,True
+32,TotalOfSpecialRequests,TotalOfSpecialRequests,TotalOfSpecialRequests,service,TotalOfSpecialRequests,identity,standard,numeric,1.0,,,,,,,False,True

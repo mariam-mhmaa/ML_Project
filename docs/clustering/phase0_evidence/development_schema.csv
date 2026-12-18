@@ -1,0 +1,32 @@
+field,semantic_type,missing_markers,trimmed_rows,scope,cardinality,nonnumeric,infinite,fractional,invalid_range,below_0_5pct,below_1pct,unexpected_categories,top_values
+IsCanceled,binary,0,0,schema and missing markers only,,,,,,,,,
+LeadTime,integer,0,0,,445,0,0,0,0,,,,
+ArrivalDateYear,integer,0,0,,3,0,0,0,0,,,,
+ArrivalDateMonth,nominal,0,0,,12,,,,,0,0,,August 7212 | May 6569 | July 6521 | June 6327
+ArrivalDateWeekNumber,integer,0,0,,53,0,0,0,0,,,,
+ArrivalDateDayOfMonth,integer,0,0,,31,0,0,0,0,,,,
+StaysInWeekendNights,integer,0,0,,12,0,0,0,0,,,,
+StaysInWeekNights,integer,0,0,,26,0,0,0,0,,,,
+Adults,integer,0,0,,5,0,0,0,0,,,,
+Children,integer,4,0,,4,0,0,0,0,,,,
+Babies,integer,0,0,,5,0,0,0,0,,,,
+Meal,nominal,0,63329,,4,,,,,1,1,,BB 49930 | SC 8425 | HB 4930 | FB 44
+Country,nominal,16,0,,153,,,,,134,139,,PRT 24703 | FRA 7041 | DEU 4800 | GBR 4221
+MarketSegment,nominal,0,0,,8,,,,,2,3,,Online TA 30966 | Offline TA/TO 13170 | Groups 11337 | Direct 4855
+DistributionChannel,nominal,0,0,,5,,,,,2,2,,TA/TO 55119 | Direct 5383 | Corporate 2676 | GDS 147
+IsRepeatedGuest,binary,0,63329,,2,0,0,0,0,,,,
+PreviousCancellations,integer,0,0,,10,0,0,0,0,,,,
+PreviousBookingsNotCanceled,integer,0,0,,64,0,0,0,0,,,,
+ReservedRoomType,nominal,0,63329,,7,,,,,1,2,,A 50001 | D 9375 | F 1437 | E 1227
+AssignedRoomType,nominal,0,63329,,8,,,,,2,3,,A 45560 | D 11974 | E 1729 | B 1624
+BookingChanges,integer,0,0,,18,0,0,0,0,,,,
+DepositType,nominal,0,63329,,3,,,,,1,1,,No Deposit 52969 | Non Refund 10347 | Refundable 13
+Agent,categorical ID,6417,63329,,215,,,,,196,204,,9 25561 | 1 5714 | 14 2886 | 7 2834
+Company,categorical ID,60329,63329,,180,,,,,179,179,,40 733 | 67 248 | 45 205 | 153 172
+DaysInWaitingList,integer,0,0,,109,0,0,0,0,,,,
+CustomerType,nominal,0,0,,4,,,,,1,1,,Transient 47546 | Transient-Party 13719 | Contract 1841 | Group 223
+ADR,real,0,0,schema and missing markers only,,,,,,,,,
+RequiredCarParkingSpaces,integer,0,0,,4,0,0,0,0,,,,
+TotalOfSpecialRequests,integer,0,0,,6,0,0,0,0,,,,
+ReservationStatus,nominal,0,0,schema and missing markers only,,,,,,,,,
+ReservationStatusDate,date,0,0,schema and missing markers only,,,,,,,,,

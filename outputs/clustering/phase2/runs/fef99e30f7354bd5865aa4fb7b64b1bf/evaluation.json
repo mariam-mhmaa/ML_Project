@@ -1,0 +1,377 @@
+{
+  "run_id": "fef99e30f7354bd5865aa4fb7b64b1bf",
+  "purpose": "cluster_count",
+  "representation": "mixed",
+  "k": 10,
+  "seed": 42,
+  "fit_rows": 44329,
+  "validation_rows": 9499,
+  "silhouette_rows": 3000,
+  "fit_ids_sha256": "5a75999458db4fb866e91e6c9c77ed37acb9f2ec6807c84ac7ea1ec5e68e87a2",
+  "sampling": null,
+  "metrics": [
+    {
+      "metric": "inertia",
+      "value": 142767.61917618284,
+      "population": "h2-987be5f609f33094/fit",
+      "space": "native:05a317ef78fa260163db947c50a00c43693aa6338b9538d8859692da8d2ddcf7",
+      "rows": 44329,
+      "ids_sha256": "5a75999458db4fb866e91e6c9c77ed37acb9f2ec6807c84ac7ea1ec5e68e87a2",
+      "reason": null
+    },
+    {
+      "metric": "silhouette",
+      "value": 0.16413394877251888,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:05a317ef78fa260163db947c50a00c43693aa6338b9538d8859692da8d2ddcf7",
+      "rows": 3000,
+      "ids_sha256": "fc76496fe403b539138987a965643db53c5e5203e176c3a45940cd1469d53fdc",
+      "reason": null,
+      "view": "native"
+    },
+    {
+      "metric": "davies_bouldin",
+      "value": 1.5192607504198654,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:05a317ef78fa260163db947c50a00c43693aa6338b9538d8859692da8d2ddcf7",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "native"
+    },
+    {
+      "metric": "calinski_harabasz",
+      "value": 1210.7587213846593,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:05a317ef78fa260163db947c50a00c43693aa6338b9538d8859692da8d2ddcf7",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "native"
+    },
+    {
+      "metric": "silhouette",
+      "value": 0.08026268297230621,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "primary:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 3000,
+      "ids_sha256": "fc76496fe403b539138987a965643db53c5e5203e176c3a45940cd1469d53fdc",
+      "reason": null,
+      "view": "primary"
+    },
+    {
+      "metric": "davies_bouldin",
+      "value": 2.5017454609764416,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "primary:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "primary"
+    },
+    {
+      "metric": "calinski_harabasz",
+      "value": 747.4629935951506,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "primary:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "primary"
+    },
+    {
+      "metric": "silhouette",
+      "value": 0.034448449479221946,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "no_history:e1bd71f95e1f6e929662a4dd8cb77f6469e764ff30823e1f8871cc90d0616fcf",
+      "rows": 3000,
+      "ids_sha256": "fc76496fe403b539138987a965643db53c5e5203e176c3a45940cd1469d53fdc",
+      "reason": null,
+      "view": "no_history"
+    },
+    {
+      "metric": "davies_bouldin",
+      "value": 3.165295324380946,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "no_history:e1bd71f95e1f6e929662a4dd8cb77f6469e764ff30823e1f8871cc90d0616fcf",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "no_history"
+    },
+    {
+      "metric": "calinski_harabasz",
+      "value": 549.9532133801074,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "no_history:e1bd71f95e1f6e929662a4dd8cb77f6469e764ff30823e1f8871cc90d0616fcf",
+      "rows": 9499,
+      "ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "reason": null,
+      "view": "no_history"
+    }
+  ],
+  "cluster_sizes": [
+    {
+      "cluster": 0,
+      "count": 1578,
+      "share": 0.16612274976313296
+    },
+    {
+      "cluster": 1,
+      "count": 96,
+      "share": 0.010106326981787556
+    },
+    {
+      "cluster": 2,
+      "count": 1001,
+      "share": 0.105379513633014
+    },
+    {
+      "cluster": 3,
+      "count": 863,
+      "share": 0.09085166859669438
+    },
+    {
+      "cluster": 4,
+      "count": 741,
+      "share": 0.0780082113906727
+    },
+    {
+      "cluster": 5,
+      "count": 1204,
+      "share": 0.12675018422991893
+    },
+    {
+      "cluster": 6,
+      "count": 467,
+      "share": 0.04916306979682072
+    },
+    {
+      "cluster": 7,
+      "count": 1420,
+      "share": 0.14948941993894094
+    },
+    {
+      "cluster": 8,
+      "count": 896,
+      "share": 0.09432571849668386
+    },
+    {
+      "cluster": 9,
+      "count": 1233,
+      "share": 0.12980313717233394
+    }
+  ],
+  "fit_cluster_sizes": [
+    {
+      "cluster": 0,
+      "count": 6152,
+      "share": 0.13878048230278148
+    },
+    {
+      "cluster": 1,
+      "count": 513,
+      "share": 0.011572559723882785
+    },
+    {
+      "cluster": 2,
+      "count": 4680,
+      "share": 0.1055742290599833
+    },
+    {
+      "cluster": 3,
+      "count": 5035,
+      "share": 0.113582530623294
+    },
+    {
+      "cluster": 4,
+      "count": 3544,
+      "share": 0.07994766405738907
+    },
+    {
+      "cluster": 5,
+      "count": 5268,
+      "share": 0.11883868348034018
+    },
+    {
+      "cluster": 6,
+      "count": 2982,
+      "share": 0.06726973313180988
+    },
+    {
+      "cluster": 7,
+      "count": 6873,
+      "share": 0.15504522998488574
+    },
+    {
+      "cluster": 8,
+      "count": 4363,
+      "share": 0.09842315414288615
+    },
+    {
+      "cluster": 9,
+      "count": 4919,
+      "share": 0.11096573349274741
+    }
+  ],
+  "silhouette_coverage": [
+    {
+      "cluster": 0,
+      "evaluation_count": 1578,
+      "evaluation_share": 0.16612274976313296,
+      "panel_count": 501,
+      "below_one_percent": false,
+      "panel_share": 0.167
+    },
+    {
+      "cluster": 1,
+      "evaluation_count": 96,
+      "evaluation_share": 0.010106326981787556,
+      "panel_count": 25,
+      "below_one_percent": false,
+      "panel_share": 0.008333333333333333
+    },
+    {
+      "cluster": 2,
+      "evaluation_count": 1001,
+      "evaluation_share": 0.105379513633014,
+      "panel_count": 320,
+      "below_one_percent": false,
+      "panel_share": 0.10666666666666667
+    },
+    {
+      "cluster": 3,
+      "evaluation_count": 863,
+      "evaluation_share": 0.09085166859669438,
+      "panel_count": 254,
+      "below_one_percent": false,
+      "panel_share": 0.08466666666666667
+    },
+    {
+      "cluster": 4,
+      "evaluation_count": 741,
+      "evaluation_share": 0.0780082113906727,
+      "panel_count": 222,
+      "below_one_percent": false,
+      "panel_share": 0.074
+    },
+    {
+      "cluster": 5,
+      "evaluation_count": 1204,
+      "evaluation_share": 0.12675018422991893,
+      "panel_count": 375,
+      "below_one_percent": false,
+      "panel_share": 0.125
+    },
+    {
+      "cluster": 6,
+      "evaluation_count": 467,
+      "evaluation_share": 0.04916306979682072,
+      "panel_count": 154,
+      "below_one_percent": false,
+      "panel_share": 0.051333333333333335
+    },
+    {
+      "cluster": 7,
+      "evaluation_count": 1420,
+      "evaluation_share": 0.14948941993894094,
+      "panel_count": 458,
+      "below_one_percent": false,
+      "panel_share": 0.15266666666666667
+    },
+    {
+      "cluster": 8,
+      "evaluation_count": 896,
+      "evaluation_share": 0.09432571849668386,
+      "panel_count": 275,
+      "below_one_percent": false,
+      "panel_share": 0.09166666666666666
+    },
+    {
+      "cluster": 9,
+      "evaluation_count": 1233,
+      "evaluation_share": 0.12980313717233394,
+      "panel_count": 416,
+      "below_one_percent": false,
+      "panel_share": 0.13866666666666666
+    }
+  ],
+  "timing_and_convergence": {
+    "fit_seconds": 1.533292200008873,
+    "score_seconds": 0.4038298999948893,
+    "iterations": 52,
+    "converged": null,
+    "reached_iteration_cap": false
+  },
+  "diagnostics": {
+    "native_dimensions": 33,
+    "fit_label_count": 10,
+    "validation_label_count": 10,
+    "fit_cache_hit": true,
+    "transform_build_seconds": 0.0,
+    "same_encoded_input_collisions": 5
+  },
+  "warnings": [],
+  "categories": {
+    "MarketSegment": {
+      "fitting_counts": {
+        "Online TA": 21634,
+        "Offline TA/TO": 9126,
+        "Groups": 7856,
+        "Direct": 3536,
+        "Corporate": 1744,
+        "Complementary": 297,
+        "Aviation": 134,
+        "Undefined": 2
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "CustomerType": {
+      "fitting_counts": {
+        "Transient": 33037,
+        "Transient-Party": 9786,
+        "Contract": 1337,
+        "Group": 169
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "Meal": {
+      "fitting_counts": {
+        "BB": 35096,
+        "SC": 5974,
+        "HB": 3218,
+        "FB": 41
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "ReservedRoomType": {
+      "fitting_counts": {
+        "A": 34987,
+        "D": 6590,
+        "F": 1021,
+        "E": 841,
+        "B": 619,
+        "G": 268,
+        "C": 3
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    }
+  },
+  "paths": {
+    "configuration": "outputs/clustering/phase2/runs/fef99e30f7354bd5865aa4fb7b64b1bf/configuration.json",
+    "evaluation": "outputs/clustering/phase2/runs/fef99e30f7354bd5865aa4fb7b64b1bf/evaluation.json",
+    "summary_profiles": "outputs/clustering/phase2/runs/fef99e30f7354bd5865aa4fb7b64b1bf/summary_profiles.csv"
+  }
+}

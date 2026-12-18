@@ -1,0 +1,116 @@
+{
+  "run_id": "3f5de457d0df458db547a8bd93e35c14",
+  "purpose": "cluster_count",
+  "representation": "mixed",
+  "k": 1,
+  "seed": 42,
+  "fit_rows": 44329,
+  "validation_rows": 9499,
+  "silhouette_rows": 3000,
+  "fit_ids_sha256": "5a75999458db4fb866e91e6c9c77ed37acb9f2ec6807c84ac7ea1ec5e68e87a2",
+  "sampling": null,
+  "metrics": [
+    {
+      "metric": "inertia",
+      "value": 311951.74778314313,
+      "population": "h2-987be5f609f33094/fit",
+      "space": "native:05a317ef78fa260163db947c50a00c43693aa6338b9538d8859692da8d2ddcf7",
+      "rows": 44329,
+      "ids_sha256": "5a75999458db4fb866e91e6c9c77ed37acb9f2ec6807c84ac7ea1ec5e68e87a2",
+      "reason": null
+    }
+  ],
+  "cluster_sizes": [
+    {
+      "cluster": 0,
+      "count": 9499,
+      "share": 1.0
+    }
+  ],
+  "fit_cluster_sizes": [
+    {
+      "cluster": 0,
+      "count": 44329,
+      "share": 1.0
+    }
+  ],
+  "silhouette_coverage": [],
+  "timing_and_convergence": {
+    "fit_seconds": 0.09646620001876727,
+    "score_seconds": 0.012224399979459122,
+    "iterations": 2,
+    "converged": null,
+    "reached_iteration_cap": false
+  },
+  "diagnostics": {
+    "native_dimensions": 33,
+    "fit_label_count": 1,
+    "validation_label_count": 1,
+    "fit_cache_hit": true,
+    "transform_build_seconds": 0.0,
+    "same_encoded_input_collisions": 5
+  },
+  "warnings": [],
+  "categories": {
+    "MarketSegment": {
+      "fitting_counts": {
+        "Online TA": 21634,
+        "Offline TA/TO": 9126,
+        "Groups": 7856,
+        "Direct": 3536,
+        "Corporate": 1744,
+        "Complementary": 297,
+        "Aviation": 134,
+        "Undefined": 2
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "CustomerType": {
+      "fitting_counts": {
+        "Transient": 33037,
+        "Transient-Party": 9786,
+        "Contract": 1337,
+        "Group": 169
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "Meal": {
+      "fitting_counts": {
+        "BB": 35096,
+        "SC": 5974,
+        "HB": 3218,
+        "FB": 41
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "ReservedRoomType": {
+      "fitting_counts": {
+        "A": 34987,
+        "D": 6590,
+        "F": 1021,
+        "E": 841,
+        "B": 619,
+        "G": 268,
+        "C": 3
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    }
+  },
+  "paths": {
+    "configuration": "outputs/clustering/phase2/runs/3f5de457d0df458db547a8bd93e35c14/configuration.json",
+    "evaluation": "outputs/clustering/phase2/runs/3f5de457d0df458db547a8bd93e35c14/evaluation.json",
+    "summary_profiles": "outputs/clustering/phase2/runs/3f5de457d0df458db547a8bd93e35c14/summary_profiles.csv"
+  }
+}

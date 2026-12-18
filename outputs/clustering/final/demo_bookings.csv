@@ -1,0 +1,5 @@
+LeadTime,ArrivalDateMonth,StaysInWeekendNights,StaysInWeekNights,Adults,Children,Babies,Meal,Country,MarketSegment,DistributionChannel,IsRepeatedGuest,PreviousCancellations,PreviousBookingsNotCanceled,ReservedRoomType,CustomerType,RequiredCarParkingSpaces,TotalOfSpecialRequests
+12,July,2,2,2,0,0,BB       ,PRT,Groups,TA/TO,              0,0,0,A               ,Transient-Party,0,0
+0,August,2,5,2,0,0,BB       ,POL,Direct,Direct,              0,0,0,A               ,Transient,0,0
+443,October,0,2,2,0,0,BB       ,PRT,Groups,TA/TO,              0,0,0,A               ,Transient,0,0
+264,July,0,2,2,0,0,BB       ,PRT,Groups,TA/TO,              0,0,0,A               ,Transient-Party,0,0

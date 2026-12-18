@@ -1,0 +1,47 @@
+# H2 source feature eligibility audit
+
+Phase 0 · 18 December 2026 · City Hotel · retrospective booking segmentation
+
+Eligibility is a proposal. **Core** marks a candidate for the first mixed representation. **Conditional** requires a specific comparison or a stronger timing audit. **Source only** means calendar construction or validation. **Profile only** means excluded from fitting, tuning and scoring. **Blocked** marks current-booking outcomes, outcome-adjacent fields or operational responses kept out of the modelling contract. The rule applies to derived features and reference-space metrics as well.
+
+H2 is a property-management system extract. The authors reconstructed available change-log fields relative to the day before scheduled arrival for bookings created earlier. Other fields came from operational tables or computations with field-specific time windows. The records support snapshot-level descriptions of bookings. Availability at booking creation and live application input availability must be established separately. The paper calls the parking field `RequiredCardParkingSpaces`; the CSV header is `RequiredCarParkingSpaces`. [António, de Almeida and Nunes (2019), §1 and Table 1](https://repositorio.iscte-iul.pt/server/api/core/bitstreams/88f580a0-b8a6-4e35-9910-cba3968e3351/content)
+
+| # | H2 source field | Type | Proposed use | Timing, coverage and modelling decision |
+| ---: | --- | --- | --- | --- |
+| 1 | `IsCanceled` | Binary outcome | Blocked | Current booking cancellation outcome. The existing supervised split used it for stratification before this workflow. It may be described only after a final clustering freeze if approved. |
+| 2 | `LeadTime` | Integer days | Core | Days between PMS entry and scheduled arrival. A possible arrival amendment can change the interval. Compare raw and log forms on fixed rows. |
+| 3 | `ArrivalDateYear` | Integer calendar | Source only | Reconstruct scheduled arrival and audit temporal coverage or drift. Direct inclusion could split different recording periods and partial years. |
+| 4 | `ArrivalDateMonth` | Ordered circular calendar | Conditional | Scheduled arrival season. Compare omission with a sine/cosine pair using one joint weight. Assess time coverage and stability before attributing season effects. |
+| 5 | `ArrivalDateWeekNumber` | Integer calendar | Source only | Calendar cross-check if the week convention is verified. Avoid redundant use alongside month or date features. |
+| 6 | `ArrivalDateDayOfMonth` | Integer calendar | Source only | Date validation and temporal stress tests. Numerical closeness across month boundaries has no useful direct interpretation. |
+| 7 | `StaysInWeekendNights` | Integer nights | Core | PMS describes booked or stayed weekend nights. Use the recorded value as a stay characteristic and avoid promises that it is the original reservation or an observed completed stay for every row. Compare original counts with total plus weekend share. |
+| 8 | `StaysInWeekNights` | Integer nights | Core | Same source and timing caveat as weekend nights. Both counts are available for profile interpretation and zero-night diagnostics. |
+| 9 | `Adults` | Integer people | Core | Recorded party composition may reflect amendments. Retain known counts when imputing missing children. Zero adults can coexist with positive child or baby counts. |
+| 10 | `Children` | Nullable integer people | Core | Count includes payable and nonpayable children. Fit the median on fitting rows before computing party size. Preserve a missing indicator for audit and reject invalid observed counts. |
+| 11 | `Babies` | Integer people | Core | Recorded infant count. Rare extremes warrant review. A child-presence flag combines children and babies for the first candidate. |
+| 12 | `Meal` | Nominal | Core | Recorded meal package can be amended. Strip whitespace. The dictionary describes `SC` and `Undefined` as no meal package, which is distinct from missing input. Investigate the rare full-board category before grouping. |
+| 13 | `Country` | Nominal | Profile only initially | Recorded origin code. Use documented `TMP → TLS`, `CN → CHN` normalization and explicit Unknown. Consider a separate Portugal/other/unknown or defensible regional sensitivity if an operational use is agreed. |
+| 14 | `MarketSegment` | Nominal | Core | Booking market designation. `Undefined` is an observed source category. Compare removing it or substituting channel and avoid giving near-overlapping acquisition variables full weight together. |
+| 15 | `DistributionChannel` | Nominal | Conditional | Booking acquisition channel. Near-redundant with MarketSegment in development data. Test substitution or bounded joint contribution. Avoid interpreting an identifier or order from category codes. |
+| 16 | `IsRepeatedGuest` | Binary | Core with ablation | The paper infers repeat status from a customer profile created before the booking. It is a proxy for recorded history. Leave unscaled initially and compare dropping it alongside historical counts. |
+| 17 | `PreviousCancellations` | Integer count | Core with ablation | Counts prior bookings with the same profile that were canceled. No linked profile results in zero. Use as historical behaviour only. Avoid interpreting the count as a history of the current booking. |
+| 18 | `PreviousBookingsNotCanceled` | Integer count | Core with ablation | Prior same-profile bookings recorded as non-canceled. A prior non-canceled booking does not certify a completed stay. No linked profile also yields zero. |
+| 19 | `ReservedRoomType` | Nominal anonymized code | Core | Room type recorded as reserved. Amendments may affect it. Use nominal encoding and describe observed codes without inferring room quality or price tiers. |
+| 20 | `AssignedRoomType` | Nominal anonymized code | Blocked | Operational assignment may reflect overbooking or a customer request. H2 does not give an assignment timestamp or a decision cutoff that supports its use here. |
+| 21 | `BookingChanges` | Integer count | Blocked | Counts amendments up to check-in or cancellation. The current booking outcome can determine exposure to accumulating changes. A common-cutoff count would require event-level data. |
+| 22 | `DepositType` | Nominal | Blocked | Derived from lodging transactions observed before arrival or cancellation and relative to cost of stay. Payment observation windows and cost both undermine the outcome-independent contract. |
+| 23 | `Agent` | Nominal identifier | Excluded | Anonymized travel agency identifier. High cardinality, missingness and channel overlap make it unsuitable as a direct metric dimension. |
+| 24 | `Company` | Nominal identifier | Excluded | Anonymized booking or paying entity. Very sparse and identifier-like. Avoid direct numeric use and customer matching. |
+| 25 | `DaysInWaitingList` | Integer days | Conditional, deferred | Measures elapsed time to confirmation and is only complete after that event. Require a consistent window, meaning of zero for non-confirmation, and comparable coverage across booking paths before any model test. H2 alone does not establish those conditions. |
+| 26 | `CustomerType` | Nominal | Core | PMS booking class includes transient, transient-party, contract and group. It describes reservation arrangements. Test contribution jointly with acquisition features and avoid inferring a unique guest type. |
+| 27 | `ADR` | Real monetary rate | Blocked | Lodging transaction rate, team regression target and prohibited feature. Historical price-based record exclusion is a separate cohort issue. |
+| 28 | `RequiredCarParkingSpaces` | Integer count | Core with ablation | Recorded parking requirement. Start with an unscaled binary flag and retain counts for profiles. Compare count, omission and bounded weight. |
+| 29 | `TotalOfSpecialRequests` | Integer count | Core with ablation | Number of requests recorded in the PMS. The extract does not give request timestamps or content. Audit influence and interpret as recorded requests. |
+| 30 | `ReservationStatus` | Nominal outcome | Blocked | Final status such as cancellation, no-show or checkout. Exclude from fitting, splitting, reference scores and shortlist review. |
+| 31 | `ReservationStatusDate` | Date outcome | Blocked | Date of the final status. Exclude it and elapsed-time derivatives. Use only arrival-calendar data for temporal diagnostics and splitting. |
+
+## Interpretation rules
+
+- Neither a repeat flag nor a zero historical counter identifies a unique customer. Both counters refer to previous bookings by the definition in the paper, but H2 exposes no per-booking events to verify when a previous booking’s final outcome became known. Profile these fields as recorded and pre-register a no-history comparison. [António, de Almeida and Nunes (2019), Table 1](https://repositorio.iscte-iul.pt/server/api/core/bitstreams/88f580a0-b8a6-4e35-9910-cba3968e3351/content)
+- Keep profiling exclusions out of the model input, including engineered derivatives, missingness indicators and category proxies based on current outcomes. Use an explicit source allowlist at both the experimental feature and fixed reference-space boundaries.
+- The data checks in [development_schema.csv](phase0_evidence/development_schema.csv), [development_numeric.csv](phase0_evidence/development_numeric.csv) and [development_category_counts.csv](phase0_evidence/development_category_counts.csv) apply to shared training records. Deliberate blank cells mark out-of-scope or inapplicable statistics.

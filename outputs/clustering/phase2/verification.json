@@ -1,0 +1,38 @@
+{
+  "approved_partition_counts": {
+    "fit": 44329,
+    "validation": 9499,
+    "test": 9501
+  },
+  "dataset_hashes_matched_phase0": {
+    "data/raw/H2.csv": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+    "data/preprocessed/H2_preprocessed.csv": "0430b3c9213cc26b469eea843146d16197bcb762a06878f2e3321009d6439ab9",
+    "data/preprocessed/train.csv": "37e383e8ae9f723bdaffcacd27c2da93542d430ea5dc6a055f498933a3446511",
+    "data/preprocessed/test.csv": "7dc9702fc38e8b3f6ef0d1643c404e2bff54499ef60c0469d67f0511c2abec79",
+    "data/preprocessed/classification/train_classification.csv": "e0ea53c443d34344f56adeb49c1429bf8505334c056971179b5ccbbf8d779278",
+    "data/preprocessed/regression/train_regression.csv": "d2e997b811b5ce44b6ebee36fd7053d9a3307e86efd530b519c461af8159cfb7"
+  },
+  "frozen_manifest_sha256": "bd66f245b8a0499051aacd6bcbca267845fcd51102709ee2600ec791cebd8a7a",
+  "membership_sha256": "f0cac9b7107378c3f2d5219c39b8dbbad137d32a628bbeec944e6ca1a05f7eb7",
+  "exclusions_sha256": "0aa4a4fddfcf7b61bf0f44485c38ecac558df1f7c7a8d95bdee472024c45c2c5",
+  "verified_disjoint_eligible_input_groups": true,
+  "primary_reference_matches_phase1_geometry": true,
+  "protected_supervised_test_is_not_a_loader_input": true,
+  "independent_test_not_used_in_development": true,
+  "completed_phase2_scored_fits_including_inertia_only": 47,
+  "completed_phase2_stability_fits": 24,
+  "failed_or_invalidated_phase2_runs": 0,
+  "scored_runs_with_missing_cluster_coverage": 0,
+  "detailed_artifacts_verified": {
+    "a45b014f5e594508b20039c0610f88b3": "09efb3a4c9607d52d3ae8a6934b8f26a3cd970cf7eb704cad1e31847608da0a8",
+    "05c9e15af60c4f739d71da25191c64fb": "a618c70cd1b74508ea80827b86f234d2fed9794e16fa84d309632cf34e476d3f",
+    "39e37aa811cd479aba22a4e67b907275": "36e5edead3dc5b7b5dab53478e7fc304933c9aff9cc74b9dd3f169b2acbb63ca",
+    "929c57f54a294cb1a4cb52e39aebc8d2": "db961228f9f4ecdb5bfa2e121aa15a8554b843bf20595d5230c59037b162df23",
+    "0bf69cf7f93e403ba1c32ce15c03a4e8": "e4694d1ab35262819ba3609271885ceed428fa6a732f3ce4cfd17be4d547fb2c",
+    "48d71878f7bb46fbbd4f7f2afbc229bd": "3d2842c4c7dd70d8ecad88c35605e05dbb62cbadff821994a7790bc3bd293c9c"
+  },
+  "repository_test_count": 55,
+  "tracked_paths_modified_relative_to_phase1_before_staging": [
+    "src/clustering/evaluation.py"
+  ]
+}

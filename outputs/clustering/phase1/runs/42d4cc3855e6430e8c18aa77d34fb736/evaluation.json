@@ -1,0 +1,168 @@
+{
+  "run_id": "42d4cc3855e6430e8c18aa77d34fb736",
+  "purpose": "phase1_smoke",
+  "hypothesis": "Exercise mixed preprocessing, clustering, reference scoring and reload on small development samples.",
+  "metrics": [
+    {
+      "metric": "silhouette",
+      "value": 0.18627797941761834,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:0c0b50cb991e31cf83f76be4a9e52a67ef4b809fb559e2d4d6fd4e40d747479d",
+      "rows": 400,
+      "ids_sha256": "98ae42ace2b773261dd4a5a6271c1fa37c095521ceb13441cf1c413d26d09984",
+      "reason": null
+    },
+    {
+      "metric": "davies_bouldin",
+      "value": 1.6016899363460657,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:0c0b50cb991e31cf83f76be4a9e52a67ef4b809fb559e2d4d6fd4e40d747479d",
+      "rows": 600,
+      "ids_sha256": "ba5aaef0439a1e2a9c285f898581a00294f02369ef525ecdd9fd5c01ab8738cd",
+      "reason": null
+    },
+    {
+      "metric": "calinski_harabasz",
+      "value": 118.55779269817401,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "native:0c0b50cb991e31cf83f76be4a9e52a67ef4b809fb559e2d4d6fd4e40d747479d",
+      "rows": 600,
+      "ids_sha256": "ba5aaef0439a1e2a9c285f898581a00294f02369ef525ecdd9fd5c01ab8738cd",
+      "reason": null
+    },
+    {
+      "metric": "silhouette",
+      "value": 0.1219468849951598,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "reference:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 400,
+      "ids_sha256": "98ae42ace2b773261dd4a5a6271c1fa37c095521ceb13441cf1c413d26d09984",
+      "reason": null
+    },
+    {
+      "metric": "davies_bouldin",
+      "value": 2.4147284895739443,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "reference:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 600,
+      "ids_sha256": "ba5aaef0439a1e2a9c285f898581a00294f02369ef525ecdd9fd5c01ab8738cd",
+      "reason": null
+    },
+    {
+      "metric": "calinski_harabasz",
+      "value": 75.2511027191135,
+      "population": "h2-987be5f609f33094/validation",
+      "space": "reference:d8c9524b7b4a51381d125591f964a1ca57d1b518257c1c253c96b00d9fba11e5",
+      "rows": 600,
+      "ids_sha256": "ba5aaef0439a1e2a9c285f898581a00294f02369ef525ecdd9fd5c01ab8738cd",
+      "reason": null
+    },
+    {
+      "metric": "inertia",
+      "value": 4525.491025356702,
+      "population": "h2-987be5f609f33094/fit",
+      "space": "native:0c0b50cb991e31cf83f76be4a9e52a67ef4b809fb559e2d4d6fd4e40d747479d",
+      "rows": 1000,
+      "ids_sha256": "534fdadcf8401eb3a9fb055de9513b431a5a4d7a671954a849c1f68f9ea34e04",
+      "reason": null
+    }
+  ],
+  "cluster_sizes": [
+    {
+      "cluster": 0,
+      "count": 102,
+      "share": 0.17
+    },
+    {
+      "cluster": 1,
+      "count": 287,
+      "share": 0.47833333333333333
+    },
+    {
+      "cluster": 2,
+      "count": 166,
+      "share": 0.27666666666666667
+    },
+    {
+      "cluster": 3,
+      "count": 45,
+      "share": 0.075
+    }
+  ],
+  "silhouette_coverage": [
+    {
+      "cluster": 0,
+      "evaluation_count": 102,
+      "evaluation_share": 0.17,
+      "panel_count": 68,
+      "below_one_percent": false,
+      "panel_share": 0.17
+    },
+    {
+      "cluster": 1,
+      "evaluation_count": 287,
+      "evaluation_share": 0.47833333333333333,
+      "panel_count": 196,
+      "below_one_percent": false,
+      "panel_share": 0.49
+    },
+    {
+      "cluster": 2,
+      "evaluation_count": 166,
+      "evaluation_share": 0.27666666666666667,
+      "panel_count": 107,
+      "below_one_percent": false,
+      "panel_share": 0.2675
+    },
+    {
+      "cluster": 3,
+      "evaluation_count": 45,
+      "evaluation_share": 0.075,
+      "panel_count": 29,
+      "below_one_percent": false,
+      "panel_share": 0.0725
+    }
+  ],
+  "timing_and_convergence": {
+    "fit_seconds": 0.19800879998365417,
+    "score_seconds": 0.34106370000517927,
+    "iterations": 7,
+    "converged": null,
+    "reached_iteration_cap": false
+  },
+  "model_diagnostics": {
+    "fit_label_count": 4,
+    "validation_label_count": 4,
+    "native_dimensions": 32,
+    "reference_dimensions": 39
+  },
+  "uncertainty": null,
+  "warnings": [],
+  "threads": [
+    {
+      "library": "openblas",
+      "threads": 2
+    },
+    {
+      "library": "openmp",
+      "threads": 2
+    },
+    {
+      "library": "openblas",
+      "threads": 2
+    }
+  ],
+  "artifact": {
+    "path": "artifacts/clustering/42d4cc3855e6430e8c18aa77d34fb736/pipeline.joblib",
+    "sha256": "25bddb69c0e2082bac12172deb17060fb9648174471d203b2593edba72c11110",
+    "predictions_round_trip": true,
+    "probabilities_round_trip": false
+  },
+  "paths": {
+    "configuration": "outputs/clustering/phase1/runs/42d4cc3855e6430e8c18aa77d34fb736/configuration.json",
+    "evaluation": "outputs/clustering/phase1/runs/42d4cc3855e6430e8c18aa77d34fb736/evaluation.json",
+    "output_directory": "outputs/clustering/phase1/runs/42d4cc3855e6430e8c18aa77d34fb736",
+    "profiles": "outputs/clustering/phase1/runs/42d4cc3855e6430e8c18aa77d34fb736/profiles.csv",
+    "assignments": "outputs/clustering/phase1/runs/42d4cc3855e6430e8c18aa77d34fb736/assignments.csv"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "kmeans-seasonal-4-lloyd-10",
+  "algorithm": "kmeans",
+  "representation": "seasonal",
+  "k": 4,
+  "parameters": {
+    "n_clusters": 4,
+    "n_init": 10,
+    "init": "k-means++",
+    "algorithm": "lloyd",
+    "max_iter": 300,
+    "tol": 0.0001,
+    "random_state": 42
+  },
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "status": "completed",
+  "common": {
+    "primary": {
+      "silhouette": 0.19584279424716494,
+      "davies_bouldin": 1.9498027751913707,
+      "calinski_harabasz": 1493.9052994683627
+    },
+    "no_history": {
+      "silhouette": 0.21287516899249134,
+      "davies_bouldin": 1.83990959337206,
+      "calinski_harabasz": 1791.2096547156202
+    }
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 1931,
+      "share": 0.20328455626908096
+    },
+    {
+      "cluster": 1,
+      "count": 2815,
+      "share": 0.29634698389304137
+    },
+    {
+      "cluster": 2,
+      "count": 2740,
+      "share": 0.28845141593851986
+    },
+    {
+      "cluster": 3,
+      "count": 2013,
+      "share": 0.21191704389935784
+    }
+  ],
+  "min_share": 0.20328455626908096,
+  "occupied": 4,
+  "preprocessor_warnings": [
+    "Constant fitting column MarketSegment=<Missing>",
+    "Constant fitting column MarketSegment=<Unseen>",
+    "Constant fitting column CustomerType=<Missing>",
+    "Constant fitting column CustomerType=<Unseen>",
+    "Constant fitting column Meal=<Missing>",
+    "Constant fitting column Meal=<Unseen>",
+    "Constant fitting column ReservedRoomType=<Missing>",
+    "Constant fitting column ReservedRoomType=<Unseen>"
+  ],
+  "warnings": [],
+  "fit_seconds": 0.31532480000169016,
+  "preprocessing_seconds": 0.8717962999944575,
+  "dimensions": 40,
+  "scoring_seconds": 0.20611170001211576,
+  "iterations": 12,
+  "inertia": 3325.646717070081,
+  "converged": true
+}

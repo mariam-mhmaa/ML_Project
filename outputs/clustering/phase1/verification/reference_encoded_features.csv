@@ -1,0 +1,40 @@
+position,name,conceptual_feature,sources,group,engineering,transformation,scaling,encoding,multiplier,fitted_upper_bound,children_imputation,category,missing_policy,unseen_policy,rare_threshold,constant_on_fit,retained
+0,LeadTime,LeadTime,LeadTime,booking,LeadTime,log1p,bounded,numeric,0.2581988897471611,6.113682179832232,,,,,,False,True
+1,MarketSegment=<Missing>,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,0.18257418583505533,,,<Missing>,indicator,indicator,0.0,True,True
+2,MarketSegment=<Unseen>,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,0.18257418583505533,,,<Unseen>,indicator,indicator,0.0,True,True
+3,MarketSegment=Aviation,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,0.18257418583505533,,,Aviation,indicator,indicator,0.0,False,True
+4,MarketSegment=Complementary,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,0.18257418583505533,,,Complementary,indicator,indicator,0.0,False,True
+5,MarketSegment=Corporate,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,0.18257418583505533,,,Corporate,indicator,indicator,0.0,False,True
+6,MarketSegment=Direct,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,0.18257418583505533,,,Direct,indicator,indicator,0.0,False,True
+7,MarketSegment=Groups,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,0.18257418583505533,,,Groups,indicator,indicator,0.0,False,True
+8,MarketSegment=Offline TA/TO,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,0.18257418583505533,,,Offline TA/TO,indicator,indicator,0.0,False,True
+9,MarketSegment=Online TA,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,0.18257418583505533,,,Online TA,indicator,indicator,0.0,False,True
+10,MarketSegment=Undefined,MarketSegment,MarketSegment,booking,MarketSegment,identity,none,one_hot,0.18257418583505533,,,Undefined,indicator,indicator,0.0,False,True
+11,CustomerType=<Missing>,CustomerType,CustomerType,booking,CustomerType,identity,none,one_hot,0.18257418583505533,,,<Missing>,indicator,indicator,0.0,True,True
+12,CustomerType=<Unseen>,CustomerType,CustomerType,booking,CustomerType,identity,none,one_hot,0.18257418583505533,,,<Unseen>,indicator,indicator,0.0,True,True
+13,CustomerType=Contract,CustomerType,CustomerType,booking,CustomerType,identity,none,one_hot,0.18257418583505533,,,Contract,indicator,indicator,0.0,False,True
+14,CustomerType=Group,CustomerType,CustomerType,booking,CustomerType,identity,none,one_hot,0.18257418583505533,,,Group,indicator,indicator,0.0,False,True
+15,CustomerType=Transient,CustomerType,CustomerType,booking,CustomerType,identity,none,one_hot,0.18257418583505533,,,Transient,indicator,indicator,0.0,False,True
+16,CustomerType=Transient-Party,CustomerType,CustomerType,booking,CustomerType,identity,none,one_hot,0.18257418583505533,,,Transient-Party,indicator,indicator,0.0,False,True
+17,TotalNights,TotalNights,StaysInWeekendNights | StaysInWeekNights,stay,weekday nights + weekend nights,log1p,bounded,numeric,0.31622776601683794,2.302585092994046,,,,,,False,True
+18,WeekendRatio,WeekendRatio,StaysInWeekendNights | StaysInWeekNights,stay,"weekend nights / total nights, zero if undefined",identity,none,ratio,0.31622776601683794,,,,,,,False,True
+19,TotalGuests,TotalGuests,Adults | Children | Babies,guests,adults + imputed children + babies,identity,bounded,numeric,0.31622776601683794,4.0,fit_median_before_engineering,,,,,False,True
+20,HasChildren,HasChildren,Children | Babies,guests,imputed children + babies > 0,identity,none,binary,0.31622776601683794,,fit_median_before_engineering,,,,,False,True
+21,HasRecordedHistory,HasRecordedHistory,PreviousCancellations | PreviousBookingsNotCanceled,history,prior total > 0,identity,none,binary,0.4472135954999579,,,,,,,False,True
+22,Meal=<Missing>,Meal,Meal,service,Meal,identity,none,one_hot,0.15811388300841894,,,<Missing>,indicator,indicator,0.0,True,True
+23,Meal=<Unseen>,Meal,Meal,service,Meal,identity,none,one_hot,0.15811388300841894,,,<Unseen>,indicator,indicator,0.0,True,True
+24,Meal=BB,Meal,Meal,service,Meal,identity,none,one_hot,0.15811388300841894,,,BB,indicator,indicator,0.0,False,True
+25,Meal=FB,Meal,Meal,service,Meal,identity,none,one_hot,0.15811388300841894,,,FB,indicator,indicator,0.0,False,True
+26,Meal=HB,Meal,Meal,service,Meal,identity,none,one_hot,0.15811388300841894,,,HB,indicator,indicator,0.0,False,True
+27,Meal=SC,Meal,Meal,service,Meal,identity,none,one_hot,0.15811388300841894,,,SC,indicator,indicator,0.0,False,True
+28,ReservedRoomType=<Missing>,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,0.15811388300841894,,,<Missing>,indicator,indicator,0.0,True,True
+29,ReservedRoomType=<Unseen>,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,0.15811388300841894,,,<Unseen>,indicator,indicator,0.0,True,True
+30,ReservedRoomType=A,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,0.15811388300841894,,,A,indicator,indicator,0.0,False,True
+31,ReservedRoomType=B,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,0.15811388300841894,,,B,indicator,indicator,0.0,False,True
+32,ReservedRoomType=C,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,0.15811388300841894,,,C,indicator,indicator,0.0,False,True
+33,ReservedRoomType=D,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,0.15811388300841894,,,D,indicator,indicator,0.0,False,True
+34,ReservedRoomType=E,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,0.15811388300841894,,,E,indicator,indicator,0.0,False,True
+35,ReservedRoomType=F,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,0.15811388300841894,,,F,indicator,indicator,0.0,False,True
+36,ReservedRoomType=G,ReservedRoomType,ReservedRoomType,service,ReservedRoomType,identity,none,one_hot,0.15811388300841894,,,G,indicator,indicator,0.0,False,True
+37,HasParkingRequest,HasParkingRequest,RequiredCarParkingSpaces,service,requested parking spaces > 0,identity,none,binary,0.22360679774997896,,,,,,,False,True
+38,TotalOfSpecialRequests,TotalOfSpecialRequests,TotalOfSpecialRequests,service,TotalOfSpecialRequests,identity,bounded,numeric,0.22360679774997896,3.0,,,,,,False,True

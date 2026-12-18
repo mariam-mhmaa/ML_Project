@@ -1,0 +1,133 @@
+{
+  "id": "kmeans-mixed-4-lloyd-10",
+  "rows": 9499,
+  "panel": {
+    "method": "uniform_without_replacement",
+    "seed": 42,
+    "requested": 3000,
+    "rows": 3000,
+    "parent_rows": 9499,
+    "parent_ordered_ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+    "ordered_ids_sha256": "fc76496fe403b539138987a965643db53c5e5203e176c3a45940cd1469d53fdc"
+  },
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 1594,
+      "share": 0.16780713759343088
+    },
+    {
+      "cluster": 1,
+      "count": 4409,
+      "share": 0.4641541214864723
+    },
+    {
+      "cluster": 2,
+      "count": 2910,
+      "share": 0.3063480366354353
+    },
+    {
+      "cluster": 3,
+      "count": 586,
+      "share": 0.06169070428466154
+    }
+  ],
+  "metrics": {
+    "primary": {
+      "silhouette": 0.11951643018840029,
+      "davies_bouldin": 2.4831798279722515,
+      "calinski_harabasz": 1072.2972024047015
+    },
+    "no_history": {
+      "silhouette": 0.017896530148360477,
+      "davies_bouldin": 3.6758891912785776,
+      "calinski_harabasz": 560.2044874250396
+    },
+    "native": {
+      "silhouette": 0.17670884252648936,
+      "davies_bouldin": 1.721884824216065,
+      "calinski_harabasz": 1440.1458874797438
+    }
+  },
+  "details": {
+    "iterations": 26,
+    "inertia": 206300.41071564675,
+    "converged": true,
+    "inference_seconds": 0.0062621000106446445
+  },
+  "collisions": 5,
+  "sensitivity": {
+    "metrics": {
+      "silhouette": 0.02069732678879078,
+      "davies_bouldin": 3.675524544366743,
+      "calinski_harabasz": 559.7123578634423
+    },
+    "panel": {
+      "method": "uniform_without_replacement",
+      "seed": 42,
+      "requested": 3000,
+      "rows": 3000,
+      "parent_rows": 9494,
+      "parent_ordered_ids_sha256": "da1df4dcb73d5430b89eb136b8570c3a3f72a1c2b3b70cb28337129696b50338",
+      "ordered_ids_sha256": "a6f6e737778ea52493c8f10256437f39374a1482b7241d6dfb5b1d09d49e2f2c"
+    },
+    "rows": 9494
+  },
+  "categories": {
+    "MarketSegment": {
+      "fitting_counts": {
+        "Online TA": 21634,
+        "Offline TA/TO": 9126,
+        "Groups": 7856,
+        "Direct": 3536,
+        "Corporate": 1744,
+        "Complementary": 297,
+        "Aviation": 134,
+        "Undefined": 2
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "CustomerType": {
+      "fitting_counts": {
+        "Transient": 33037,
+        "Transient-Party": 9786,
+        "Contract": 1337,
+        "Group": 169
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "Meal": {
+      "fitting_counts": {
+        "BB": 35096,
+        "SC": 5974,
+        "HB": 3218,
+        "FB": 41
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    },
+    "ReservedRoomType": {
+      "fitting_counts": {
+        "A": 34987,
+        "D": 6590,
+        "F": 1021,
+        "E": 841,
+        "B": 619,
+        "G": 268,
+        "C": 3
+      },
+      "rare_levels": [],
+      "missing_rows": 0,
+      "unseen_rows": 0,
+      "fitted_rare_rows": 0
+    }
+  }
+}
