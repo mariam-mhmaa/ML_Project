@@ -26,6 +26,6 @@
     "model__min_samples_leaf": 1
   },
   "best_cv_f1": 0.7961465963589317,
-  "search_seconds": 589.3781772999791,
+  "search_seconds": 532.327562600025,
   "seed": 42
 }

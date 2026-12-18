@@ -6,9 +6,9 @@
     "status": "tuned",
     "folds": 5,
     "threshold": 0.5,
-    "fit_seconds_mean": 4.727547780005262,
-    "fit_seconds_total": 23.637738900026307,
-    "search_seconds": 589.3781772999791,
+    "fit_seconds_mean": 4.195244260004256,
+    "fit_seconds_total": 20.97622130002128,
+    "search_seconds": 532.327562600025,
     "train_accuracy_mean": 0.8524017375494013,
     "train_accuracy_std": 0.0017392056824756356,
     "val_accuracy_mean": 0.8246932305363627,
@@ -44,7 +44,7 @@
     "oof_fp": 6321,
     "oof_fn": 4781,
     "oof_tp": 21681,
-    "full_fit_seconds": 6.138969100022223,
+    "full_fit_seconds": 7.017140600015409,
     "encoded_features": 605,
     "model_input_features": 605
   },
@@ -76,7 +76,7 @@
       "model__min_samples_leaf": 1
     },
     "best_cv_f1": 0.7961465963589317,
-    "search_seconds": 589.3781772999791,
+    "search_seconds": 532.327562600025,
     "seed": 42
   },
   "model_params": {
@@ -96,7 +96,7 @@
   },
   "representation": "original",
   "artifact": "artifacts\\classification\\milestone2_shared\\dt_tuned.joblib",
-  "source_commit": "6b6fb8e107810bfbcf22891d4c87bc96c3d542a1",
+  "source_commit": "c4ccdcc7ee0087c9e3ee3777c4b1a3413f3b0070",
   "data_hash": "9dd854e3697de114dec9de5efa98087c57665330cf4f6b6d3c54d82ef88ef0ba",
   "legacy_data_hash": "38928ce36b1a77d4906664294f5bb8ecdc7947bb554703951ec256ce9146e7d2",
   "fold_hash": "7a1ee50db03be318ace0149d5f12421797845cc5c94b9f3d1cc47ed94c5e8eac",
