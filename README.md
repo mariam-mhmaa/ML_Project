@@ -200,24 +200,24 @@ previous clustering outputs were archived. See
    [the Milestone 2 regression note](docs/regression_milestone2.md) for search
    spaces, results, the PCA comparison and interpretation.
 
-## Final K-Means and Gaussian mixture clustering
+## Complete City Hotel clustering
 
-Open the [offline clustering dashboard](outputs/clustering/final/index.html) for the
-baseline and tuned models, search results, validation and independent test scores,
-and booking profiles. The [clustering report](docs/clustering/final_report.md)
-documents the study, course requirements, reproduction commands, and the shared
-comparison protocol for hierarchical clustering.
+Open the [offline cluster explorer](outputs/clustering/completion/index.html) for
+named segments, original-unit booking profiles, baseline comparisons and the
+full eligible H2 segmentation. The [completion report](docs/clustering/completion_report.md)
+documents development and results. The [earlier review benchmark](docs/clustering/final_report.md)
+preserves its original independent test results.
 
 ```powershell
-python -m src.clustering.final_restore
-python -m src.clustering.final_cli results
-python -m src.clustering.final_cli assign --algorithm gmm --input outputs/clustering/final/demo_bookings.csv
+python -m src.clustering.completion restore
+python -m src.clustering.completion assign --algorithm gmm --input outputs/clustering/final/demo_bookings.csv
+python -m src.clustering.completion_dashboard
 ```
 
-The restoration command regenerates and verifies the fitted artifacts. The
-assignment command loads them. Package the submission ZIP from a Git checkout
-so `.gitattributes` supplies the exact line endings needed for frozen evidence.
-Keep fitted artifact files local for the discussion.
+The restoration command regenerates the fitted artifacts and checks all saved
+assignments. The assignment command loads those artifacts. Package the course
+ZIP from a Git checkout so `.gitattributes` preserves frozen byte fingerprints.
+Keep serialized pipelines local for the discussion.
 
 ## Task folder convention
 

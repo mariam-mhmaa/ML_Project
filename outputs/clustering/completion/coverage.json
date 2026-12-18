@@ -1,0 +1,49 @@
+{
+  "raw_rows": 79330,
+  "eligible": 79163,
+  "excluded": 167,
+  "restored_from_inherited_exclusions": [
+    8456
+  ],
+  "new_exclusions": [],
+  "coverage_by_model": {
+    "kmeans_baseline": 79163,
+    "gmm_baseline": 79163,
+    "kmeans_optimized": 79163,
+    "gmm_optimized": 79163
+  },
+  "allowed_sources": [
+    "LeadTime",
+    "MarketSegment",
+    "CustomerType",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "Meal",
+    "ReservedRoomType",
+    "RequiredCarParkingSpaces",
+    "TotalOfSpecialRequests",
+    "DistributionChannel",
+    "ArrivalDateMonth",
+    "Country"
+  ],
+  "hashes_verified": {
+    "data/raw/H2.csv": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+    "data/preprocessed/H2_preprocessed.csv": "0430b3c9213cc26b469eea843146d16197bcb762a06878f2e3321009d6439ab9",
+    "data/preprocessed/train.csv": "37e383e8ae9f723bdaffcacd27c2da93542d430ea5dc6a055f498933a3446511",
+    "data/preprocessed/test.csv": "7dc9702fc38e8b3f6ef0d1643c404e2bff54499ef60c0469d67f0511c2abec79",
+    "data/preprocessed/classification/train_classification.csv": "e0ea53c443d34344f56adeb49c1429bf8505334c056971179b5ccbbf8d779278",
+    "data/preprocessed/regression/train_regression.csv": "d2e997b811b5ce44b6ebee36fd7053d9a3307e86efd530b519c461af8159cfb7",
+    "outputs/data_quality/preprocessing_exclusions.csv": "2fe3b0a79048e2e934811d7017c7c68c180ebf873006b7408386a1479ca4bc69"
+  },
+  "ordered_booking_ids_sha256": "169b392ed8caa726b20b035f658afed2935a9d93c0ecf4af889bc10e4e5b5289",
+  "assignments_sha256": "cc7f2634d18673e1f36a16300f17bffdfc55e1fb6df77b749f9e923cba64b881",
+  "descriptive_labels_ari": 0.2711029625676958,
+  "preprocessing_fit_rows": 44329,
+  "freeze_sha256": "47440e564f87cb2cba9fb07e49be07aeb47f4507f58b41411072e25b374a2cdb"
+}

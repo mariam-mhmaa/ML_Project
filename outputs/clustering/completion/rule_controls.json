@@ -1,0 +1,84 @@
+{
+  "market_segment": {
+    "metrics": {
+      "behaviour_reference": {
+        "silhouette": -0.07611648358888184,
+        "davies_bouldin": 5.353897313811406,
+        "calinski_harabasz": 249.13519455227154
+      },
+      "mixed_reference": {
+        "silhouette": 0.29723008939663204,
+        "davies_bouldin": 1.4105835793871844,
+        "calinski_harabasz": 1419.245920452029
+      }
+    },
+    "sizes": [
+      {
+        "cluster": 0,
+        "count": 390,
+        "share": 0.04105695336351195
+      },
+      {
+        "cluster": 1,
+        "count": 614,
+        "share": 0.06463838298768292
+      },
+      {
+        "cluster": 2,
+        "count": 1848,
+        "share": 0.19454679439941047
+      },
+      {
+        "cluster": 3,
+        "count": 1949,
+        "share": 0.20517949257816612
+      },
+      {
+        "cluster": 4,
+        "count": 4600,
+        "share": 0.48426150121065376
+      },
+      {
+        "cluster": 5,
+        "count": 98,
+        "share": 0.010316875460574797
+      }
+    ]
+  },
+  "lead_time_bands": {
+    "metrics": {
+      "behaviour_reference": {
+        "silhouette": 0.08283153324632131,
+        "davies_bouldin": 3.2376251111817154,
+        "calinski_harabasz": 1145.76090022042
+      },
+      "mixed_reference": {
+        "silhouette": 0.019435894589177796,
+        "davies_bouldin": 5.635452936974438,
+        "calinski_harabasz": 397.35893629429387
+      }
+    },
+    "sizes": [
+      {
+        "cluster": 0,
+        "count": 1032,
+        "share": 0.10864301505421624
+      },
+      {
+        "cluster": 1,
+        "count": 1557,
+        "share": 0.16391199073586693
+      },
+      {
+        "cluster": 2,
+        "count": 2750,
+        "share": 0.2895041583324561
+      },
+      {
+        "cluster": 3,
+        "count": 4160,
+        "share": 0.4379408358774608
+      }
+    ]
+  }
+}
