@@ -12,7 +12,7 @@
 /src/clustering/experiments.py text eol=lf
 /src/clustering/phase2_stability.py text eol=lf
 /src/clustering/final_*.py text eol=lf
-/src/preprocessing/shared.py text eol=lf
+/src/preprocessing/shared.py text eol=crlf
 /src/preprocessing/clustering/*.py text eol=lf
 /src/preprocessing/clustering/preprocessing.py text eol=crlf
 /outputs/clustering/final/*.json text eol=lf
