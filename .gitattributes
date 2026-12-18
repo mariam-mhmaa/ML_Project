@@ -9,7 +9,7 @@
 /src/clustering/configs/feature_definitions.json text eol=lf
 /src/clustering/evaluation.py text eol=lf
 /src/clustering/common.py text eol=lf
-/src/clustering/profiles.py text eol=lf
+/src/clustering/profiles.py text eol=crlf
 /src/clustering/visualizations.py text eol=lf
 /src/preprocessing/shared.py text eol=crlf
 /src/preprocessing/clustering/*.py text eol=lf
