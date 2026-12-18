@@ -1,0 +1,29 @@
+{
+  "identity": "5f3cfacdf5509d0646695d423040c86e",
+  "records": 63125,
+  "sha256": "d8fdb06a680c53d6ea71ec1ae0caa56fd5c12148b2abe5f529ae787d0a4a81f5",
+  "development_sha256": "37e383e8ae9f723bdaffcacd27c2da93542d430ea5dc6a055f498933a3446511",
+  "source_sha256": {
+    "src/evaluation/evaluate_all_classification.py": "0055e9bd7fcc468d1e5be54c387161d03fe448e8ed6677257e4595a095c19d5f",
+    "src/evaluation/evaluate_all_regression.py": "1160f02252a9f8a5290deda9131f50a0a9507a621f2b82efaf2e3a5e10e48d6f",
+    "src/evaluation/freeze_models.py": "44ea5f7b295c114863cbc3d555cdcb8fec8da58f8b57df5de4cc49340aae52dd",
+    "src/classification/model_pipelines.py": "a12d41a44a98744bb336c94b00bb45a45e74e094c74518391607a32bc4fd7487",
+    "src/classification/refit_frozen.py": "85867872a22fd4313ea8a6aa468db195258f618b9824cc7ede71b527b860224c",
+    "src/classification/train_decision_tree.py": "061f2c51234ce8cdeb36f91870f0c2ee4d4d9a4e87b377fefc81dea5e3bb013a",
+    "src/classification/experiment_utils.py": "c2c3cde2f7def2386c8f1d00c73f9e11cd3b891df1b4b0983f05e8e5f3226fc2",
+    "src/preprocessing/classification/preprocessing.py": "b0f7ae08eb7a29f92c9d5f1e95d459b0dcbe2406c2ab4bddae0ae0034bdf51a9",
+    "src/preprocessing/regression/preprocessing.py": "c070b02c598de533c638b99f2f67e81bfb7b59cf4ad8523b10e8501c6e73043c",
+    "src/preprocessing/shared.py": "ec306fa8ab09218f6f5f461d39e0e9e03913fe10d733119fa261f4110f664a97",
+    "src/regression/compare_all_regression.py": "911dd46ffaebd0e076e3eff4daed7339e1fde85ced285636fa26e0c9dbb96d0f",
+    "requirements.txt": "b013a11a2b46c11d4b5699cc544b4c78b034e620fccda12251ff950622304c1f"
+  },
+  "software": {
+    "python": "3.14.0",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.3",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.0"
+  },
+  "full_development_fit": true
+}

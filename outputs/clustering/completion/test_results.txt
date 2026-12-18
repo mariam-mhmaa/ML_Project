@@ -49,7 +49,14 @@ test_shared_preprocessing_median_aliases_and_predictor_only_inputs (test_decisio
 test_folds_match_existing_protocol_and_keep_matching_inputs_together (test_decision_tree_regression.DecisionTreeExperimentTests.test_folds_match_existing_protocol_and_keep_matching_inputs_together) ... ok
 test_import_and_help_do_not_train_or_read_data (test_decision_tree_regression.DecisionTreeExperimentTests.test_import_and_help_do_not_train_or_read_data) ... ok
 test_small_experiment_saves_complete_predictors_and_consistent_scores (test_decision_tree_regression.DecisionTreeExperimentTests.test_small_experiment_saves_complete_predictors_and_consistent_scores) ... ok
+test_clustering_report_resolves_after_cleanup (test_hotel_gui.HotelTests.test_clustering_report_resolves_after_cleanup) ... ok
+test_manual_booking (test_hotel_gui.HotelTests.test_manual_booking) ... ok
+test_missing_artifacts (test_hotel_gui.HotelTests.test_missing_artifacts) ... ok
+test_predictions_match_both_saved_pipelines (test_hotel_gui.HotelTests.test_predictions_match_both_saved_pipelines) ... skipped 'Run prepare_gui.py to include fitted model checks'
+test_reject_leakage_and_invalid_bookings (test_hotel_gui.HotelTests.test_reject_leakage_and_invalid_bookings) ... ok
 test_scripts_have_no_data_or_training_side_effects_on_import (test_import_safety.ImportSafetyTests.test_scripts_have_no_data_or_training_side_effects_on_import) ... ok
+test_assignments (test_member5_comparison.ComparisonTests.test_assignments) ... ok
+test_common_panels (test_member5_comparison.ComparisonTests.test_common_panels) ... ok
 test_grouping_does_not_depend_on_target (test_regression.RegressionContractTests.test_grouping_does_not_depend_on_target) ... ok
 test_outcome_columns_cannot_enter_predictors (test_regression.RegressionContractTests.test_outcome_columns_cannot_enter_predictors) ... ok
 test_population_rule_preserves_zero_rate_and_original_row_identity (test_regression.RegressionContractTests.test_population_rule_preserves_zero_rate_and_original_row_identity) ... ok
@@ -61,6 +68,6 @@ test_markers_preserve_unknowns_and_real_zero (test_shared_preprocessing.SharedCh
 test_validation_reuses_training_median_and_preserves_input (test_shared_preprocessing.SharedChildImputationTests.test_validation_reuses_training_median_and_preserves_input) ... ok
 
 ----------------------------------------------------------------------
-Ran 61 tests in 9.865s
+Ran 68 tests in 10.147s
 
-OK
+OK (skipped=1)

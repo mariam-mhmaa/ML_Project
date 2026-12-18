@@ -1,5 +1,31 @@
 # City Hotel Booking ML Project
 
+## City Hotel application
+
+On a configured Windows computer, double-click either launcher in the project root.
+
+| Launcher | What opens |
+| --- | --- |
+| **City Hotel - Desktop.cmd** | A dedicated Microsoft Edge app window. Closing the window stops its private server when its Edge process exits. |
+| **City Hotel - Browser.cmd** | The same application in the default browser. Keep the console open during the demo. |
+
+Both launchers use the same local project, saved models and preprocessing. Desktop mode requires Edge and Python. Keep the launchers beside `Launch Hotel.cmd`, which selects the project Python environment. The local shortcut is optional. The checkout includes the final supervised evaluation tables in Models. The Member 5 report predates those tables.
+
+For the TA demonstration, open **Test a booking**, choose **Load example** or enter a reservation manually, then choose **Predict booking**. No CSV is required.
+
+For a fresh checkout, use Python 3.13 in a virtual environment with the project data and experiment outputs available. Run from the project root.
+
+```sh
+python -m pip install -r requirements.txt
+python prepare_gui.py
+python -m src.clustering.completion restore
+python main.py
+```
+
+The restore command recreates the approved K-Means and GMM artifacts for live booking segments. See the [three-algorithm comparison](docs/clustering/member5_comparison.md). Supervised preparation fits both prediction pipelines once and verifies that they reload. The files under `artifacts/gui` are local and excluded from Git. Only use trusted, locally generated joblib files. Later launches only need `python main.py`. Opening the HTML file directly only provides the reports.
+
+After updating experiment outputs, run `python gui/build.py` to refresh the report snapshot. Check the selected configurations and rerun preparation if the rankings change. See the [demo guide](docs/gui_discussion_guide.md) for evaluation limits and a walkthrough.
+
 - **GitHub repository:** https://github.com/mariam-mhmaa/ML_Project
 - **Last commit before this README update (Submitted commit SHA):** `7f59ef1057e15f7c2f9349e57363f724dbcd5fe6`
 

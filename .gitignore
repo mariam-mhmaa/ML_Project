@@ -16,3 +16,7 @@ artifacts/**/*.pickle
 /artifacts/clustering/
 /outputs/clustering/experiments/
 /src/preprocessing/clustering.zip
+
+/City Hotel/
+
+/Open City Hotel.lnk
