@@ -1,0 +1,15 @@
+{
+  "explained_variance": [
+    0.24480089822946968,
+    0.13031312606888615
+  ],
+  "common_panel": {
+    "method": "uniform_without_replacement",
+    "seed": 42,
+    "requested": 3000,
+    "rows": 3000,
+    "parent_rows": 79163,
+    "parent_ordered_ids_sha256": "169b392ed8caa726b20b035f658afed2935a9d93c0ecf4af889bc10e4e5b5289",
+    "ordered_ids_sha256": "769d5b3f286c4a8fba63d6eeb4bff755ec7cf42ffbaf1f0d47a338626004ec2c"
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "protocol": "h2-clustering-final-v1",
+  "created_utc": "2026-12-18T13:32:48.283490+00:00",
+  "selection": {
+    "optimized": {
+      "kmeans": "kmeans-bounded-8-lloyd-10",
+      "gmm": "gmm-pca90-3-tied-0.005-4"
+    },
+    "rationale": [
+      "Use converged configurations with every component represented and a minimum 3% validation booking share as a practical screening rule. Use both common reference spaces, cluster profiles, within-representation diagnostics and repeated segment matching to make the final choice.",
+      "K-Means uses eight clusters, bounded log lead time and stay length, bounded party and request counts, normalized full one-hot blocks and no history inputs. Its weakest matched cluster Jaccard was 0.946 under whole-group subsampling. Counts 9–12 improved separation at the cost of less repeatable membership in at least one segment.",
+      "The selected three-component GMM uses nine fit-only principal components and a tied covariance. A 0.005 covariance floor and four starts improved the validation likelihood within the PCA representation relative to the otherwise comparable 0.02 setting. Every seed replicate reproduced the validation partition and the weakest group-subsample cluster Jaccard was 0.969.",
+      "The best two-component spherical mixture scores came with a very small component that disappeared or changed substantially on refit. The four-component tied mixture in unreduced inputs also lost a stable match for at least one component. Use the shared test geometries to compare the frozen configurations and interpret GMM likelihood within its input space."
+    ],
+    "protected_file_hashes": {
+      "data/raw/H2.csv": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+      "data/preprocessed/H2_preprocessed.csv": "0430b3c9213cc26b469eea843146d16197bcb762a06878f2e3321009d6439ab9",
+      "data/preprocessed/train.csv": "37e383e8ae9f723bdaffcacd27c2da93542d430ea5dc6a055f498933a3446511",
+      "data/preprocessed/test.csv": "7dc9702fc38e8b3f6ef0d1643c404e2bff54499ef60c0469d67f0511c2abec79",
+      "data/preprocessed/classification/train_classification.csv": "e0ea53c443d34344f56adeb49c1429bf8505334c056971179b5ccbbf8d779278",
+      "data/preprocessed/regression/train_regression.csv": "d2e997b811b5ce44b6ebee36fd7053d9a3307e86efd530b519c461af8159cfb7"
+    }
+  },
+  "selection_sha256": "f62071de71b29863640aa1777ececc506132cc9d550035599dd8fdbae9d93b54",
+  "study_key": "846f014b077c4ef82327f9ef6ddbca08dc1d9b6f3c99bcd618ac747ebf69ec8d",
+  "population": {
+    "schema": 1,
+    "sources": {
+      "data/raw/H2.csv": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+      "data/preprocessed/H2_preprocessed.csv": "0430b3c9213cc26b469eea843146d16197bcb762a06878f2e3321009d6439ab9",
+      "data/preprocessed/train.csv": "37e383e8ae9f723bdaffcacd27c2da93542d430ea5dc6a055f498933a3446511",
+      "outputs/data_quality/preprocessing_exclusions.csv": "2fe3b0a79048e2e934811d7017c7c68c180ebf873006b7408386a1479ca4bc69"
+    },
+    "policy": {
+      "seed": 42,
+      "fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "exclude_zero_nights": false,
+      "restore_raw_ids": [],
+      "exclude_raw_ids": []
+    },
+    "grouping_features": [
+      "LeadTime",
+      "MarketSegment",
+      "CustomerType",
+      "StaysInWeekendNights",
+      "StaysInWeekNights",
+      "Adults",
+      "Children",
+      "Babies",
+      "IsRepeatedGuest",
+      "PreviousCancellations",
+      "PreviousBookingsNotCanceled",
+      "Meal",
+      "ReservedRoomType",
+      "RequiredCarParkingSpaces",
+      "TotalOfSpecialRequests"
+    ],
+    "partition_algorithm": "randomized_capacity_v2",
+    "version": "h2-987be5f609f33094",
+    "raw_rows": 79330,
+    "inherited_train_rows": 63329,
+    "partition_counts": {
+      "fit": {
+        "rows": 44329,
+        "groups": 22567
+      },
+      "test": {
+        "rows": 9501,
+        "groups": 4893
+      },
+      "validation": {
+        "rows": 9499,
+        "groups": 4832
+      }
+    },
+    "exclusion_counts": {
+      "zero_guests": 167,
+      "ADR_5400": 1
+    },
+    "membership_sha256": "f0cac9b7107378c3f2d5219c39b8dbbad137d32a628bbeec944e6ca1a05f7eb7",
+    "exclusions_sha256": "0aa4a4fddfcf7b61bf0f44485c38ecac558df1f7c7a8d95bdee472024c45c2c5"
+  },
+  "evaluation_source_sha256": "58d68f95e81b0b0682fb57cef4718b7297ed3ace015d505a0ea72350789d27a4",
+  "evaluation": {
+    "silhouette_panel": {
+      "method": "uniform_without_replacement",
+      "seed": 42,
+      "requested": 3000,
+      "rows": 3000,
+      "parent_rows": 9499,
+      "parent_ordered_ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+      "ordered_ids_sha256": "fc76496fe403b539138987a965643db53c5e5203e176c3a45940cd1469d53fdc"
+    },
+    "test_panel_seed": 42,
+    "other_metrics_use_all_rows": true,
+    "collision_panel_size": 3000,
+    "pca_explained_variance": [
+      0.22090447865753432,
+      0.13772863411152145
+    ]
+  },
+  "software": {
+    "python": "3.13.13",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "files": {
+    "src/clustering/final_study.py": "71aa05858bd84b535b7fd0aa3a498f3001671395ec027402f607fe42b2bb8fb3",
+    "src/clustering/evaluation.py": "012a472e563d92eaab977013cedb05275667e104ba6c37bd3a05c91593fdd32b",
+    "src/clustering/experiments.py": "b225154e82cf4132ae3832f837b67d74b16e108d8364abcdb300b8f535582837",
+    "src/clustering/phase2_stability.py": "0582af2f49da4e5a2be4b59969c00d9613c3e0477326f39be1615e536876b975",
+    "src/preprocessing/clustering/feature_contract.py": "a620a8fdd2199e90d46ea7c139fb2a1f79841255cc009bb30017e3717420c4e6",
+    "src/preprocessing/clustering/phase2_features.py": "94c4b9a5bade02f11d762d41fb933cd1811abb80fcccb76ed9837efc59c8e9f6",
+    "src/preprocessing/clustering/population.py": "e636ef601d8ed016d0bbc3251209550f3acc60014df0e866036e691a195af75b",
+    "src/preprocessing/clustering/preprocessing.py": "7368311a420f24b2cb81a1c19cb940db4d465d1d610b78f3a438c18fd2707bb0",
+    "src/preprocessing/clustering/transformers.py": "3bd8a0a958a72a5d6ec6df55e82e5da40b86dd6ce5d1a19f5d909c59707ce983",
+    "src/clustering/configs/phase1.json": "67650c70beaf2eab106e4aba105306484c3fc7e055749973913eaa86d9484624",
+    "src/preprocessing/shared.py": "cab8614fa62af2297c4f97702afe0b6551f740e8e9a144d5c34ce1b2a7d65f64",
+    "artifacts/clustering/final/reference_primary.joblib": "8678850e1b44cb54de40b2c75c81b718888bd458d4ebdc73a45cc459f57c186d",
+    "artifacts/clustering/final/reference_no_history.joblib": "697c3026d97afc211fec94f8992dfe898a53b230e9be9b4dbd84c93b8b2f58f2",
+    "artifacts/clustering/final/reference_projection.joblib": "a626cc907c6c70e6facc3bf63205f6ce0149c423d06fe53d9efa32fbe68d465b",
+    "outputs/clustering/final/runs/kmeans-mixed-4-lloyd-10.json": "bb656c7b057270bdf88fc79c34c3f33c2ff6b96f6fd486aca796287aba8f5fba",
+    "artifacts/clustering/final/kmeans_baseline.joblib": "35a5ad452e2be757c5a182d0441e457c5b8c4184ed105220f217f4f67529cb7f",
+    "outputs/clustering/final/runs/gmm-numeric-4-diag-0.001-2.json": "04023a79ef6bf8d68921bf6a2503e1e19f2e9fa4ba76a539f617ee59f8ff8488",
+    "artifacts/clustering/final/gmm_baseline.joblib": "1db827840967919a62ab365aaefc62a1ae2a210113d7c3b63ebe8614cb723f55",
+    "outputs/clustering/final/stability/kmeans-bounded-8-lloyd-10.json": "095ce934fa08f3e0df68911b507e19d87a61b893e5ddc8dec15265326e3fd410",
+    "outputs/clustering/final/runs/kmeans-bounded-8-lloyd-10.json": "8d2e4eb39bad9816794dec99570ef51936b12f0173926c8c95ca57b15f01052f",
+    "artifacts/clustering/final/kmeans_optimized.joblib": "f5fbbc54fb772b46ebb76cc346d829f6296a8ae1d2dfe6cb6dbd9eed81289931",
+    "outputs/clustering/final/stability/gmm-pca90-3-tied-0.005-4.json": "9e041bb28cea16dd365c5ab8daeedc1167f2b56d20afda72597403716ea4af58",
+    "outputs/clustering/final/runs/gmm-pca90-3-tied-0.005-4.json": "7dd4fbc66d9473eaaf09f0a7aa55b132cbaf241b20c99763b6a9a4ee29cc69ca",
+    "artifacts/clustering/final/gmm_optimized.joblib": "10f9ad65d2e87d92e2ccb28e4e3e05a7a611909c5a36f55bafac092a2b3eaa88"
+  },
+  "references": {
+    "primary": "artifacts/clustering/final/reference_primary.joblib",
+    "no_history": "artifacts/clustering/final/reference_no_history.joblib"
+  },
+  "projection": "artifacts/clustering/final/reference_projection.joblib",
+  "models": {
+    "kmeans_baseline": {
+      "id": "kmeans-mixed-4-lloyd-10",
+      "algorithm": "kmeans",
+      "role": "baseline",
+      "artifact": "artifacts/clustering/final/kmeans_baseline.joblib",
+      "parameters": {
+        "n_clusters": 4,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "representation": "mixed",
+      "sources": [
+        "LeadTime",
+        "MarketSegment",
+        "CustomerType",
+        "StaysInWeekendNights",
+        "StaysInWeekNights",
+        "Adults",
+        "Children",
+        "Babies",
+        "IsRepeatedGuest",
+        "PreviousCancellations",
+        "PreviousBookingsNotCanceled",
+        "Meal",
+        "ReservedRoomType",
+        "RequiredCarParkingSpaces",
+        "TotalOfSpecialRequests"
+      ],
+      "search_fit_seconds": 0.28911990000051446,
+      "preprocessing_seconds": 1.0000268000003416,
+      "refit_seconds": 0.3535833000205457,
+      "warnings": [],
+      "reload_checked_on_validation": true
+    },
+    "gmm_baseline": {
+      "id": "gmm-numeric-4-diag-0.001-2",
+      "algorithm": "gmm",
+      "role": "baseline",
+      "artifact": "artifacts/clustering/final/gmm_baseline.joblib",
+      "parameters": {
+        "n_components": 4,
+        "covariance_type": "diag",
+        "reg_covar": 0.001,
+        "n_init": 2,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "representation": "numeric",
+      "sources": [
+        "LeadTime",
+        "StaysInWeekendNights",
+        "StaysInWeekNights",
+        "Adults",
+        "Children",
+        "Babies",
+        "TotalOfSpecialRequests"
+      ],
+      "search_fit_seconds": 0.7172829000046477,
+      "preprocessing_seconds": 0.5401414000079967,
+      "refit_seconds": 0.7630026999977417,
+      "warnings": [],
+      "reload_checked_on_validation": true
+    },
+    "kmeans_optimized": {
+      "id": "kmeans-bounded-8-lloyd-10",
+      "algorithm": "kmeans",
+      "role": "optimized",
+      "artifact": "artifacts/clustering/final/kmeans_optimized.joblib",
+      "parameters": {
+        "n_clusters": 8,
+        "n_init": 10,
+        "init": "k-means++",
+        "algorithm": "lloyd",
+        "max_iter": 300,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "representation": "bounded",
+      "sources": [
+        "LeadTime",
+        "MarketSegment",
+        "CustomerType",
+        "StaysInWeekendNights",
+        "StaysInWeekNights",
+        "Adults",
+        "Children",
+        "Babies",
+        "Meal",
+        "ReservedRoomType",
+        "RequiredCarParkingSpaces",
+        "TotalOfSpecialRequests"
+      ],
+      "search_fit_seconds": 0.38751940001384355,
+      "preprocessing_seconds": 0.8231498999812175,
+      "refit_seconds": 0.4792308999749366,
+      "warnings": [],
+      "reload_checked_on_validation": true
+    },
+    "gmm_optimized": {
+      "id": "gmm-pca90-3-tied-0.005-4",
+      "algorithm": "gmm",
+      "role": "optimized",
+      "artifact": "artifacts/clustering/final/gmm_optimized.joblib",
+      "parameters": {
+        "n_components": 3,
+        "covariance_type": "tied",
+        "reg_covar": 0.005,
+        "n_init": 4,
+        "init_params": "kmeans",
+        "max_iter": 200,
+        "tol": 0.001,
+        "random_state": 42
+      },
+      "representation": "pca90",
+      "sources": [
+        "LeadTime",
+        "MarketSegment",
+        "CustomerType",
+        "StaysInWeekendNights",
+        "StaysInWeekNights",
+        "Adults",
+        "Children",
+        "Babies",
+        "Meal",
+        "ReservedRoomType",
+        "RequiredCarParkingSpaces",
+        "TotalOfSpecialRequests"
+      ],
+      "search_fit_seconds": 1.2402619000058621,
+      "preprocessing_seconds": 0.9924639000091702,
+      "refit_seconds": 1.1558190999785438,
+      "warnings": [],
+      "reload_checked_on_validation": true
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Frozen H2 results verify source files by their exact checkout bytes.
+/data/raw/H2.csv text eol=crlf
+/data/preprocessed/H2_preprocessed.csv text eol=crlf
+/data/preprocessed/train.csv text eol=crlf
+/data/preprocessed/test.csv text eol=crlf
+/data/preprocessed/classification/train_classification.csv text eol=crlf
+/data/preprocessed/regression/train_regression.csv text eol=crlf
+/outputs/data_quality/preprocessing_exclusions.csv text eol=crlf
+/src/clustering/configs/feature_definitions.json text eol=lf
+/src/clustering/evaluation.py text eol=lf
+/src/clustering/common.py text eol=lf
+/src/clustering/profiles.py text eol=crlf
+/src/clustering/visualizations.py text eol=lf
+/src/preprocessing/shared.py text eol=crlf
+/src/preprocessing/clustering/*.py text eol=lf
+/src/preprocessing/clustering/preprocessing.py text eol=crlf
+/outputs/clustering/review_benchmark/*.json text eol=lf
+
+# Completion protocol records exact fingerprints for source and results.
+/src/clustering/completion*.py text eol=lf
+/src/clustering/configs/completion*.json text eol=lf
+/src/preprocessing/clustering/completion/*.py text eol=lf
+/outputs/clustering/completion/**/*.json text eol=lf
+/outputs/clustering/completion/**/*.csv text eol=lf

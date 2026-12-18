@@ -1,0 +1,186 @@
+{
+  "study_key": "26b96f768a9e2e0b09b6a29708bcca99212a44cfa5c073616baa6dac5ef78154",
+  "id": "gmm-pca5-3-tied-0.005-3",
+  "runs": [
+    {
+      "seed": 17,
+      "kind": "seed",
+      "ari": 1.0,
+      "min_jaccard": 1.0,
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 0,
+          "jaccard": 1.0,
+          "anchor_share": 0.7676597536582798,
+          "other_share": 0.7676597536582798
+        },
+        {
+          "anchor": 1,
+          "other": 1,
+          "jaccard": 1.0,
+          "anchor_share": 0.1203284556269081,
+          "other_share": 0.1203284556269081
+        },
+        {
+          "anchor": 2,
+          "other": 2,
+          "jaccard": 1.0,
+          "anchor_share": 0.11201179071481208,
+          "other_share": 0.11201179071481208
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "seed": 17,
+      "kind": "sample",
+      "ari": 0.998043317426861,
+      "min_jaccard": 0.9953183520599251,
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 0,
+          "jaccard": 0.999314411079117,
+          "anchor_share": 0.7676597536582798,
+          "other_share": 0.767343930940099
+        },
+        {
+          "anchor": 1,
+          "other": 2,
+          "jaccard": 1.0,
+          "anchor_share": 0.1203284556269081,
+          "other_share": 0.1203284556269081
+        },
+        {
+          "anchor": 2,
+          "other": 1,
+          "jaccard": 0.9953183520599251,
+          "anchor_share": 0.11201179071481208,
+          "other_share": 0.11232761343299294
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "seed": 31,
+      "kind": "seed",
+      "ari": 1.0,
+      "min_jaccard": 1.0,
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 0,
+          "jaccard": 1.0,
+          "anchor_share": 0.7676597536582798,
+          "other_share": 0.7676597536582798
+        },
+        {
+          "anchor": 1,
+          "other": 2,
+          "jaccard": 1.0,
+          "anchor_share": 0.1203284556269081,
+          "other_share": 0.1203284556269081
+        },
+        {
+          "anchor": 2,
+          "other": 1,
+          "jaccard": 1.0,
+          "anchor_share": 0.11201179071481208,
+          "other_share": 0.11201179071481208
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "seed": 31,
+      "kind": "sample",
+      "ari": 0.9916885026724548,
+      "min_jaccard": 0.9794392523364486,
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 0,
+          "jaccard": 0.9971260435199124,
+          "anchor_share": 0.7676597536582798,
+          "other_share": 0.7686072218128224
+        },
+        {
+          "anchor": 1,
+          "other": 1,
+          "jaccard": 0.9991258741258742,
+          "anchor_share": 0.1203284556269081,
+          "other_share": 0.12043372986630171
+        },
+        {
+          "anchor": 2,
+          "other": 2,
+          "jaccard": 0.9794392523364486,
+          "anchor_share": 0.11201179071481208,
+          "other_share": 0.11095904832087589
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "seed": 73,
+      "kind": "seed",
+      "ari": 1.0,
+      "min_jaccard": 1.0,
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 1,
+          "jaccard": 1.0,
+          "anchor_share": 0.7676597536582798,
+          "other_share": 0.7676597536582798
+        },
+        {
+          "anchor": 1,
+          "other": 2,
+          "jaccard": 1.0,
+          "anchor_share": 0.1203284556269081,
+          "other_share": 0.1203284556269081
+        },
+        {
+          "anchor": 2,
+          "other": 0,
+          "jaccard": 1.0,
+          "anchor_share": 0.11201179071481208,
+          "other_share": 0.11201179071481208
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "seed": 73,
+      "kind": "sample",
+      "ari": 0.6337213213550795,
+      "min_jaccard": 0.5114813147230977,
+      "matches": [
+        {
+          "anchor": 0,
+          "other": 0,
+          "jaccard": 0.8462696783025325,
+          "anchor_share": 0.7676597536582798,
+          "other_share": 0.6521739130434783
+        },
+        {
+          "anchor": 1,
+          "other": 1,
+          "jaccard": 0.5114813147230977,
+          "anchor_share": 0.1203284556269081,
+          "other_share": 0.23307716601747552
+        },
+        {
+          "anchor": 2,
+          "other": 2,
+          "jaccard": 0.9422903516681695,
+          "anchor_share": 0.11201179071481208,
+          "other_share": 0.11474892093904622
+        }
+      ],
+      "warnings": []
+    }
+  ]
+}

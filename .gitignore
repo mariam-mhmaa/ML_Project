@@ -10,3 +10,9 @@ __pycache__/
 artifacts/**/*.joblib
 artifacts/**/*.pkl
 artifacts/**/*.pickle
+
+# Rebuild clustering-local populations, fitted artifacts and scratch outputs.
+/data/preprocessed/clustering/
+/artifacts/clustering/
+/outputs/clustering/experiments/
+/src/preprocessing/clustering.zip
