@@ -4286,19 +4286,39 @@
     "outputs/data_quality/preprocessing_exclusions.csv": "2fe3b0a79048e2e934811d7017c7c68c180ebf873006b7408386a1479ca4bc69"
   },
   "files": {
-    "outputs/clustering/final/freeze.json": "42e59910608be8c658b71bb1b0a8f1fc6543ba4b41074abe5d8f132b8f80a756",
     "src/clustering/configs/completion_selection.json": "ca22b0579d3f648996b6686c75d86d02013d0bd62f887c34b15a3b56d986f58e",
     "outputs/clustering/completion/protocol.json": "07f42b9809081a6f7250fd84262d17ecc5447d5df38000b3e946b5b7733df1c3",
     "outputs/clustering/completion/search.json": "e15f081e0c314e4518b2a396ee2f89b68d707f5b32d92ab953118fc57bd1a8db",
-    "src/clustering/completion.py": "6dc0a036d6973bb9921d4cfc8639b4d2d9d206603bcbe69947aabf332f27bdd7",
+    "src/clustering/completion.py": "ff992812ca6a530288d69bfbddf2bf8dec20ac88661f6a62a657f10ee1cf39c1",
     "src/preprocessing/clustering/completion/cohort.py": "51840b6dae18a793b64f30b3265699866f165ba788329cb54db3aefb09530828",
     "outputs/clustering/completion/stability/kmeans-compact-4-lloyd-10.json": "dfd89f3e24e1e3dc4523bc9a917a34dc204c30cf3eb2f0d58bfac19fde56aca4",
-    "outputs/clustering/completion/stability/gmm-timing-2-diag-0.005-3.json": "a45f5244450afefe118c23678c735ca75d8b89bb2f6d318a283e5d7c7b39296c"
+    "outputs/clustering/completion/stability/gmm-timing-2-diag-0.005-3.json": "a45f5244450afefe118c23678c735ca75d8b89bb2f6d318a283e5d7c7b39296c",
+    "outputs/clustering/review_benchmark/freeze.json": "42e59910608be8c658b71bb1b0a8f1fc6543ba4b41074abe5d8f132b8f80a756",
+    "src/clustering/completion_dashboard.py": "fbab5c967cefe0d21f4de4640a50cbd3c0fee98c7d9e4c3e84b71414d561c79c",
+    "src/clustering/completion_study.py": "50ce7d6a6f41343f53028ba650db63bfb5547c1d3453a8fa588edf3605bf0357",
+    "src/clustering/common.py": "4d854dbfe481d8dd2c034beb97dda42247d5458bb0be442a8891cd8d77d3f971",
+    "src/clustering/evaluation.py": "012a472e563d92eaab977013cedb05275667e104ba6c37bd3a05c91593fdd32b",
+    "src/clustering/profiles.py": "1bdaf5932bf62b0c552b929223c416632f5967fc961888db6f4c0c0b74bef489",
+    "src/clustering/visualizations.py": "bbdfdb9ad3800eea76a5ea94667a263b470c962682032760cabb075d071a82e0",
+    "src/clustering/configs/feature_definitions.json": "67650c70beaf2eab106e4aba105306484c3fc7e055749973913eaa86d9484624",
+    "src/preprocessing/clustering/feature_variants.py": "fb1e3623ddc0838a79803e6280da44baf68195c772ba097b07d9cc4059397ef4",
+    "src/preprocessing/clustering/completion/features.py": "3daae4cf10ed121c3b38a05f82305ba557225c841e475968683860fa5658f0aa",
+    "src/preprocessing/clustering/transformers.py": "3bd8a0a958a72a5d6ec6df55e82e5da40b86dd6ce5d1a19f5d909c59707ce983",
+    "src/preprocessing/clustering/feature_contract.py": "a620a8fdd2199e90d46ea7c139fb2a1f79841255cc009bb30017e3717420c4e6",
+    "src/preprocessing/clustering/population.py": "e636ef601d8ed016d0bbc3251209550f3acc60014df0e866036e691a195af75b",
+    "src/preprocessing/shared.py": "cab8614fa62af2297c4f97702afe0b6551f740e8e9a144d5c34ce1b2a7d65f64"
   },
   "cohort_policy": {
     "fit_preprocessing": "benchmark_fit_only",
     "fit_estimators": "all_eligible_h2_predictors",
     "eligibility": "positive recorded guest count",
     "test_metrics": "historical benchmark only"
+  },
+  "maintenance": {
+    "reason": "Consolidate current report and extract shared helpers from superseded research runners.",
+    "previous_freeze_sha256": "47440e564f87cb2cba9fb07e49be07aeb47f4507f58b41411072e25b374a2cdb",
+    "previous_freeze_path": "outputs/clustering/review_benchmark/completion_freeze_before_cleanup.json",
+    "numerical_results_preserved": true,
+    "previous_assignment_sha256": "cc7f2634d18673e1f36a16300f17bffdfc55e1fb6df77b749f9e923cba64b881"
   }
 }

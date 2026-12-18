@@ -1,5 +1,5 @@
 {
-  "automated_tests_passed": 63,
+  "automated_tests_passed": 61,
   "eligible_assignments_per_configuration": 79163,
   "row_ids_reconcile_to_raw": true,
   "gmm_probabilities_verified": true,
@@ -8,5 +8,7 @@
   "verified_dashboard_figures": 9,
   "explorer_control_checks_passed": true,
   "hierarchical_interface_reproduced_complete_reference_metrics_with_known_labels": true,
-  "descriptive_freeze_sha256": "47440e564f87cb2cba9fb07e49be07aeb47f4507f58b41411072e25b374a2cdb"
+  "descriptive_freeze_sha256": "267a2abcd653eb0825fc2903ce78c2411028efeac6ec91bdd41965b1f97197b6",
+  "maintenance_original_freeze_sha256": "47440e564f87cb2cba9fb07e49be07aeb47f4507f58b41411072e25b374a2cdb",
+  "maintenance_assignment_and_probability_restoration_verified": true
 }

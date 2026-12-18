@@ -204,13 +204,13 @@ previous clustering outputs were archived. See
 
 Open the [offline cluster explorer](outputs/clustering/completion/index.html) for
 named segments, original-unit booking profiles, baseline comparisons and the
-full eligible H2 segmentation. The [completion report](docs/clustering/completion_report.md)
-documents development and results. The [earlier review benchmark](docs/clustering/final_report.md)
+full eligible H2 segmentation. The [completion report](docs/clustering/report.md)
+documents development and results. The [earlier review benchmark](https://github.com/mariam-mhmaa/ML_Project/blob/64613329d2471e3e773d586559bde2753675dea7/docs/clustering/final_report.md)
 preserves its original independent test results.
 
 ```powershell
 python -m src.clustering.completion restore
-python -m src.clustering.completion assign --algorithm gmm --input outputs/clustering/final/demo_bookings.csv
+python -m src.clustering.completion assign --algorithm gmm --input outputs/clustering/completion/demo_bookings.csv
 python -m src.clustering.completion_dashboard
 ```
 

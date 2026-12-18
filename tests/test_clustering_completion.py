@@ -10,7 +10,7 @@ from sklearn.decomposition import PCA
 
 from src.clustering.completion import projected_geometry
 from src.clustering.completion_study import candidates
-from src.clustering.final_study import representations
+from src.clustering.common import representations
 from src.preprocessing.clustering.completion.cohort import read_descriptive_bookings
 from src.preprocessing.clustering.completion.features import completion_features, completion_references
 from src.preprocessing.clustering.feature_contract import BLOCKED

@@ -12,12 +12,10 @@ from sklearn.metrics import adjusted_rand_score, pairwise_distances
 from threadpoolctl import threadpool_limits
 
 from src.clustering.evaluation import cluster_sizes
-from src.clustering.final_evaluation import read_json
-from src.clustering.final_study import (
+from src.clustering.common import (
     BASELINES, Comparison, configuration, fit_model, model_details, open_population,
-    representations, scores, write_csv, write_json,
+    representations, scores, write_csv, write_json, read_json, cluster_alignment, group_subsample,
 )
-from src.clustering.phase2_stability import cluster_alignment, group_subsample
 from src.clustering.profiles import booking_profiles
 from src.preprocessing.clustering.completion.features import completion_features, completion_references
 from src.preprocessing.clustering.population import ROOT, digest_json, fingerprint
@@ -77,7 +75,7 @@ class Study:
         reference_specs = completion_references()
         references = {name: BookingPreprocessor(spec).fit(self.fit) for name, spec in reference_specs.items()}
         self.comparison = Comparison(self.validation, references, "reused_validation")
-        audit = read_json(ROOT / "outputs/clustering/final/freeze.json")
+        audit = read_json(ROOT / "outputs/clustering/review_benchmark/freeze.json")
         self.protocol = {
             "name": PROTOCOL, "benchmark": BENCHMARK, "manifest": self.population.metadata,
             "software": audit["software"], "threads": THREADS, "references": reference_specs, "representations": self.specs,

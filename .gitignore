@@ -15,8 +15,4 @@ artifacts/**/*.pickle
 /data/preprocessed/clustering/
 /artifacts/clustering/
 /outputs/clustering/experiments/
-/outputs/clustering/phase1/runs/*/assignments.csv
-/outputs/clustering/phase1/runs/*/membership_probabilities.csv
-/outputs/clustering/phase2/runs/*/*_assignments.csv
-/outputs/clustering/phase2/frozen/*.joblib
 /src/preprocessing/clustering.zip

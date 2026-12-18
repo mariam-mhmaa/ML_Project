@@ -1,4 +1,4 @@
-"""Tests for the Phase 1 population and fitted feature contract."""
+"""Tests for the grouped population and fitted feature contract."""
 
 import csv
 import json
@@ -138,7 +138,7 @@ class FeatureTests(unittest.TestCase):
         self.assertEqual(output[:, 1].max(), 1)
 
     def test_approved_reference_budgets_and_feature_manifest(self):
-        current = json.loads((population.ROOT / "src/clustering/configs/phase1.json").read_text(encoding="utf-8"))
+        current = json.loads((population.ROOT / "src/clustering/configs/feature_definitions.json").read_text(encoding="utf-8"))
         source = bookings()
         reference = BookingPreprocessor(current["reference"]).fit(source)
         output = reference.transform(source)

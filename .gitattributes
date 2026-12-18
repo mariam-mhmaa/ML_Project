@@ -6,18 +6,15 @@
 /data/preprocessed/classification/train_classification.csv text eol=crlf
 /data/preprocessed/regression/train_regression.csv text eol=crlf
 /outputs/data_quality/preprocessing_exclusions.csv text eol=crlf
-/src/clustering/configs/phase1.json text eol=lf
-/src/clustering/configs/final_selection.json text eol=lf
+/src/clustering/configs/feature_definitions.json text eol=lf
 /src/clustering/evaluation.py text eol=lf
-/src/clustering/experiments.py text eol=lf
-/src/clustering/phase2_stability.py text eol=lf
-/src/clustering/final_*.py text eol=lf
+/src/clustering/common.py text eol=lf
+/src/clustering/profiles.py text eol=lf
+/src/clustering/visualizations.py text eol=lf
 /src/preprocessing/shared.py text eol=crlf
 /src/preprocessing/clustering/*.py text eol=lf
 /src/preprocessing/clustering/preprocessing.py text eol=crlf
-/outputs/clustering/final/*.json text eol=lf
-/outputs/clustering/final/runs/*.json text eol=lf
-/outputs/clustering/final/stability/*.json text eol=lf
+/outputs/clustering/review_benchmark/*.json text eol=lf
 
 # Completion protocol records exact fingerprints for source and results.
 /src/clustering/completion*.py text eol=lf

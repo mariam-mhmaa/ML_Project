@@ -13,9 +13,8 @@ import numpy as np
 import pandas as pd
 
 from src.clustering.completion_study import OUTPUT
-from src.clustering.final_evaluation import read_json
-from src.clustering.final_report import COLORS, SIZING, table
-from src.clustering.final_study import write_result
+from src.clustering.common import read_json, write_result
+from src.clustering.visualizations import COLORS, SIZING, table
 from src.preprocessing.clustering.population import ROOT
 
 
@@ -282,7 +281,7 @@ def main():
 <details><summary>Baseline and optimized scores</summary>{table(compact)}</details><details><summary>Projections, centers and covariances</summary>
 <p>Discrete counts, repeated encodings and one-hot category shifts produce bands and overlapping points in PCA. The common view retains {sum(common):.1%} of fitting variation. See the original booking-axis plot and the model-space view for distinct perspectives.</p>{''.join(diagrams)}</details>
 <details><summary>Search, stability and GMM uncertainty</summary>{charts}{table(study)}</details>
-<p><a href="assignments.csv">Full assignments</a> · <a href="coverage.json">Coverage audit</a> · <a href="comparison.csv">Comparison CSV</a> · <a href="../../../docs/clustering/completion_report.md">Technical report</a></p></section>
+<p><a href="assignments.csv">Full assignments</a> · <a href="coverage.json">Coverage audit</a> · <a href="comparison.csv">Comparison CSV</a> · <a href="../../../docs/clustering/report.md">Technical report</a></p></section>
 <script type="application/json" id="payload">{payload}</script><script>{SCRIPT}</script></main></html>'''
     write_result(OUTPUT / "index.html", lambda f: f.write(dashboard))
 

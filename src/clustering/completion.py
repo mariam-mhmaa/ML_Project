@@ -16,11 +16,10 @@ from threadpoolctl import threadpool_limits
 
 from src.clustering.completion_study import ARTIFACTS, BENCHMARK, OUTPUT, PROTOCOL, THREADS, fit_prepared, validated_labels
 from src.clustering.evaluation import cluster_sizes, membership_uncertainty
-from src.clustering.final_cli import assign
-from src.clustering.final_evaluation import read_json
-from src.clustering.final_study import BASELINES, Comparison, fit_model, model_details, open_population, scores, write_csv, write_json
-from src.clustering.kmeans_batch import cross_partition_collisions
-from src.clustering.phase2_stability import cluster_alignment
+from src.clustering.common import (
+    BASELINES, Comparison, assign, cluster_alignment, cross_partition_collisions, fit_model,
+    model_details, open_population, read_json, scores, write_csv, write_json,
+)
 from src.clustering.profiles import _profile_frame, booking_profiles
 from src.preprocessing.clustering.completion.cohort import read_descriptive_bookings
 from src.preprocessing.clustering.feature_contract import BLOCKED
@@ -31,7 +30,7 @@ from src.preprocessing.clustering.transformers import BookingPreprocessor
 CHOICE = ROOT / "src/clustering/configs/completion_selection.json"
 FREEZE = OUTPUT / "freeze.json"
 ASSIGNMENTS = OUTPUT / "assignments.csv"
-BENCHMARK_FREEZE = ROOT / "outputs/clustering/final/freeze.json"
+BENCHMARK_FREEZE = ROOT / "outputs/clustering/review_benchmark/freeze.json"
 VISUAL_FIELDS = ("LeadTime", "TotalNights", "TotalGuestsObserved", "TotalOfSpecialRequests")
 HISTOGRAMS = {"LeadTime": [0, 7, 30, 90, 180, 365, np.inf], "TotalNights": [0, 1, 2, 3, 5, 8, np.inf],
               "TotalGuestsObserved": [1, 2, 3, 4, 5, np.inf], "TotalOfSpecialRequests": [0, 1, 2, 3, 4, np.inf]}
@@ -247,7 +246,7 @@ def load_descriptive_model(algorithm, role="optimized"):
 
 
 def compare_hierarchical(csv, partition):
-    from src.clustering.final_cli import align_labels
+    from src.clustering.common import align_labels
 
     frozen = verify_freeze()
     population = open_population()
