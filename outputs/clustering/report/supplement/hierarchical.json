@@ -1,0 +1,38 @@
+{
+  "configuration": "compact average euclidean 2",
+  "parameters": {
+    "linkage": "average",
+    "metric": "euclidean",
+    "clusters": 2
+  },
+  "warnings": [],
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 9081,
+      "share": 0.9559953679334667
+    },
+    {
+      "cluster": 1,
+      "count": 418,
+      "share": 0.04400463206653332
+    }
+  ],
+  "metrics": {
+    "behaviour_reference": {
+      "silhouette": 0.3832004708858745,
+      "davies_bouldin": 1.5127559148669179,
+      "calinski_harabasz": 810.0815249780147
+    },
+    "mixed_reference": {
+      "silhouette": 0.2038127143521368,
+      "davies_bouldin": 1.997480047157639,
+      "calinski_harabasz": 400.18312890859016
+    },
+    "native": {
+      "silhouette": 0.37255239472382123,
+      "davies_bouldin": 1.2714669210442748,
+      "calinski_harabasz": 1002.9605139719415
+    }
+  }
+}

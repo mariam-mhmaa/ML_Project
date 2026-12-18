@@ -1,0 +1,47 @@
+{
+  "silhouette_panel_checks": {
+    "kmeans_optimized": {
+      "silhouette_mean": 0.20885804229422972,
+      "negative_share": 0.11633333333333333
+    },
+    "gmm_optimized": {
+      "silhouette_mean": 0.2829774256766018,
+      "negative_share": 0.025
+    }
+  },
+  "panel_rows": 3000,
+  "figure_files": [
+    "01_protocol.png",
+    "02_kmeans_count.png",
+    "03_feature_selection.png",
+    "04_gmm_selection.png",
+    "05_pca.png",
+    "06_baseline_comparison.png",
+    "07_projections.png",
+    "08_original_axes.png",
+    "09_kmeans_distributions.png",
+    "10_gmm_distributions.png",
+    "11_uncertainty.png",
+    "12_market_profiles.png",
+    "13_stability.png",
+    "14_optimized_comparison.png",
+    "15_cluster_sizes.png",
+    "16_equal_budget.png",
+    "17_agreement.png",
+    "18_silhouette.png"
+  ],
+  "same_cohort_overlap_counts": {
+    "0": {
+      "0": 20211,
+      "1": 6252,
+      "2": 14226,
+      "3": 35047
+    },
+    "1": {
+      "0": 0,
+      "1": 3110,
+      "2": 317,
+      "3": 0
+    }
+  }
+}

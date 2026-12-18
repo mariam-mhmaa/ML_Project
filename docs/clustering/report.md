@@ -1,5 +1,9 @@
 # City Hotel clustering report
 
+The illustrated section for insertion into the team report is available as [editable Word](Member_4_Report.docx) and [matching PDF](Member_4_Report.pdf). It contains 18 report figures, a separate leakage audit, the three-algorithm comparison and an additional same-5,000-booking estimator-fitting-budget experiment. This Markdown file remains the technical implementation reference.
+
+The report supplement is isolated in `outputs/clustering/report/`. Reproduce it with `python -m src.clustering.report_experiments` and `python -m src.clustering.report_figures`. The edited Word document is the current publication source; export that document to refresh the PDF. The original draft builder requires `python-docx` and `Pillow` and accepts `python -m src.clustering.build_report --output path/to/new-draft.docx`; it refuses to overwrite existing documents. Regenerating a draft does not reproduce later manual editorial changes. The experiment keeps the selected main configurations and preprocessing fitting scope fixed.
+
 The submission configuration fits **K-Means with four booking-behaviour groups** and **a two-component Gaussian mixture of booking timing and stay length**. Each final model and baseline assigns every one of the **79,163 eligible H2 bookings**. The course calls for full-data K-Means where practical. The complete GMM fit is a separately justified descriptive choice. [Offline cluster explorer](../../outputs/clustering/completion/index.html) · [Assignment CSV](../../outputs/clustering/completion/assignments.csv) · [Course requirements](#course-requirements)
 
 ## Population and evaluation verdict

@@ -5,6 +5,8 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.vscode/
+/debug.log
 
 # Regenerate fitted artifacts locally; omit them from submission ZIPs.
 artifacts/**/*.joblib

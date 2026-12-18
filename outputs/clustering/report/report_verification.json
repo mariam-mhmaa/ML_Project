@@ -1,0 +1,40 @@
+{
+  "document_pages": 19,
+  "report_figures": 18,
+  "editable_tables": 19,
+  "native_footnotes": 4,
+  "renderer": "Microsoft Word 16.0",
+  "all_pages_visually_reviewed": true,
+  "silhouette_panel_means_verified": true,
+  "hierarchical_supplement_labels_reproduced": true,
+  "primary_freeze_unchanged": true,
+  "automated_tests": {
+    "run": 69,
+    "passed": 68,
+    "skipped": 1
+  },
+  "editorial_source": "Latest manually edited Word document preserved from the saved live document. PDF exported from that version. Draft builder refuses overwriting existing documents.",
+  "files": {
+    "docs/clustering/Member_4_Report.docx": {
+      "bytes": 3161734,
+      "sha256": "b1cb1c55eaa4c4c5d67d0c80aca0cd30f54fac9344293930deed7cd74f4ecd32"
+    },
+    "docs/clustering/Member_4_Report.pdf": {
+      "bytes": 1896040,
+      "sha256": "d77c3d00b4609918c4994d8c23cbbe03338172e907b13c28fc08417f2849de63"
+    },
+    "src/clustering/build_report.py": {
+      "bytes": 56980,
+      "sha256": "18a62748638ecf88bdf7ff2673879a2dc50c7da808be3e4818155593f9085c97"
+    },
+    "src/clustering/report_experiments.py": {
+      "bytes": 5416,
+      "sha256": "5143c3fac82fa3c0435e6063289d39e7b8774c9d208c15bf3505ba02c773b8b0"
+    },
+    "src/clustering/report_figures.py": {
+      "bytes": 22480,
+      "sha256": "ea3b7ddb25507654127c020a7d3b12c2aeead210fe7622862bfe40da5315e52c"
+    }
+  },
+  "scope": "Consolidated report and isolated equal-fitting-budget evidence. Selected configurations and primary assignments retained."
+}

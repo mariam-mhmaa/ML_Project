@@ -1,0 +1,43 @@
+{
+  "configuration": "gmm-timing-2-diag-0.005-3",
+  "parameters": {
+    "n_components": 2,
+    "covariance_type": "diag",
+    "reg_covar": 0.005,
+    "n_init": 3,
+    "init_params": "kmeans",
+    "max_iter": 200,
+    "tol": 0.001,
+    "random_state": 42
+  },
+  "warnings": [],
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 1928,
+      "share": 0.2029687335509001
+    },
+    {
+      "cluster": 1,
+      "count": 7571,
+      "share": 0.7970312664490999
+    }
+  ],
+  "metrics": {
+    "behaviour_reference": {
+      "silhouette": 0.29616568472559807,
+      "davies_bouldin": 1.6095161838959773,
+      "calinski_harabasz": 2279.9684996602996
+    },
+    "mixed_reference": {
+      "silhouette": 0.13114269059773553,
+      "davies_bouldin": 2.7033258595707728,
+      "calinski_harabasz": 823.9357115176664
+    },
+    "native": {
+      "silhouette": 0.41962133129221363,
+      "davies_bouldin": 1.0564780098628643,
+      "calinski_harabasz": 4726.967483623947
+    }
+  }
+}
