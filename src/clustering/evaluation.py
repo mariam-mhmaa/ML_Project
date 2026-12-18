@@ -39,7 +39,7 @@ def _metric(value, name, index, population, space, reason=None):
             "rows": len(index), "ids_sha256": digest_json(index.tolist()), "reason": reason}
 
 
-def internal_metrics(matrix, labels, panel_ids, *, population, space):
+def internal_metrics(matrix, labels, panel_ids, *, population, space, panel_distances=None):
     _aligned(matrix.index, labels)
     cluster_sizes(labels)
     panel_index = pd.Index(panel_ids)
@@ -57,7 +57,13 @@ def internal_metrics(matrix, labels, panel_ids, *, population, space):
         if sampled and valid and target.nunique() < labels.nunique():
             valid, reason = False, "panel omits an evaluation cluster"
         with config_context(working_memory=128):
-            score = function(X, target) if valid else None
+            if valid and sampled and panel_distances is not None:
+                if (not panel_distances.index.equals(X.index)
+                        or not panel_distances.columns.equals(X.index)):
+                    raise ValueError("Precomputed distances must use the exact ordered panel IDs")
+                score = function(panel_distances, target, metric="precomputed")
+            else:
+                score = function(X, target) if valid else None
         records.append(_metric(score, metric, target.index, population, space, reason))
     coverage = [{"cluster": row["cluster"], "evaluation_count": row["count"],
                  "evaluation_share": row["share"], "panel_count": int(subset_labels.eq(row["cluster"]).sum())}
