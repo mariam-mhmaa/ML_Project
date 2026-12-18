@@ -1,0 +1,51 @@
+{
+  "status": "complete",
+  "task": "regression",
+  "timestamp": "2026-12-18T17:09:01.631658+00:00",
+  "freeze_id": "e0bae638cf2444f085702a02db420f41",
+  "manifest_sha256": {
+    "classification": "ea59f39b7f541977587cb7a6181e2c22fc02af3da25531a6ffd2718c8b51ac9c",
+    "regression": "365403f145fdf22ba675c355e71b964739729d6386a5cc99eb92a912c9921f04"
+  },
+  "test_sha256": "7dc9702fc38e8b3f6ef0d1643c404e2bff54499ef60c0469d67f0511c2abec79",
+  "software": {
+    "python": "3.14.0",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.3",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.0"
+  },
+  "selected_model_id": "rf_tuned",
+  "artifacts": {
+    "classification/rf_baseline": "958bc0daac881f5ea3a92303b02f8086b9fecbc4317185bc8c03ad5c253777c7",
+    "classification/rf_tuned": "dc4c7e567e2ba0871e87f94c08a96984b953d5f9c264a7a3a3002a9ac7a10ba9",
+    "classification/lr_baseline": "a9b729915755f12a8de906526c4a3789d74c28390fdbb5e082b386aaacf8bfc0",
+    "classification/lr_tuned": "a08138dface7ec53cb953ac0732ceed3f262359bfe8e31d5e1f5db1efb2806e7",
+    "classification/dt_baseline": "7a760a25c16e5ab67dee85461bee2525e4e54318905bccdc5b7ba964dee8c7de",
+    "classification/dt_tuned": "0be01d179a2ef4c896dbbbe12509ddde678feef1e994bb23e2f19301653d80f4",
+    "classification/lr_pca": "dc5741c1ff414fe7a142b60e1e3f2164ad228faa11c4e7f43b0168dd21487930",
+    "classification/lr_lda": "d1e5516084eceffb8b84c9e72483ef7f9add4f135dd7fd1358339bde18191cef",
+    "regression/ridge_baseline": "bd724419128fa2a5e0810e06e4ca97c71553337a34f26e52bb17825fbecd54e3",
+    "regression/ridge_tuned": "e7259a12f7d9aedfd0cc838d49ed58ef2363d32d92f4aac49f33cbfeae1fbead",
+    "regression/rf_baseline": "6c4744c25a535c98fb75db25620361860aeb18e76ac73ca9dbec12636728f43f",
+    "regression/rf_tuned": "e36972e06dde81e83c1cf98165616eb8e5f7a194267a2a931a1dc2190137fd0f",
+    "regression/dt_baseline": "30fe18f46e9f6716de293629365354a935e86f8ed6bf51609430e63138a1a5bb",
+    "regression/dt_tuned": "4a24328dc4ed293a953f7dbc7887f433790e22352785fda8f8689f74baf76295",
+    "regression/ridge_pca": "d8fdb06a680c53d6ea71ec1ae0caa56fd5c12148b2abe5f529ae787d0a4a81f5"
+  },
+  "shared_test_records": 15833,
+  "evaluated_model_ids": [
+    "ridge_baseline",
+    "ridge_tuned",
+    "rf_baseline",
+    "rf_tuned",
+    "dt_baseline",
+    "dt_tuned",
+    "ridge_pca"
+  ],
+  "excluded_test_records": 60,
+  "evaluated_records": 15773,
+  "convention": "Existing positive-booked-night eligibility; original ADR units; no clipping; residual=actual-predicted.",
+  "completed_at": "2026-12-18T17:09:16.664512+00:00"
+}
