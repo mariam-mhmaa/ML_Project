@@ -1,0 +1,63 @@
+{
+  "description": "Synthetic booking: 30 lead days, 3 nights (1 weekend), 2 adults, no children/babies, 1 request",
+  "input": {
+    "LeadTime": 30,
+    "ArrivalDateMonth": "July",
+    "StaysInWeekendNights": 1,
+    "StaysInWeekNights": 2,
+    "Adults": 2,
+    "Children": 0,
+    "Babies": 0,
+    "Meal": "BB       ",
+    "Country": "PRT",
+    "MarketSegment": "Groups",
+    "DistributionChannel": "TA/TO",
+    "IsRepeatedGuest": 0,
+    "PreviousCancellations": 0,
+    "PreviousBookingsNotCanceled": 0,
+    "ReservedRoomType": "A               ",
+    "CustomerType": "Transient-Party",
+    "RequiredCarParkingSpaces": 0,
+    "TotalOfSpecialRequests": 1
+  },
+  "models": {
+    "kmeans": {
+      "features": [
+        "LeadTime",
+        "TotalNights",
+        "TotalGuests",
+        "TotalOfSpecialRequests",
+        "WeekendRatio"
+      ],
+      "transformed": [
+        -0.32992538306425445,
+        0.2183929566216576,
+        0.0875239578841605,
+        0.768056742437649,
+        0.26874192494328497
+      ],
+      "cluster": 0,
+      "squared_distances": [
+        0.4055996330870324,
+        3.94864105049589,
+        3.9274818889601577,
+        2.7368072523155567
+      ]
+    },
+    "gmm": {
+      "features": [
+        "LeadTime",
+        "TotalNights"
+      ],
+      "transformed": [
+        -0.32992538306425445,
+        0.2183929566216576
+      ],
+      "cluster": 0,
+      "responsibilities": [
+        0.7965501414547894,
+        0.20344985854521055
+      ]
+    }
+  }
+}

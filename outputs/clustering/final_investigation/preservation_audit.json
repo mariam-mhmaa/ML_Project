@@ -1,0 +1,48 @@
+{
+  "checked_utc": "2026-12-19T14:25:11.851833+00:00",
+  "baseline_git_head": "ed3bc46ac6a6c911fdd1fdd8ef6c9c49f44ee483",
+  "baseline_files": 587,
+  "baseline_files_unchanged": 585,
+  "allowed_existing_file_changes": [
+    ".gitattributes",
+    "outputs/clustering/completion/index.html"
+  ],
+  "missing_baseline_files": [],
+  "old_png_svg_files_verified": 136,
+  "all_old_figures_byte_identical": true,
+  "approved_saved_artifacts_verified": 5,
+  "approved_freeze_verified": true,
+  "approved_core_sources_byte_identical": true,
+  "existing_temporal_review_byte_identical": true,
+  "approved_html_navigation_only": true,
+  "approved_html_scripts_payload_figures_unchanged": true,
+  "locked_word_file_checks": {
+    "docs/clustering/Member_4_Report.docx": {
+      "bytes": 3161734,
+      "mtime_ns": 1797636550627909500,
+      "metadata_unchanged": true,
+      "byte_hash_available": false,
+      "reason": "Open in Word; inspected metadata only, never edited or regenerated."
+    }
+  },
+  "final_word_report_edited": false,
+  "models_replaced": false,
+  "final_assignments_changed": false,
+  "git_head_unchanged": true,
+  "commits_created": 0,
+  "pushed": false,
+  "excluded_local_backups": [
+    ".codex-task-cache/final-investigation-baseline/repository.bundle",
+    ".codex-task-cache/final-investigation-baseline/existing-local-work.zip"
+  ],
+  "ignored_patterns": [
+    ".venv/",
+    ".python-runtime/",
+    ".codex-task-cache/",
+    "__pycache__/",
+    "artifacts/**/*.joblib",
+    "artifacts/clustering/"
+  ],
+  "real_browser_layout_verified": false,
+  "browser_note": "Browser host unavailable; native app binding failed. Actual JS control logic passed 12 DOM-harness checks; figure images inspected separately."
+}

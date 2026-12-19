@@ -1,0 +1,16 @@
+{
+  "fit_rows": 43054,
+  "evaluation_rows": 10774,
+  "fit_ordered_ids_sha256": "df372402c04b0e6d3d5b308a7245abc97a031f6d084a31994cac62e833e9e0be",
+  "evaluation_ordered_ids_sha256": "2f826d2221840af63a35abaca605cbd8331c168276ac8a8a3c6a12c0893b4376",
+  "evaluation_rows_with_original_group_in_fit": 1797,
+  "panel": {
+    "method": "uniform_without_replacement",
+    "seed": 42,
+    "requested": 3000,
+    "rows": 3000,
+    "parent_rows": 10774,
+    "parent_ordered_ids_sha256": "2f826d2221840af63a35abaca605cbd8331c168276ac8a8a3c6a12c0893b4376",
+    "ordered_ids_sha256": "ca7495fc9c2099ae13b7d4efac6c2e07e7861bc690da4b8723285152f79aa60c"
+  }
+}

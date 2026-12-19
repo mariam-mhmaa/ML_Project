@@ -202,3 +202,36 @@ body:has(.viewer[open]){overflow:hidden}
 
 .study .search-settings{overflow-wrap:anywhere}
 .sheet:has(.study)>.tabs{align-items:stretch}
+
+/* Final cluster explorer; all styling is confined to the clustering page. */
+.cluster-picker{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin:22px 0}
+.cluster-headlines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cluster-headlines .panel{padding:22px;margin:0}
+.cluster-headlines strong{display:block;font:38px/1.2 Georgia,serif;margin-top:12px}
+.cluster-scope,.cluster-note{font-size:14px;line-height:1.65}
+.cluster-distribution{display:flex;gap:3px;height:50px;margin:18px 0 16px;border-radius:13px;overflow:hidden}
+.cluster-distribution button{background:var(--cluster-color);color:white;border:0;border-radius:0;min-width:0;flex-basis:0;flex-grow:0;flex-shrink:1;padding:0;font-weight:700;font-size:13px;position:relative}
+.cluster-distribution button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+.cluster-distribution button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.cluster-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cluster-legend button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border:1px solid transparent;line-height:1.4}
+.cluster-legend button[aria-pressed=true]{border-color:var(--rule);background:#f2ebe3}
+.cluster-legend small{display:block;letter-spacing:0;font-size:12px;margin-top:5px}
+.cluster-swatch{display:inline-block;width:13px;height:13px;border-radius:4px;flex-shrink:0}
+.cluster-profile{border-left:4px solid var(--cluster-color);margin:20px 0;padding:24px}
+.cluster-profile h3{font-size:25px;margin:0}
+.cluster-profile-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:28px 0 0}
+.cluster-profile-values dt{font-size:14px;line-height:1.4}
+.cluster-profile-values dd{font-size:25px;margin:8px 0 0;font-weight:600}
+.cluster-profile-values small{font-size:14px;letter-spacing:0;font-weight:400}
+.cluster-configuration,.cluster-visualizations{margin-top:46px}
+.cluster-configuration .scroll{margin:18px 0}
+.cluster-configuration details{margin-top:22px}
+.cluster-features{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:16px 0;padding:0}
+.cluster-features li{padding:8px 12px;border:1px solid var(--rule);border-radius:20px;font-size:14px}
+@media(max-width:850px){
+ .cluster-headlines{gap:10px}.cluster-headlines .panel{padding:16px 12px}.cluster-headlines strong{font-size:31px}
+ .cluster-profile-values{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+ .cluster-legend{grid-template-columns:1fr}.cluster-picker select{max-width:100%}
+}
+@media(max-width:480px){.cluster-headlines{grid-template-columns:1fr}.cluster-distribution button{font-size:10px}}

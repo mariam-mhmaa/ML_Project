@@ -1,0 +1,33 @@
+{
+  "configuration": "gmm-timing-2-diag-0.005-3",
+  "parameters": {
+    "n_components": 2,
+    "covariance_type": "diag",
+    "reg_covar": 0.005,
+    "n_init": 3,
+    "init_params": "kmeans",
+    "max_iter": 200,
+    "tol": 0.001,
+    "random_state": 42
+  },
+  "convergence": true,
+  "warnings": [],
+  "fit_validation_share_total_variation": 0.05313481374194595,
+  "original_group_overlap_rows": 0,
+  "encoded_overlap_rows": 14538,
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 12987,
+      "share": 0.8020627470355731
+    },
+    {
+      "cluster": 1,
+      "count": 3205,
+      "share": 0.19793725296442688
+    }
+  ],
+  "mean_max_probability": 0.9092997681028988,
+  "uncertain_share": 0.14636857707509882,
+  "mean_validation_log_density": -2.589380028466762
+}

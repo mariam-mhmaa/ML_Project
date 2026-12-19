@@ -1,0 +1,113 @@
+{
+  "config": {
+    "name": "timing",
+    "features": [
+      {
+        "name": "LeadTime",
+        "transform": "log1p",
+        "scaler": "standard"
+      },
+      {
+        "name": "TotalNights",
+        "transform": "log1p",
+        "scaler": "standard"
+      }
+    ]
+  },
+  "encoded_columns": [
+    {
+      "position": 0,
+      "name": "LeadTime",
+      "conceptual_feature": "LeadTime",
+      "sources": [
+        "LeadTime"
+      ],
+      "group": "booking",
+      "engineering": "LeadTime",
+      "transformation": "log1p",
+      "scaling": "standard",
+      "encoding": "numeric",
+      "multiplier": 1.0,
+      "fitted_upper_bound": null,
+      "children_imputation": null,
+      "category": null,
+      "missing_policy": null,
+      "unseen_policy": null,
+      "rare_threshold": null,
+      "constant_on_fit": false,
+      "retained": true
+    },
+    {
+      "position": 1,
+      "name": "TotalNights",
+      "conceptual_feature": "TotalNights",
+      "sources": [
+        "StaysInWeekendNights",
+        "StaysInWeekNights"
+      ],
+      "group": "stay",
+      "engineering": "weekday nights + weekend nights",
+      "transformation": "log1p",
+      "scaling": "standard",
+      "encoding": "numeric",
+      "multiplier": 1.0,
+      "fitted_upper_bound": null,
+      "children_imputation": null,
+      "category": null,
+      "missing_policy": null,
+      "unseen_policy": null,
+      "rare_threshold": null,
+      "constant_on_fit": false,
+      "retained": true
+    }
+  ],
+  "output_columns": [
+    {
+      "position": 0,
+      "name": "LeadTime",
+      "conceptual_feature": "LeadTime",
+      "sources": [
+        "LeadTime"
+      ],
+      "group": "booking",
+      "engineering": "LeadTime",
+      "transformation": "log1p",
+      "scaling": "standard",
+      "encoding": "numeric",
+      "multiplier": 1.0,
+      "fitted_upper_bound": null,
+      "children_imputation": null,
+      "category": null,
+      "missing_policy": null,
+      "unseen_policy": null,
+      "rare_threshold": null,
+      "constant_on_fit": false,
+      "retained": true
+    },
+    {
+      "position": 1,
+      "name": "TotalNights",
+      "conceptual_feature": "TotalNights",
+      "sources": [
+        "StaysInWeekendNights",
+        "StaysInWeekNights"
+      ],
+      "group": "stay",
+      "engineering": "weekday nights + weekend nights",
+      "transformation": "log1p",
+      "scaling": "standard",
+      "encoding": "numeric",
+      "multiplier": 1.0,
+      "fitted_upper_bound": null,
+      "children_imputation": null,
+      "category": null,
+      "missing_policy": null,
+      "unseen_policy": null,
+      "rare_threshold": null,
+      "constant_on_fit": false,
+      "retained": true
+    }
+  ],
+  "warnings": [],
+  "children_median": null
+}

@@ -1,0 +1,16 @@
+{
+  "ids": [
+    "kmeans-compact-4-lloyd-10",
+    "kmeans-compact-4-lloyd-20",
+    "kmeans-compact-3-lloyd-1",
+    "kmeans-compact-2-lloyd-10",
+    "kmeans-compact-4-lloyd-20-TotalOfSpecialRequests-1",
+    "gmm-timing-2-diag-0.005-3",
+    "gmm-timing-2-tied-0.01-3",
+    "gmm-timing-2-full-0.0001-3",
+    "gmm-timing-8-diag-0.0001-3"
+  ],
+  "approved_replacements": false,
+  "outcome_labels_used": false,
+  "selection_note": "These are review candidates, not final approved replacements."
+}

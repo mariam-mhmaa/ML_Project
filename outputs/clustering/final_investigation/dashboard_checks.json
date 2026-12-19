@@ -1,0 +1,20 @@
+{
+  "method": "Actual dashboard JavaScript executed against a DOM test double",
+  "real_browser_test": false,
+  "real_browser_limitation": "Browser access host unavailable; native app binding failed with an expired continuation.",
+  "passed": 12,
+  "checks": [
+    "Initial render shows all 77 trial roles",
+    "Default candidate is the tied GMM review proposal",
+    "All 12 figure choices are present",
+    "Figure category filters to three GMM figures",
+    "Figure and download paths update together",
+    "Algorithm and text filters compose",
+    "Stage filter finds exactly the four one-factor controls",
+    "Empty search results remain usable",
+    "One-component scores display N/A",
+    "Shortlist profiles and stability render for the candidate",
+    "Weight-control profiles fall back to the one-factor table",
+    "Full outcome-blind recommendations are visible"
+  ]
+}

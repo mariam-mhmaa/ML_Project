@@ -1,0 +1,835 @@
+[
+  {
+    "id": "gmm-same-feature-baseline",
+    "stage": "B_same_feature_baseline",
+    "fit_seconds": 0.6169380999926943,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-7-lloyd-10",
+    "stage": "kmeans_count",
+    "fit_seconds": 0.4208977000089362,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-8-lloyd-10",
+    "stage": "kmeans_count",
+    "fit_seconds": 0.4775528000027407,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-9-lloyd-10",
+    "stage": "kmeans_count",
+    "fit_seconds": 0.4890077000018209,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-10-lloyd-10",
+    "stage": "kmeans_count",
+    "fit_seconds": 0.6461813999922015,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-1-spherical-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 0.06168700000853278,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-1-diag-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 0.057851400022627786,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-1-tied-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 0.07229509999160655,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-1-full-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 0.06635149999056011,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-2-spherical-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 0.30919770000036806,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-2-tied-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 0.4375859000138007,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-3-spherical-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 0.41842040000483394,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-3-tied-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 0.6913491000013892,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-4-spherical-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 0.5478212000161875,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-4-tied-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 1.1598526999878231,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-5-spherical-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 0.9414925999881234,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-5-diag-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 0.8400292000151239,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-5-tied-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 1.247521000012057,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-5-full-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 1.0265207999909762,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-6-spherical-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 1.8689963999786414,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-6-diag-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 1.1930737999791745,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-6-tied-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 0.8970014000078663,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-6-full-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 1.375884999986738,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-7-spherical-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 1.3023358000209555,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-7-diag-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 2.9890624999825377,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-7-tied-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 1.7149477999773808,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-7-full-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 3.4980893000029027,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-8-spherical-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 1.9083766000112519,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-8-diag-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 3.4639651000034064,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-8-tied-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 0.9055862000095658,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-8-full-0.005-3",
+    "stage": "gmm_count_covariance",
+    "fit_seconds": 2.6350280000187922,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-2-lloyd-1",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.021478500013472512,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-2-lloyd-20",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.12463360000401735,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-2-lloyd-1-random",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.0174031000060495,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-2-lloyd-10-random",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.07226620000437833,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-2-lloyd-20-random",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.12024389998987317,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-3-lloyd-1",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.013163800002075732,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-3-lloyd-20",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.23383169999578968,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-3-lloyd-1-random",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.014373799989698455,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-3-lloyd-10-random",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.08032149999053217,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-3-lloyd-20-random",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.18853240000316873,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-1",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.019770899991272017,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.2856864999921527,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-1-random",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.013778399996226653,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-10-random",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.10760590000427328,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20-random",
+    "stage": "kmeans_initialization",
+    "fit_seconds": 0.20354660000884905,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-2-diag-0.0001-3",
+    "stage": "gmm_regularization",
+    "fit_seconds": 0.17205310001736507,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-2-diag-0.001-3",
+    "stage": "gmm_regularization",
+    "fit_seconds": 0.15830979999736883,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-2-diag-0.01-3",
+    "stage": "gmm_regularization",
+    "fit_seconds": 0.16069260000949726,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-2-full-0.0001-3",
+    "stage": "gmm_regularization",
+    "fit_seconds": 0.2917604999965988,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-2-full-0.001-3",
+    "stage": "gmm_regularization",
+    "fit_seconds": 0.2751138999883551,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-2-full-0.01-3",
+    "stage": "gmm_regularization",
+    "fit_seconds": 0.2687510999967344,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-2-tied-0.0001-3",
+    "stage": "gmm_regularization",
+    "fit_seconds": 0.20265739999013022,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-2-tied-0.001-3",
+    "stage": "gmm_regularization",
+    "fit_seconds": 0.20377779999398626,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-2-tied-0.01-3",
+    "stage": "gmm_regularization",
+    "fit_seconds": 0.21475499999360181,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-8-diag-0.0001-3",
+    "stage": "gmm_regularization",
+    "fit_seconds": 2.2662199000187684,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-8-diag-0.001-3",
+    "stage": "gmm_regularization",
+    "fit_seconds": 1.9112344000022858,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-8-diag-0.01-3",
+    "stage": "gmm_regularization",
+    "fit_seconds": 1.8301900000078604,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-10-TotalOfSpecialRequests-0.5",
+    "stage": "weight_one_factor",
+    "fit_seconds": 0.14531260001240298,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-10-TotalOfSpecialRequests-1",
+    "stage": "weight_one_factor",
+    "fit_seconds": 0.11861910001607612,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-10-WeekendRatio-0.5",
+    "stage": "weight_one_factor",
+    "fit_seconds": 0.14555889999610372,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-10-WeekendRatio-1",
+    "stage": "weight_one_factor",
+    "fit_seconds": 0.15105190000031143,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20-TotalOfSpecialRequests-1",
+    "stage": "weight_estimator_interaction",
+    "fit_seconds": 0.25960740001755767,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-10",
+    "stage": "shortlist_profiles_and_anchor",
+    "fit_seconds": 0.1549957999959588,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20",
+    "stage": "shortlist_profiles_and_anchor",
+    "fit_seconds": 0.3364873999962583,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20",
+    "stage": "stability_seed",
+    "fit_seconds": 0.4164042000193149,
+    "fit_rows": 44329,
+    "seed": 17
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20",
+    "stage": "stability_sample",
+    "fit_seconds": 0.19182969999383204,
+    "fit_rows": 35383,
+    "seed": 17
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20",
+    "stage": "stability_seed",
+    "fit_seconds": 0.28554919999442063,
+    "fit_rows": 44329,
+    "seed": 31
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20",
+    "stage": "stability_sample",
+    "fit_seconds": 0.19703889999073,
+    "fit_rows": 35611,
+    "seed": 31
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20",
+    "stage": "stability_seed",
+    "fit_seconds": 0.2790204999910202,
+    "fit_rows": 44329,
+    "seed": 73
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20",
+    "stage": "stability_sample",
+    "fit_seconds": 0.19199750002007931,
+    "fit_rows": 35403,
+    "seed": 73
+  },
+  {
+    "id": "kmeans-compact-3-lloyd-1",
+    "stage": "shortlist_profiles_and_anchor",
+    "fit_seconds": 0.013711600011447445,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-3-lloyd-1",
+    "stage": "stability_seed",
+    "fit_seconds": 0.014139100007014349,
+    "fit_rows": 44329,
+    "seed": 17
+  },
+  {
+    "id": "kmeans-compact-3-lloyd-1",
+    "stage": "stability_sample",
+    "fit_seconds": 0.013927399995736778,
+    "fit_rows": 35383,
+    "seed": 17
+  },
+  {
+    "id": "kmeans-compact-3-lloyd-1",
+    "stage": "stability_seed",
+    "fit_seconds": 0.012547499994980171,
+    "fit_rows": 44329,
+    "seed": 31
+  },
+  {
+    "id": "kmeans-compact-3-lloyd-1",
+    "stage": "stability_sample",
+    "fit_seconds": 0.02040759997908026,
+    "fit_rows": 35611,
+    "seed": 31
+  },
+  {
+    "id": "kmeans-compact-3-lloyd-1",
+    "stage": "stability_seed",
+    "fit_seconds": 0.02415010001277551,
+    "fit_rows": 44329,
+    "seed": 73
+  },
+  {
+    "id": "kmeans-compact-3-lloyd-1",
+    "stage": "stability_sample",
+    "fit_seconds": 0.021137200004886836,
+    "fit_rows": 35403,
+    "seed": 73
+  },
+  {
+    "id": "kmeans-compact-2-lloyd-10",
+    "stage": "shortlist_profiles_and_anchor",
+    "fit_seconds": 0.13429279997944832,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-2-lloyd-10",
+    "stage": "stability_seed",
+    "fit_seconds": 0.17037639999762177,
+    "fit_rows": 44329,
+    "seed": 17
+  },
+  {
+    "id": "kmeans-compact-2-lloyd-10",
+    "stage": "stability_sample",
+    "fit_seconds": 0.15659729999606498,
+    "fit_rows": 35383,
+    "seed": 17
+  },
+  {
+    "id": "kmeans-compact-2-lloyd-10",
+    "stage": "stability_seed",
+    "fit_seconds": 0.20739550000871532,
+    "fit_rows": 44329,
+    "seed": 31
+  },
+  {
+    "id": "kmeans-compact-2-lloyd-10",
+    "stage": "stability_sample",
+    "fit_seconds": 0.11104099999647588,
+    "fit_rows": 35611,
+    "seed": 31
+  },
+  {
+    "id": "kmeans-compact-2-lloyd-10",
+    "stage": "stability_seed",
+    "fit_seconds": 0.1460971999913454,
+    "fit_rows": 44329,
+    "seed": 73
+  },
+  {
+    "id": "kmeans-compact-2-lloyd-10",
+    "stage": "stability_sample",
+    "fit_seconds": 0.11390029999893159,
+    "fit_rows": 35403,
+    "seed": 73
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20-TotalOfSpecialRequests-1",
+    "stage": "shortlist_profiles_and_anchor",
+    "fit_seconds": 0.25963069999124855,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20-TotalOfSpecialRequests-1",
+    "stage": "stability_seed",
+    "fit_seconds": 0.24104769999394193,
+    "fit_rows": 44329,
+    "seed": 17
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20-TotalOfSpecialRequests-1",
+    "stage": "stability_sample",
+    "fit_seconds": 0.19331669999519363,
+    "fit_rows": 35383,
+    "seed": 17
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20-TotalOfSpecialRequests-1",
+    "stage": "stability_seed",
+    "fit_seconds": 0.22680460000992753,
+    "fit_rows": 44329,
+    "seed": 31
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20-TotalOfSpecialRequests-1",
+    "stage": "stability_sample",
+    "fit_seconds": 0.14532860001781955,
+    "fit_rows": 35611,
+    "seed": 31
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20-TotalOfSpecialRequests-1",
+    "stage": "stability_seed",
+    "fit_seconds": 0.22432739997748286,
+    "fit_rows": 44329,
+    "seed": 73
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-20-TotalOfSpecialRequests-1",
+    "stage": "stability_sample",
+    "fit_seconds": 0.1821681000001263,
+    "fit_rows": 35403,
+    "seed": 73
+  },
+  {
+    "id": "gmm-timing-2-diag-0.005-3",
+    "stage": "shortlist_profiles_and_anchor",
+    "fit_seconds": 0.14792550000129268,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-2-tied-0.01-3",
+    "stage": "shortlist_profiles_and_anchor",
+    "fit_seconds": 0.2064840999955777,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-2-tied-0.01-3",
+    "stage": "stability_seed",
+    "fit_seconds": 0.17006010000477545,
+    "fit_rows": 44329,
+    "seed": 17
+  },
+  {
+    "id": "gmm-timing-2-tied-0.01-3",
+    "stage": "stability_sample",
+    "fit_seconds": 0.14013689997955225,
+    "fit_rows": 35383,
+    "seed": 17
+  },
+  {
+    "id": "gmm-timing-2-tied-0.01-3",
+    "stage": "stability_seed",
+    "fit_seconds": 0.1904666000045836,
+    "fit_rows": 44329,
+    "seed": 31
+  },
+  {
+    "id": "gmm-timing-2-tied-0.01-3",
+    "stage": "stability_sample",
+    "fit_seconds": 0.15092939999885857,
+    "fit_rows": 35611,
+    "seed": 31
+  },
+  {
+    "id": "gmm-timing-2-tied-0.01-3",
+    "stage": "stability_seed",
+    "fit_seconds": 0.21286850000615232,
+    "fit_rows": 44329,
+    "seed": 73
+  },
+  {
+    "id": "gmm-timing-2-tied-0.01-3",
+    "stage": "stability_sample",
+    "fit_seconds": 0.15440830000443384,
+    "fit_rows": 35403,
+    "seed": 73
+  },
+  {
+    "id": "gmm-timing-2-full-0.0001-3",
+    "stage": "shortlist_profiles_and_anchor",
+    "fit_seconds": 0.27972250001039356,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-2-full-0.0001-3",
+    "stage": "stability_seed",
+    "fit_seconds": 0.26933770001051016,
+    "fit_rows": 44329,
+    "seed": 17
+  },
+  {
+    "id": "gmm-timing-2-full-0.0001-3",
+    "stage": "stability_sample",
+    "fit_seconds": 0.2236791000177618,
+    "fit_rows": 35383,
+    "seed": 17
+  },
+  {
+    "id": "gmm-timing-2-full-0.0001-3",
+    "stage": "stability_seed",
+    "fit_seconds": 0.25879079999867827,
+    "fit_rows": 44329,
+    "seed": 31
+  },
+  {
+    "id": "gmm-timing-2-full-0.0001-3",
+    "stage": "stability_sample",
+    "fit_seconds": 0.24328870000317693,
+    "fit_rows": 35611,
+    "seed": 31
+  },
+  {
+    "id": "gmm-timing-2-full-0.0001-3",
+    "stage": "stability_seed",
+    "fit_seconds": 0.28402969997841865,
+    "fit_rows": 44329,
+    "seed": 73
+  },
+  {
+    "id": "gmm-timing-2-full-0.0001-3",
+    "stage": "stability_sample",
+    "fit_seconds": 0.20972750001237728,
+    "fit_rows": 35403,
+    "seed": 73
+  },
+  {
+    "id": "gmm-timing-8-diag-0.0001-3",
+    "stage": "shortlist_profiles_and_anchor",
+    "fit_seconds": 2.25147040002048,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "gmm-timing-8-diag-0.0001-3",
+    "stage": "stability_seed",
+    "fit_seconds": 1.2647074999986216,
+    "fit_rows": 44329,
+    "seed": 17
+  },
+  {
+    "id": "gmm-timing-8-diag-0.0001-3",
+    "stage": "stability_sample",
+    "fit_seconds": 0.9582318000029773,
+    "fit_rows": 35383,
+    "seed": 17
+  },
+  {
+    "id": "gmm-timing-8-diag-0.0001-3",
+    "stage": "stability_seed",
+    "fit_seconds": 1.5746438000060152,
+    "fit_rows": 44329,
+    "seed": 31
+  },
+  {
+    "id": "gmm-timing-8-diag-0.0001-3",
+    "stage": "stability_sample",
+    "fit_seconds": 0.8946178999904078,
+    "fit_rows": 35611,
+    "seed": 31
+  },
+  {
+    "id": "gmm-timing-8-diag-0.0001-3",
+    "stage": "stability_seed",
+    "fit_seconds": 1.3610231000056956,
+    "fit_rows": 44329,
+    "seed": 73
+  },
+  {
+    "id": "gmm-timing-8-diag-0.0001-3",
+    "stage": "stability_sample",
+    "fit_seconds": 1.6448440999956802,
+    "fit_rows": 35403,
+    "seed": 73
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-10",
+    "stage": "weight_profile_refit",
+    "fit_seconds": 0.15342770001734607,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-10-TotalOfSpecialRequests-0.5",
+    "stage": "weight_profile_refit",
+    "fit_seconds": 0.1478497000061907,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-10-TotalOfSpecialRequests-1",
+    "stage": "weight_profile_refit",
+    "fit_seconds": 0.11979329999303445,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-10-WeekendRatio-0.5",
+    "stage": "weight_profile_refit",
+    "fit_seconds": 0.15640979999443516,
+    "fit_rows": 44329,
+    "seed": 42
+  },
+  {
+    "id": "kmeans-compact-4-lloyd-10-WeekendRatio-1",
+    "stage": "weight_profile_refit",
+    "fit_seconds": 0.15087369998218492,
+    "fit_rows": 44329,
+    "seed": 42
+  }
+]

@@ -1,0 +1,268 @@
+{
+  "config": {
+    "name": "compact",
+    "features": [
+      {
+        "name": "LeadTime",
+        "transform": "log1p",
+        "scaler": "standard"
+      },
+      {
+        "name": "TotalNights",
+        "transform": "log1p",
+        "scaler": "standard"
+      },
+      {
+        "name": "TotalGuests",
+        "transform": "identity",
+        "scaler": "standard"
+      },
+      {
+        "name": "TotalOfSpecialRequests",
+        "transform": "sqrt",
+        "scaler": "standard",
+        "weight": 0.65
+      },
+      {
+        "name": "WeekendRatio",
+        "transform": "identity",
+        "scaler": "none",
+        "weight": 0.65
+      }
+    ]
+  },
+  "encoded_columns": [
+    {
+      "position": 0,
+      "name": "LeadTime",
+      "conceptual_feature": "LeadTime",
+      "sources": [
+        "LeadTime"
+      ],
+      "group": "booking",
+      "engineering": "LeadTime",
+      "transformation": "log1p",
+      "scaling": "standard",
+      "encoding": "numeric",
+      "multiplier": 1.0,
+      "fitted_upper_bound": null,
+      "children_imputation": null,
+      "category": null,
+      "missing_policy": null,
+      "unseen_policy": null,
+      "rare_threshold": null,
+      "constant_on_fit": false,
+      "retained": true
+    },
+    {
+      "position": 1,
+      "name": "TotalNights",
+      "conceptual_feature": "TotalNights",
+      "sources": [
+        "StaysInWeekendNights",
+        "StaysInWeekNights"
+      ],
+      "group": "stay",
+      "engineering": "weekday nights + weekend nights",
+      "transformation": "log1p",
+      "scaling": "standard",
+      "encoding": "numeric",
+      "multiplier": 1.0,
+      "fitted_upper_bound": null,
+      "children_imputation": null,
+      "category": null,
+      "missing_policy": null,
+      "unseen_policy": null,
+      "rare_threshold": null,
+      "constant_on_fit": false,
+      "retained": true
+    },
+    {
+      "position": 2,
+      "name": "TotalGuests",
+      "conceptual_feature": "TotalGuests",
+      "sources": [
+        "Adults",
+        "Children",
+        "Babies"
+      ],
+      "group": "guests",
+      "engineering": "adults + imputed children + babies",
+      "transformation": "identity",
+      "scaling": "standard",
+      "encoding": "numeric",
+      "multiplier": 1.0,
+      "fitted_upper_bound": null,
+      "children_imputation": "fit_median_before_engineering",
+      "category": null,
+      "missing_policy": null,
+      "unseen_policy": null,
+      "rare_threshold": null,
+      "constant_on_fit": false,
+      "retained": true
+    },
+    {
+      "position": 3,
+      "name": "TotalOfSpecialRequests",
+      "conceptual_feature": "TotalOfSpecialRequests",
+      "sources": [
+        "TotalOfSpecialRequests"
+      ],
+      "group": "service",
+      "engineering": "TotalOfSpecialRequests",
+      "transformation": "sqrt",
+      "scaling": "standard",
+      "encoding": "numeric",
+      "multiplier": 0.806225774829855,
+      "fitted_upper_bound": null,
+      "children_imputation": null,
+      "category": null,
+      "missing_policy": null,
+      "unseen_policy": null,
+      "rare_threshold": null,
+      "constant_on_fit": false,
+      "retained": true
+    },
+    {
+      "position": 4,
+      "name": "WeekendRatio",
+      "conceptual_feature": "WeekendRatio",
+      "sources": [
+        "StaysInWeekendNights",
+        "StaysInWeekNights"
+      ],
+      "group": "stay",
+      "engineering": "weekend nights / total nights, zero if undefined",
+      "transformation": "identity",
+      "scaling": "none",
+      "encoding": "ratio",
+      "multiplier": 0.806225774829855,
+      "fitted_upper_bound": null,
+      "children_imputation": null,
+      "category": null,
+      "missing_policy": null,
+      "unseen_policy": null,
+      "rare_threshold": null,
+      "constant_on_fit": false,
+      "retained": true
+    }
+  ],
+  "output_columns": [
+    {
+      "position": 0,
+      "name": "LeadTime",
+      "conceptual_feature": "LeadTime",
+      "sources": [
+        "LeadTime"
+      ],
+      "group": "booking",
+      "engineering": "LeadTime",
+      "transformation": "log1p",
+      "scaling": "standard",
+      "encoding": "numeric",
+      "multiplier": 1.0,
+      "fitted_upper_bound": null,
+      "children_imputation": null,
+      "category": null,
+      "missing_policy": null,
+      "unseen_policy": null,
+      "rare_threshold": null,
+      "constant_on_fit": false,
+      "retained": true
+    },
+    {
+      "position": 1,
+      "name": "TotalNights",
+      "conceptual_feature": "TotalNights",
+      "sources": [
+        "StaysInWeekendNights",
+        "StaysInWeekNights"
+      ],
+      "group": "stay",
+      "engineering": "weekday nights + weekend nights",
+      "transformation": "log1p",
+      "scaling": "standard",
+      "encoding": "numeric",
+      "multiplier": 1.0,
+      "fitted_upper_bound": null,
+      "children_imputation": null,
+      "category": null,
+      "missing_policy": null,
+      "unseen_policy": null,
+      "rare_threshold": null,
+      "constant_on_fit": false,
+      "retained": true
+    },
+    {
+      "position": 2,
+      "name": "TotalGuests",
+      "conceptual_feature": "TotalGuests",
+      "sources": [
+        "Adults",
+        "Children",
+        "Babies"
+      ],
+      "group": "guests",
+      "engineering": "adults + imputed children + babies",
+      "transformation": "identity",
+      "scaling": "standard",
+      "encoding": "numeric",
+      "multiplier": 1.0,
+      "fitted_upper_bound": null,
+      "children_imputation": "fit_median_before_engineering",
+      "category": null,
+      "missing_policy": null,
+      "unseen_policy": null,
+      "rare_threshold": null,
+      "constant_on_fit": false,
+      "retained": true
+    },
+    {
+      "position": 3,
+      "name": "TotalOfSpecialRequests",
+      "conceptual_feature": "TotalOfSpecialRequests",
+      "sources": [
+        "TotalOfSpecialRequests"
+      ],
+      "group": "service",
+      "engineering": "TotalOfSpecialRequests",
+      "transformation": "sqrt",
+      "scaling": "standard",
+      "encoding": "numeric",
+      "multiplier": 0.806225774829855,
+      "fitted_upper_bound": null,
+      "children_imputation": null,
+      "category": null,
+      "missing_policy": null,
+      "unseen_policy": null,
+      "rare_threshold": null,
+      "constant_on_fit": false,
+      "retained": true
+    },
+    {
+      "position": 4,
+      "name": "WeekendRatio",
+      "conceptual_feature": "WeekendRatio",
+      "sources": [
+        "StaysInWeekendNights",
+        "StaysInWeekNights"
+      ],
+      "group": "stay",
+      "engineering": "weekend nights / total nights, zero if undefined",
+      "transformation": "identity",
+      "scaling": "none",
+      "encoding": "ratio",
+      "multiplier": 0.806225774829855,
+      "fitted_upper_bound": null,
+      "children_imputation": null,
+      "category": null,
+      "missing_policy": null,
+      "unseen_policy": null,
+      "rare_threshold": null,
+      "constant_on_fit": false,
+      "retained": true
+    }
+  ],
+  "warnings": [],
+  "children_median": 0.0
+}

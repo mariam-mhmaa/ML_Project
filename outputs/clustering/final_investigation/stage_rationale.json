@@ -1,0 +1,32 @@
+{
+  "kmeans_counts": [
+    2,
+    3,
+    4
+  ],
+  "kmeans_reason": "Coarser operational resolutions versus approved four-group detail; broad count screen still covers 2–10.",
+  "gmm_pairs": [
+    [
+      2,
+      "diag"
+    ],
+    [
+      2,
+      "full"
+    ],
+    [
+      2,
+      "tied"
+    ],
+    [
+      8,
+      "diag"
+    ]
+  ],
+  "gmm_leaders": {
+    "behaviour_reference_silhouette": "gmm-timing-2-tied-0.005-3",
+    "mixed_reference_silhouette": "gmm-timing-2-tied-0.005-3",
+    "bic": "gmm-timing-8-diag-0.005-3"
+  },
+  "gmm_reason": "Approved diagonal pair, full covariance at the same count, and separate common-Silhouette/density extrema. No combined selection score or cluster-share cutoff."
+}

@@ -92,6 +92,21 @@ function tuning(){
  show()
 }
 let algorithm=0
+function clusterComparisonName(model){
+ return model.replace('kmeans','K-Means').replace('gmm','GMM').replace('hierarchical','Hierarchical').replace('_',' · ')
+}
+function clusterComparisonSettings(row){
+ if(row.model.startsWith('kmeans')){
+  const [groups,solver,starts]=row.configuration.split('-').slice(-3)
+  return groups+' groups · K-Means++ · '+starts+' starts · '+(solver==='lloyd'?'Lloyd':solver)
+ }
+ if(row.model.startsWith('gmm')){
+  const [groups,covariance,regularization,starts]=row.configuration.split('-').slice(-4)
+  return groups+' components · '+({diag:'Diagonal',full:'Full',tied:'Tied',spherical:'Spherical'})[covariance]+' covariance · regularization '+regularization+' · '+starts+' starts'
+ }
+ const [features,linkage,distance,groups]=row.configuration.split(' ')
+ return groups+' groups · '+(linkage==='ward'?'Ward':'Average')+' linkage · '+(distance==='euclidean'?'Euclidean':distance)+' distance'
+}
 function segments(){
  app.innerHTML='<small>03 / Booking profiles</small><h1>Guest segments</h1>'
  tabs(['Comparison','K-Means & GMM','Hierarchical'],algorithm,i=>{algorithm=i;segments()})
@@ -113,14 +128,14 @@ function segments(){
     <h2>Mixed features</h2>${scores('mixed_reference')}
     <div class="panel feature"><h2>What the groups tell us</h2><p>Hierarchical clustering separates a small, larger-party group. Its strong silhouette comes with a broad majority group (${full?'95.7':'95.6'}%). K-Means offers four profiles for service planning. GMM gives two timing groups with probabilities for uncertain bookings.</p>
     <p>On the full cohort, GMM leads on Calinski–Harabasz in both views. Hierarchical leads on silhouette and Davies–Bouldin.</p></div>
-    <details><summary>Native metrics and model settings</summary><p>Each model uses its own feature space here. Avoid ranking these scores across spaces.</p>${scores('native')}${table(['Model','Configuration'],rows.filter(r=>r.space==='native').map(r=>[r.model,r.configuration]))}</details>`
+    <details><summary>Native metrics and model settings</summary><p>Each model uses its own feature space here. Avoid ranking these scores across spaces.</p>${scores('native')}${table(['Model','Configuration'],rows.filter(r=>r.space==='native').map(r=>[clusterComparisonName(r.model),clusterComparisonSettings(r)]))}</details>`
   }
   scope.onchange()
  }else if(algorithm===1){
-  add(`<p>K-Means uses lead time, nights, guests, weekend share and special requests. GMM uses log-scaled lead time and nights with diagonal covariance. Neither optimized model uses PCA for fitting.</p>
-   <a class="primary" target="_blank" rel="noopener" href="../outputs/clustering/completion/index.html">Explore groups and profiles ↗</a>
-   <p>Compare AIC and BIC only within the same feature representation.</p>`+
-   figures(['baseline_comparison','cluster_sizes','development_search','kmeans_baseline_projections','kmeans_optimized_projections','gmm_baseline_projections','gmm_optimized_projections','gmm_uncertainty','stability'].map(n=>[n.replaceAll('_',' '),'../outputs/clustering/completion/figures/'+n+'.png'])))
+  add('<section class="cluster-explorer" id="cluster-explorer"></section><section class="cluster-configuration" id="cluster-configuration"><h2>Final model configuration</h2></section>'+
+   '<section class="cluster-visualizations"><h2>Visualizations and evaluation</h2><p>Baseline and final models, group-count investigation, projections, membership uncertainty and stability. Follow each figure’s population and evaluation-space labels.</p>'+
+   figures(['baseline_comparison','cluster_sizes','development_search','kmeans_baseline_projections','kmeans_optimized_projections','gmm_baseline_projections','gmm_optimized_projections','gmm_uncertainty','stability'].map(n=>[n.replaceAll('_',' '),'../outputs/clustering/completion/figures/'+n+'.png']))+'</section>')
+  clusterExplorer()
  }else{
   add('<p>Ward linkage with four groups is the baseline. Average linkage with two groups was selected from 30 trials. Both use Euclidean distance and the same five transformed booking features as optimized K-Means. PCA is for display only.</p><p>Full-cohort averages in original units. Larger parties average 3.57 guests and book closer to arrival. Check room capacity and special requests for this segment.</p>')
   const names=['Early · few requests','Short stays','Early · more requests','Larger parties','Main group','Larger parties']

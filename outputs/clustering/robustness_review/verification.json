@@ -1,0 +1,15 @@
+{
+  "protected_files_verified": 94,
+  "protected_bytes_unchanged": true,
+  "isolated_output": "outputs\\clustering\\robustness_review",
+  "fitted_models_saved": false,
+  "models_tuned": false,
+  "historical_test_rows_fitted_or_scored": false,
+  "supervised_test_rows_fitted_or_scored": false,
+  "supervised_test_csv_parsed": false,
+  "raw_calendar_metadata_read_for_all_rows": true,
+  "calendar_metadata_note": "Only calendar fields are read from raw H2; experiment dates are then aligned to development IDs. Test bookings never enter fitting, scoring or cutoff selection.",
+  "metric_rows": 54,
+  "stability_rows": 16,
+  "source_sha256": "46d044c16f9ee3b1ead1ccd4029ceec9480e78df2b546bab38b0e993b6781998"
+}
