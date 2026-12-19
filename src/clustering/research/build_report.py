@@ -20,7 +20,7 @@ from docx.shared import Inches, Pt, RGBColor
 from lxml import etree
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "outputs/clustering/completion"
 EXTRA = ROOT / "outputs/clustering/report"
 DEST = ROOT / "docs/clustering/Member_4_Report.docx"
@@ -528,8 +528,8 @@ def main():
     r.code(["python -m pip install -r requirements.txt", "python -m src.clustering.completion restore", "python -m unittest discover -s tests -v", "python -m src.clustering.completion_dashboard", "python main.py"])
     r.p("Restore recreates trusted local pipelines and checks their labels and probabilities against the published assignment ledger. The GUI uses saved pipelines for ordinary booking inputs. The standalone outputs/clustering/completion/index.html dashboard works offline without model artifacts and retains the interactive profile and plot controls.")
     r.sub("Reproduce the additional report analysis")
-    r.code(["python -m src.clustering.report_experiments", "python -m src.clustering.report_figures"])
-    r.p("These commands use the selected freeze, write only the separate outputs/clustering/report/ directory, and verify that the primary freeze is unchanged. Figures include exact Silhouette-mean checks and booking-ID reconciliations. Repeating the study may change recorded runtimes. Rendering this editable report additionally requires python-docx and Pillow in a publishing environment, then python -m src.clustering.build_report and export to PDF in Word or LibreOffice.")
+    r.code(["python -m src.clustering.research.report_experiments", "python -m src.clustering.research.report_figures"])
+    r.p("These commands use the selected freeze, write only the separate outputs/clustering/report/ directory, and verify that the primary freeze is unchanged. Figures include exact Silhouette-mean checks and booking-ID reconciliations. Repeating the study may change recorded runtimes. Rendering this editable report additionally requires python-docx and Pillow in a publishing environment, then python -m src.clustering.research.build_report and export to PDF in Word or LibreOffice.")
     r.table("Evidence locations relative to the project root", ["Location", "Content"], [
         ["outputs/clustering/completion/", "protocol.json, freeze.json, coverage.json, results.json, search.csv, comparison.csv and assignments.csv"],
         ["completion/models/ and stability/", "Fitted feature lineage, profiles, sampled projections, distributions and perturbation records"],

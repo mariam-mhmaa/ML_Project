@@ -13,12 +13,12 @@ from threadpoolctl import threadpool_limits
 
 from src.clustering.evaluation import cluster_sizes
 from src.clustering.common import (
-    BASELINES, Comparison, configuration, fit_model, model_details, open_population,
+    Comparison, configuration, fit_model, model_details, open_population,
     representations, scores, write_csv, write_json, read_json, cluster_alignment, group_subsample,
 )
 from src.clustering.profiles import booking_profiles
 from src.preprocessing.clustering.completion.features import completion_features, completion_references
-from src.preprocessing.clustering.population import ROOT, digest_json, fingerprint
+from src.preprocessing.clustering.population import ROOT, digest_json
 from src.preprocessing.clustering.transformers import BookingPreprocessor
 
 
@@ -56,17 +56,30 @@ def category_dependence(raw, labels):
     return values
 
 
-def fit_prepared(raw, evaluation, spec):
+def fit_prepared(fit_bookings, other_bookings, feature_spec):
+    """Fit preprocessing on the fitting rows only, then transform both populations.
+
+    Returns (preprocessor, fit_matrix, other_matrix, seconds). Fitting the imputer and
+    scalers on fitting rows only keeps validation and full-cohort rows out of preprocessing.
+    """
     start = perf_counter()
-    prep = BookingPreprocessor(spec).fit(raw)
-    return prep, prep.transform(raw), prep.transform(evaluation), perf_counter() - start
+    preprocessor = BookingPreprocessor(feature_spec).fit(fit_bookings)
+    return (preprocessor, preprocessor.transform(fit_bookings), preprocessor.transform(other_bookings),
+            perf_counter() - start)
 
 
-def validated_labels(model, values, raw):
-    return pd.Series(model.predict(values), index=raw.index, name="cluster")
+def validated_labels(model, matrix, bookings):
+    """Predict cluster labels and index them by booking ID."""
+    return pd.Series(model.predict(matrix), index=bookings.index, name="cluster")
 
 
 class Study:
+    """The model-selection study: fit on the 44,329 fitting rows, score on the 9,499 validation rows.
+
+    screen    : fit and score every candidate from candidates() (69 configurations).
+    stability : refit shortlisted candidates with other seeds and 80% group subsamples.
+    """
+
     def __init__(self):
         self.population = open_population()
         self.fit = self.population.load_development("fit")
@@ -94,23 +107,26 @@ class Study:
         last_name = None
         for config in sorted(candidates(), key=lambda row: (row["representation"], row["algorithm"], row["k"], row["id"])):
             name, key = config["representation"], config["id"]
+            # Candidates are sorted by representation, so preprocessing is refitted only when it changes.
             if last_name != name:
-                prep, X, Y, prep_s = fit_prepared(self.fit, self.validation, self.specs[name])
+                preprocessor, fit_matrix, validation_matrix, preprocess_seconds = fit_prepared(
+                    self.fit, self.validation, self.specs[name])
                 panel = self.comparison.panel
-                distance = pd.DataFrame(pairwise_distances(pd.DataFrame(Y, index=self.validation.index).loc[panel]),
-                                        index=panel, columns=panel)
+                distance = pd.DataFrame(pairwise_distances(
+                    pd.DataFrame(validation_matrix, index=self.validation.index).loc[panel]), index=panel, columns=panel)
                 last_name = name
-            model, elapsed, warnings = fit_model(config, X)
-            label = validated_labels(model, Y, self.validation)
-            native = scores(Y, label, label.index, ("reused_validation", name), panel, distance)
+            model, elapsed, warnings = fit_model(config, fit_matrix)
+            label = validated_labels(model, validation_matrix, self.validation)
+            native = scores(validation_matrix, label, label.index, ("reused_validation", name), panel, distance)
             common = self.comparison.evaluate(label)
-            details = model_details(model, X, Y)
+            details = model_details(model, fit_matrix, validation_matrix)
             sizes = cluster_sizes(label)
             cat = category_dependence(self.validation, label)
             metrics = dict(common, native=native)
-            variance = None if prep.pca_ is None else float(prep.pca_.explained_variance_ratio_.sum())
-            record = dict(config, fit_rows=len(X), evaluation_rows=len(Y), dimensions=X.shape[1], sizes=sizes,
-                          variance_retained=variance, fit_seconds=elapsed, preprocessing_seconds=prep_s,
+            variance = None if preprocessor.pca_ is None else float(preprocessor.pca_.explained_variance_ratio_.sum())
+            record = dict(config, fit_rows=len(fit_matrix), evaluation_rows=len(validation_matrix),
+                          dimensions=fit_matrix.shape[1], sizes=sizes,
+                          variance_retained=variance, fit_seconds=elapsed, preprocessing_seconds=preprocess_seconds,
                           metrics=metrics, category_cramers_v=cat, warnings=warnings, **details)
             ledger.append(record)
             print(f"{key:<42} num={common['behaviour_reference']['silhouette']} native={native['silhouette']}", flush=True)
@@ -135,15 +151,17 @@ class Study:
         projection = {}
         for name, spec in (("benchmark_primary", representations()[1]["primary"]),
                            ("completion_mixed", completion_references()["mixed_reference"])):
-            prep = BookingPreprocessor(spec).fit(self.fit)
-            pca = PCA(n_components=2, svd_solver="full").fit(prep.transform(self.fit))
-            fields = pd.Series([entry["conceptual_feature"] for entry in prep.manifest()["output_columns"]])
+            preprocessor = BookingPreprocessor(spec).fit(self.fit)
+            pca = PCA(n_components=2, svd_solver="full").fit(preprocessor.transform(self.fit))
+            fields = pd.Series([entry["conceptual_feature"] for entry in preprocessor.manifest()["output_columns"]])
             squared = pd.DataFrame(pca.components_.T ** 2, columns=["pc1", "pc2"]).groupby(fields).sum()
             projection[name] = {"fitting_rows": len(self.fit), "variance": pca.explained_variance_ratio_.tolist(),
                                 "squared_loading_share_by_field": squared.to_dict(orient="index")}
         write_json(OUTPUT / "projection_loadings.json", projection)
 
     def stability(self, selected):
+        """For each selected candidate: 3 refits with other seeds and 3 refits on 80% of the
+        duplicate groups. Agreement with the original labels is measured by ARI and Jaccard."""
         archive = read_json(OUTPUT / "search.json")
         if archive["study_key"] != self.key:
             raise ValueError("Run the current development screen before stability")
@@ -153,19 +171,20 @@ class Study:
         for key in selected:
             trial = options[key]
             spec = self.specs[trial["representation"]]
-            prep, X, Y, _ = fit_prepared(self.fit, self.validation, spec)
-            model, _, _ = fit_model(trial, X)
-            label = validated_labels(model, Y, self.validation)
+            _, fit_matrix, validation_matrix, _ = fit_prepared(self.fit, self.validation, spec)
+            model, _, _ = fit_model(trial, fit_matrix)
+            label = validated_labels(model, validation_matrix, self.validation)
             rows = []
             for seed, mode in product((17, 31, 73), ("seed", "sample")):
-                if mode == "seed":
+                if mode == "seed":    # same data, different random start
                     variant = dict(trial, parameters=dict(trial["parameters"], random_state=seed))
-                    fit, val = X, Y
-                else:
+                    other_fit, other_validation = fit_matrix, validation_matrix
+                else:                 # same settings, 80% of the duplicate groups
                     variant = trial
-                    _, fit, val, _ = fit_prepared(group_subsample(self.fit, lineage, seed), self.validation, spec)
-                other, _, warnings = fit_model(variant, fit)
-                labels = validated_labels(other, val, self.validation)
+                    _, other_fit, other_validation, _ = fit_prepared(
+                        group_subsample(self.fit, lineage, seed), self.validation, spec)
+                other, _, warnings = fit_model(variant, other_fit)
+                labels = validated_labels(other, other_validation, self.validation)
                 matches = cluster_alignment(label, labels)
                 rows.append(dict(seed=seed, kind=mode, ari=float(adjusted_rand_score(label, labels)),
                                  min_jaccard=min(c["jaccard"] for c in matches), matches=matches, warnings=warnings))

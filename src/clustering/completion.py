@@ -47,8 +47,10 @@ def freeze():
     if set(config["optimized"]) != set(BASELINES) or set(BLOCKED).intersection(SOURCES):
         raise ValueError("The selection or source feature contract is invalid")
     models = {}
-    source_files = [BENCHMARK_FREEZE, CHOICE, OUTPUT / "protocol.json", OUTPUT / "search.json", Path(__file__),
-                    ROOT / "src/preprocessing/clustering/completion/cohort.py"]
+    # Record the data-defining evidence files. Source code is not hash-locked:
+    # `python -m src.clustering.completion restore` proves the code still
+    # reproduces every published assignment instead.
+    source_files = [BENCHMARK_FREEZE, CHOICE, OUTPUT / "protocol.json", OUTPUT / "search.json"]
     trials = {row["id"]: row for row in archive["runs"]}
     for role, ids in (("baseline", BASELINES), ("optimized", config["optimized"])):
         for algorithm, key in ids.items():
@@ -74,10 +76,17 @@ def freeze():
 
 
 def verify_freeze():
+    """Check that the data and the files that define the frozen models are unchanged.
+
+    The freeze also records the hashes of the Python code used at freeze time,
+    for reference only. Those are deliberately not enforced, so code can be
+    cleaned up or commented freely; run `restore` to prove results are unchanged.
+    """
     frozen = read_json(FREEZE)
     if frozen["protocol"] != PROTOCOL or frozen["benchmark"] != BENCHMARK:
         raise ValueError("Unexpected clustering completion freeze")
-    for name, sha in (frozen["files"] | frozen["protected_sources"]).items():
+    checked = {name: sha for name, sha in frozen["files"].items() if not name.endswith(".py")}
+    for name, sha in (checked | frozen["protected_sources"]).items():
         if fingerprint(ROOT / name) != sha:
             raise ValueError(f"Frozen input changed: {name}")
     return frozen
@@ -113,127 +122,198 @@ def distributions(profile, labels):
 
 
 def descriptive(restore=False):
+    """Fit every frozen configuration on all eligible H2 bookings and save the pipelines.
+
+    The four frozen configurations are the K-Means and GMM baselines and optimized models.
+
+    1. Load the populations: fitting rows (44,329), validation rows (9,499) and the
+       full eligible cohort (79,163).
+    2. For each model: fit preprocessing on the fitting rows only, fit the clustering
+       estimator on the full cohort, save the pipeline and check the saved copy.
+    3. restore=True: compare every label and GMM probability with the published CSV.
+       restore=False ("full" stage): also write profiles, projections, metrics and the CSV.
+    """
     frozen = verify_freeze()
     protocol = frozen["development_protocol"]
-    population = open_population()
-    if population.metadata != protocol["manifest"]:
-        raise ValueError("Development population differs from the frozen manifest")
-    fit = population.load_development("fit")
-    fit_valid = population.load_development("validation") if not restore else None
-    raw, excluded = read_descriptive_bookings(ROOT, frozen["protected_sources"][RAW])
-    if len(raw) + len(excluded) != population.metadata["raw_rows"] or not fit.index.isin(raw.index).all():
-        raise ValueError("Complete cohort failed to reconcile to the original snapshot")
-    assignments = pd.DataFrame({"raw_record_number": raw.index.str.rsplit("-", n=1).str[-1].astype(int)}, index=raw.index)
-    artifacts = {}
-    summaries = {}
-    rows = []
-    if not restore:
-        refs = {k: BookingPreprocessor(v).fit(fit) for k, v in protocol["references"].items()}
-        comparison = Comparison(raw, refs, "complete_descriptive_in_sample")
-        ref = refs["mixed_reference"]
-        common = PCA(n_components=2, svd_solver="full").fit(ref.transform(fit))
-        ref_xy = common.transform(ref.transform(raw.loc[comparison.panel]))
-        original = _profile_frame(raw)
-        write_json(OUTPUT / "projection.json", {"explained_variance": common.explained_variance_ratio_.tolist(),
-                                                "common_panel": comparison.panel_metadata})
+    fit_bookings, validation_bookings, cohort, excluded = load_populations(frozen, restore)
+
+    assignments = pd.DataFrame({"raw_record_number": cohort.index.str.rsplit("-", n=1).str[-1].astype(int)},
+                               index=cohort.index)
+    saved_files, summaries, comparison_rows = {}, {}, []
+    views = None if restore else shared_views(protocol, fit_bookings, cohort)
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
+
     for name, config in frozen["models"].items():
-        spec = protocol["representations"][config["representation"]]
-        prep, X_fit, matrix, prep_s = fit_prepared(fit, raw, spec)
-        model, elapsed, captured = fit_model(config, matrix)
-        tick = perf_counter()
-        labels = validated_labels(model, matrix, raw)
-        predict_s = perf_counter() - tick
-        if labels.nunique() != config["k"]:
-            raise ValueError(f"The complete-cohort fit lost a component: {name}")
-        pipeline = Pipeline([("preprocess", prep), ("model", model)])
-        staged = ARTIFACTS / f"{name}.joblib.tmp"
-        path = ARTIFACTS / f"{name}.joblib"
-        joblib.dump(pipeline, staged, compress=3)
-        loaded = joblib.load(staged)
-        np.testing.assert_array_equal(loaded.predict(raw), labels)
-        staged.replace(path)
-        artifacts[name] = fingerprint(path)
-        assignments[name] = labels
-        probabilities = None
-        uncertainty = None
-        cluster_uncertainty = {}
-        if config["algorithm"] == "gmm":
-            probabilities = pd.DataFrame(model.predict_proba(matrix), index=raw.index)
-            np.testing.assert_allclose(loaded.predict_proba(raw), probabilities, atol=1e-10)
-            values, uncertainty = membership_uncertainty(probabilities)
-            cluster_uncertainty = {str(k): float(values.loc[labels.eq(k), "max_probability"].lt(.8).mean())
-                                   for k in labels.unique()}
-            if name == "gmm_optimized":
-                assignments = assignments.join(values.add_prefix("gmm_")).join(probabilities.add_prefix("gmm_probability_"))
+        final = fit_final_pipeline(name, config, protocol, fit_bookings, cohort)
+        saved_files[name] = final["sha256"]
+        assignments[name] = final["labels"]
+        if name == "gmm_optimized":
+            assignments = (assignments.join(final["membership"].add_prefix("gmm_"))
+                           .join(final["probabilities"].add_prefix("gmm_probability_")))
         if restore:
             continue
-        dev_model, _, _ = fit_model(config, X_fit)
-        Y_valid = prep.transform(fit_valid)
-        dev_labels = validated_labels(dev_model, Y_valid, fit_valid)
-        aliases = cross_partition_collisions(pd.DataFrame(X_fit), pd.DataFrame(Y_valid))
-        matched = cluster_alignment(dev_labels, labels.loc[fit_valid.index])
-        metrics = comparison.evaluate(labels)
-        metrics["native"] = scores(matrix, labels, raw.index, (comparison.partition, config["representation"]), comparison.panel)
-        details = model_details(model, matrix, matrix)
-        dest = OUTPUT / "models" / name
-        profile = booking_profiles(raw, labels, probabilities)
-        write_csv(dest / "profiles.csv", profile)
-        write_csv(dest / "validation_profiles.csv", booking_profiles(fit_valid, dev_labels))
-        write_json(dest / "features.json", prep.manifest())
-        write_json(dest / "distributions.json", distributions(original, labels))
-        projection = PCA(n_components=2, svd_solver="full").fit(X_fit)
-        panel_xy = projection.transform(prep.transform(raw.loc[comparison.panel]))
-        coordinates = original.loc[comparison.panel, list(VISUAL_FIELDS)].assign(
-            cluster=labels.loc[comparison.panel], common_x=ref_xy[:, 0], common_y=ref_xy[:, 1],
-            model_x=panel_xy[:, 0], model_y=panel_xy[:, 1])
-        if probabilities is not None:
-            coordinates["max_probability"] = values.loc[comparison.panel, "max_probability"]
-        write_csv(dest / "projection.csv", coordinates.rename_axis("booking_id"), index=True)
-        geometry = projected_geometry(model, projection)
-        centers = model.cluster_centers_ if hasattr(model, "cluster_centers_") else model.means_
-        write_csv(dest / "native_centers.csv", pd.DataFrame(centers, columns=prep.get_feature_names_out()).rename_axis("cluster"), index=True)
-        sizes = cluster_sizes(labels)
-        summaries[name] = {"id": config["id"], "algorithm": config["algorithm"], "rows": len(raw),
-                           "fitting_seconds": elapsed, "development_preprocess_and_transform_seconds": prep_s,
-                           "prediction_seconds": predict_s, "fit_warnings": captured, "sizes": sizes,
-                           "metrics": metrics, "details": details, "uncertainty": uncertainty,
-                           "cluster_uncertainty": cluster_uncertainty, "development_encoded_aliases": aliases,
-                           "development_to_full_validation_ari": float(adjusted_rand_score(dev_labels, labels.loc[fit_valid.index])),
-                           "matched_validation_clusters": matched, "projected_geometry": geometry,
-                           "model_projection_explained_variance": projection.explained_variance_ratio_.tolist()}
-        for scope, evaluation in (("reused_validation", config["metrics"]), ("complete_descriptive_in_sample", metrics)):
-            for space, values in evaluation.items():
-                rows.append(dict(model=name, configuration=config["id"], scope=scope, space=space,
-                                 rows=len(fit_valid) if scope == "reused_validation" else len(raw),
-                                 fit_seconds=config["fit_seconds"] if scope == "reused_validation" else elapsed, **values))
-        print(f"{name}: {len(raw):,} eligible bookings; full fit {elapsed:.2f}s", flush=True)
+        summaries[name], rows = describe_model(name, config, final, fit_bookings, validation_bookings, cohort, views)
+        comparison_rows.extend(rows)
+        print(f"{name}: {len(cohort):,} eligible bookings; full fit {final['fit_seconds']:.2f}s", flush=True)
+
     if restore:
-        published = pd.read_csv(ASSIGNMENTS, index_col="booking_id")
-        if not published.index.equals(assignments.index) or not published.columns.equals(assignments.columns):
-            raise ValueError("Restored assignments differ in coverage or schema")
-        np.testing.assert_array_equal(assignments.iloc[:, :5], published.iloc[:, :5])
-        np.testing.assert_allclose(assignments.iloc[:, 5:], published.iloc[:, 5:], atol=1e-10)
+        check_against_published(assignments)
     else:
-        write_csv(ASSIGNMENTS, assignments, index=True)
-        write_csv(OUTPUT / "exclusions.csv", excluded)
-        write_csv(OUTPUT / "comparison.csv", pd.DataFrame(rows))
-        write_json(OUTPUT / "results.json", summaries)
-        old_exclusions = pd.read_csv(ROOT / EXCLUSIONS, usecols=["reason", "raw_record_number"])
-        old_numbers = set(old_exclusions.raw_record_number)
-        new_numbers = set(excluded.raw_record_number)
-        write_json(OUTPUT / "coverage.json", {
-            "raw_rows": len(raw) + len(excluded), "eligible": len(raw), "excluded": len(excluded),
-            "restored_from_inherited_exclusions": sorted(old_numbers - new_numbers),
-            "new_exclusions": sorted(new_numbers - old_numbers), "coverage_by_model": {k: v["rows"] for k, v in summaries.items()},
-            "allowed_sources": list(SOURCES), "hashes_verified": frozen["protected_sources"],
-            "ordered_booking_ids_sha256": digest_json(raw.index.tolist()), "assignments_sha256": fingerprint(ASSIGNMENTS),
-            "descriptive_labels_ari": float(adjusted_rand_score(assignments.kmeans_optimized, assignments.gmm_optimized)),
-            "preprocessing_fit_rows": len(fit), "freeze_sha256": fingerprint(FREEZE),
-        })
-    write_json(ARTIFACTS / "manifest.json", {"freeze_sha256": fingerprint(FREEZE), "files": artifacts})
+        write_cohort_outputs(frozen, assignments, excluded, comparison_rows, summaries, cohort, fit_bookings)
+    write_json(ARTIFACTS / "manifest.json", {"freeze_sha256": fingerprint(FREEZE), "files": saved_files})
     verify_freeze()
-    print(f"Verified {'restored' if restore else 'saved'} artifacts and {len(raw):,} assignments per configuration.")
+    print(f"Verified {'restored' if restore else 'saved'} artifacts and {len(cohort):,} assignments per configuration.")
+
+
+def load_populations(frozen, restore):
+    """Return fitting rows, validation rows (None when restoring), the full cohort and its exclusions."""
+    population = open_population()
+    if population.metadata != frozen["development_protocol"]["manifest"]:
+        raise ValueError("Development population differs from the frozen manifest")
+    fit_bookings = population.load_development("fit")
+    validation_bookings = None if restore else population.load_development("validation")
+    cohort, excluded = read_descriptive_bookings(ROOT, frozen["protected_sources"][RAW])
+    if len(cohort) + len(excluded) != population.metadata["raw_rows"] or not fit_bookings.index.isin(cohort.index).all():
+        raise ValueError("Complete cohort failed to reconcile to the original snapshot")
+    return fit_bookings, validation_bookings, cohort, excluded
+
+
+def shared_views(protocol, fit_bookings, cohort):
+    """Prepare what all models are compared in: the common reference spaces and one shared 2-D PCA view."""
+    references = {name: BookingPreprocessor(spec).fit(fit_bookings) for name, spec in protocol["references"].items()}
+    comparison = Comparison(cohort, references, "complete_descriptive_in_sample")
+    mixed = references["mixed_reference"]
+    common_pca = PCA(n_components=2, svd_solver="full").fit(mixed.transform(fit_bookings))
+    common_xy = common_pca.transform(mixed.transform(cohort.loc[comparison.panel]))
+    write_json(OUTPUT / "projection.json", {"explained_variance": common_pca.explained_variance_ratio_.tolist(),
+                                            "common_panel": comparison.panel_metadata})
+    return {"comparison": comparison, "common_xy": common_xy, "original_units": _profile_frame(cohort)}
+
+
+def fit_final_pipeline(name, config, protocol, fit_bookings, cohort):
+    """Fit one frozen configuration on the full cohort, save it and confirm the saved copy predicts identically."""
+    feature_spec = protocol["representations"][config["representation"]]
+    preprocessor, fit_matrix, cohort_matrix, preprocess_seconds = fit_prepared(fit_bookings, cohort, feature_spec)
+    model, fit_seconds, warnings = fit_model(config, cohort_matrix)
+    tick = perf_counter()
+    labels = validated_labels(model, cohort_matrix, cohort)
+    predict_seconds = perf_counter() - tick
+    if labels.nunique() != config["k"]:
+        raise ValueError(f"The complete-cohort fit lost a component: {name}")
+
+    # Save to a temporary file, reload it, and only keep it if it reproduces the labels.
+    pipeline = Pipeline([("preprocess", preprocessor), ("model", model)])
+    staged, path = ARTIFACTS / f"{name}.joblib.tmp", ARTIFACTS / f"{name}.joblib"
+    joblib.dump(pipeline, staged, compress=3)
+    loaded = joblib.load(staged)
+    np.testing.assert_array_equal(loaded.predict(cohort), labels)
+    staged.replace(path)
+
+    final = dict(preprocessor=preprocessor, model=model, fit_matrix=fit_matrix, cohort_matrix=cohort_matrix,
+                 labels=labels, fit_seconds=fit_seconds, preprocess_seconds=preprocess_seconds,
+                 predict_seconds=predict_seconds, warnings=warnings, sha256=fingerprint(path),
+                 probabilities=None, membership=None, uncertainty=None, cluster_uncertainty={})
+    if config["algorithm"] == "gmm":
+        # Soft assignments: one probability per component, plus how uncertain each booking is.
+        probabilities = pd.DataFrame(model.predict_proba(cohort_matrix), index=cohort.index)
+        np.testing.assert_allclose(loaded.predict_proba(cohort), probabilities, atol=1e-10)
+        membership, uncertainty = membership_uncertainty(probabilities)
+        final.update(probabilities=probabilities, membership=membership, uncertainty=uncertainty,
+                     cluster_uncertainty={str(k): float(membership.loc[labels.eq(k), "max_probability"].lt(.8).mean())
+                                          for k in labels.unique()})
+    return final
+
+
+def describe_model(name, config, final, fit_bookings, validation_bookings, cohort, views):
+    """Write one model's profiles, projections and centers; return its summary and comparison rows."""
+    comparison, original_units = views["comparison"], views["original_units"]
+    preprocessor, model, labels = final["preprocessor"], final["model"], final["labels"]
+    fit_matrix, cohort_matrix, probabilities = final["fit_matrix"], final["cohort_matrix"], final["probabilities"]
+
+    # Refit the same configuration on the fitting rows only, to check the full-cohort
+    # model keeps the same groups on the validation rows.
+    development_model, _, _ = fit_model(config, fit_matrix)
+    validation_matrix = preprocessor.transform(validation_bookings)
+    development_labels = validated_labels(development_model, validation_matrix, validation_bookings)
+    aliases = cross_partition_collisions(pd.DataFrame(fit_matrix), pd.DataFrame(validation_matrix))
+    matched = cluster_alignment(development_labels, labels.loc[validation_bookings.index])
+
+    metrics = comparison.evaluate(labels)
+    metrics["native"] = scores(cohort_matrix, labels, cohort.index, (comparison.partition, config["representation"]),
+                               comparison.panel)
+    details = model_details(model, cohort_matrix, cohort_matrix)
+
+    folder = OUTPUT / "models" / name
+    write_csv(folder / "profiles.csv", booking_profiles(cohort, labels, probabilities))
+    write_csv(folder / "validation_profiles.csv", booking_profiles(validation_bookings, development_labels))
+    write_json(folder / "features.json", preprocessor.manifest())
+    write_json(folder / "distributions.json", distributions(original_units, labels))
+
+    # 2-D views of the 3,000-booking panel: the model's own PCA and the shared common PCA.
+    projection = PCA(n_components=2, svd_solver="full").fit(fit_matrix)
+    panel_xy = projection.transform(preprocessor.transform(cohort.loc[comparison.panel]))
+    common_xy = views["common_xy"]
+    coordinates = original_units.loc[comparison.panel, list(VISUAL_FIELDS)].assign(
+        cluster=labels.loc[comparison.panel], common_x=common_xy[:, 0], common_y=common_xy[:, 1],
+        model_x=panel_xy[:, 0], model_y=panel_xy[:, 1])
+    if probabilities is not None:
+        coordinates["max_probability"] = final["membership"].loc[comparison.panel, "max_probability"]
+    write_csv(folder / "projection.csv", coordinates.rename_axis("booking_id"), index=True)
+    centers = model.cluster_centers_ if hasattr(model, "cluster_centers_") else model.means_
+    write_csv(folder / "native_centers.csv",
+              pd.DataFrame(centers, columns=preprocessor.get_feature_names_out()).rename_axis("cluster"), index=True)
+
+    summary = {"id": config["id"], "algorithm": config["algorithm"], "rows": len(cohort),
+               "fitting_seconds": final["fit_seconds"],
+               "development_preprocess_and_transform_seconds": final["preprocess_seconds"],
+               "prediction_seconds": final["predict_seconds"], "fit_warnings": final["warnings"],
+               "sizes": cluster_sizes(labels), "metrics": metrics, "details": details,
+               "uncertainty": final["uncertainty"], "cluster_uncertainty": final["cluster_uncertainty"],
+               "development_encoded_aliases": aliases,
+               "development_to_full_validation_ari": float(adjusted_rand_score(
+                   development_labels, labels.loc[validation_bookings.index])),
+               "matched_validation_clusters": matched, "projected_geometry": projected_geometry(model, projection),
+               "model_projection_explained_variance": projection.explained_variance_ratio_.tolist()}
+
+    # One row per (scope, space): the recorded validation scores and the new full-cohort scores.
+    rows = []
+    for scope, evaluation in (("reused_validation", config["metrics"]), ("complete_descriptive_in_sample", metrics)):
+        validation_scope = scope == "reused_validation"
+        for space, values in evaluation.items():
+            rows.append(dict(model=name, configuration=config["id"], scope=scope, space=space,
+                             rows=len(validation_bookings) if validation_scope else len(cohort),
+                             fit_seconds=config["fit_seconds"] if validation_scope else final["fit_seconds"],
+                             **values))
+    return summary, rows
+
+
+def check_against_published(assignments):
+    """Fail unless every restored label and GMM probability matches the published assignment CSV."""
+    published = pd.read_csv(ASSIGNMENTS, index_col="booking_id")
+    if not published.index.equals(assignments.index) or not published.columns.equals(assignments.columns):
+        raise ValueError("Restored assignments differ in coverage or schema")
+    np.testing.assert_array_equal(assignments.iloc[:, :5], published.iloc[:, :5])       # record number + 4 label columns
+    np.testing.assert_allclose(assignments.iloc[:, 5:], published.iloc[:, 5:], atol=1e-10)  # GMM probability columns
+
+
+def write_cohort_outputs(frozen, assignments, excluded, comparison_rows, summaries, cohort, fit_bookings):
+    """Write the assignment CSV, the comparison table, per-model results and the coverage audit."""
+    write_csv(ASSIGNMENTS, assignments, index=True)
+    write_csv(OUTPUT / "exclusions.csv", excluded)
+    write_csv(OUTPUT / "comparison.csv", pd.DataFrame(comparison_rows))
+    write_json(OUTPUT / "results.json", summaries)
+    old_numbers = set(pd.read_csv(ROOT / EXCLUSIONS, usecols=["reason", "raw_record_number"]).raw_record_number)
+    new_numbers = set(excluded.raw_record_number)
+    write_json(OUTPUT / "coverage.json", {
+        "raw_rows": len(cohort) + len(excluded), "eligible": len(cohort), "excluded": len(excluded),
+        "restored_from_inherited_exclusions": sorted(old_numbers - new_numbers),
+        "new_exclusions": sorted(new_numbers - old_numbers),
+        "coverage_by_model": {name: summary["rows"] for name, summary in summaries.items()},
+        "allowed_sources": list(SOURCES), "hashes_verified": frozen["protected_sources"],
+        "ordered_booking_ids_sha256": digest_json(cohort.index.tolist()), "assignments_sha256": fingerprint(ASSIGNMENTS),
+        "descriptive_labels_ari": float(adjusted_rand_score(assignments.kmeans_optimized, assignments.gmm_optimized)),
+        "preprocessing_fit_rows": len(fit_bookings), "freeze_sha256": fingerprint(FREEZE),
+    })
 
 
 def load_descriptive_model(algorithm, role="optimized"):

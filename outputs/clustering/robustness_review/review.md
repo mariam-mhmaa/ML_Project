@@ -62,4 +62,4 @@ The report should distinguish historical test evidence, reused development valid
 
 ## Evidence and reproduction
 
-Run `python -m src.clustering.robustness_review` once to create the isolated evidence, then `python -m src.clustering.robustness_review_summary` to render this review. Existing review evidence is not overwritten by the experiment. Detailed metrics, conditional overlap scores, seed agreement, original-unit profiles, temporal memberships, training-only feature lineage and the protected-file verification are stored beside this file. Current published models and report files remain unchanged.
+Run `python -m src.clustering.research.robustness_review` once to create the isolated evidence, then `python -m src.clustering.research.robustness_review_summary` to render this review. Existing review evidence is not overwritten by the experiment. Detailed metrics, conditional overlap scores, seed agreement, original-unit profiles, temporal memberships, training-only feature lineage and the protected-file verification are stored beside this file. Current published models and report files remain unchanged.

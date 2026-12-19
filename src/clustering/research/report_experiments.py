@@ -86,7 +86,7 @@ def run():
         "sample_booking_ids": sample.index.tolist(), "sample_ordered_ids_sha256": digest_json(sample.index.tolist()),
         "validation_rows": len(validation), "validation_panel": comparison.panel_metadata,
         "preprocessing_fit_rows": len(fitting), "native_threads": 1,
-        "source_sha256": fingerprint(ROOT / "src/clustering/report_experiments.py"),
+        "source_sha256": fingerprint(ROOT / "src/clustering/research/report_experiments.py"),
         "fixed_main_configurations": True, "hierarchical_validation_assignments_reproduced": True,
         "interpretation": "Shared estimator-fitting budget. Features, cluster counts and prediction rules retain their selected settings.",
     })

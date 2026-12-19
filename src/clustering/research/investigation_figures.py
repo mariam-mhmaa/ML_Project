@@ -13,8 +13,8 @@ import numpy as np
 import pandas as pd
 
 from src.clustering.common import read_json, write_json
-from src.clustering.focused_investigation import OUTPUT
-from src.clustering.investigation_review import APPROVED_KMEANS, APPROVED_GMM, PROPOSED_GMM
+from src.clustering.research.focused_investigation import OUTPUT
+from src.clustering.research.investigation_review import APPROVED_KMEANS, APPROVED_GMM, PROPOSED_GMM
 from src.clustering.visualizations import COLORS, SIZING, table
 
 

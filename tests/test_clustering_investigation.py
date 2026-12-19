@@ -11,11 +11,11 @@ import numpy as np
 import pandas as pd
 
 from src.clustering.common import Comparison, fit_model, scores
-from src.clustering.focused_investigation import Investigation, OUTPUT, trial_configuration
-from src.clustering.investigation_navigation import add_supplementary_navigation
-from src.clustering.investigation_review import controlled_comparisons
-from src.clustering import investigation_outcomes
-from src.clustering import focused_investigation
+from src.clustering.research.focused_investigation import Investigation, OUTPUT, trial_configuration
+from src.clustering.research.investigation_navigation import add_supplementary_navigation
+from src.clustering.research.investigation_review import controlled_comparisons
+from src.clustering.research import investigation_outcomes
+from src.clustering.research import focused_investigation
 from src.preprocessing.clustering.transformers import BookingPreprocessor
 from test_clustering_preprocessing import bookings
 

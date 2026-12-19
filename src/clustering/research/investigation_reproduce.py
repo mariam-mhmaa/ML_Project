@@ -7,7 +7,7 @@ from copy import deepcopy
 
 from threadpoolctl import threadpool_limits
 
-from src.clustering.focused_investigation import Investigation, trial_configuration
+from src.clustering.research.focused_investigation import Investigation, trial_configuration
 
 
 SHORTLIST = [

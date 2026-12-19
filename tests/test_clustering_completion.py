@@ -61,5 +61,27 @@ class CompletionContractTests(unittest.TestCase):
                 self.assertNotEqual(reference["features"], native["features"])
 
 
+class FreezeCheckTests(unittest.TestCase):
+    """Data and model-defining files are enforced; Python source hashes are not."""
+
+    def check_with(self, changed_suffix):
+        from src.clustering import completion
+        real = completion.fingerprint
+        fake = lambda path: "0" * 64 if str(path).replace("\\", "/").endswith(changed_suffix) else real(path)
+        with patch.object(completion, "fingerprint", fake):
+            return completion.verify_freeze()
+
+    def test_editing_source_code_is_allowed(self):
+        self.assertIn("models", self.check_with("src/clustering/common.py"))
+
+    def test_changed_data_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Frozen input changed"):
+            self.check_with("data/raw/H2.csv")
+
+    def test_changed_model_selection_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Frozen input changed"):
+            self.check_with("src/clustering/configs/completion_selection.json")
+
+
 if __name__ == "__main__":
     unittest.main()

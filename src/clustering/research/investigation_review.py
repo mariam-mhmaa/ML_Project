@@ -2,7 +2,7 @@
 import pandas as pd
 
 from src.clustering.common import read_json, write_csv, write_json
-from src.clustering.focused_investigation import OUTPUT
+from src.clustering.research.focused_investigation import OUTPUT
 
 
 APPROVED_KMEANS = "kmeans-compact-4-lloyd-10"

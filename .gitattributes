@@ -24,20 +24,20 @@
 /outputs/clustering/completion/**/*.csv text eol=lf
 
 # Report provenance uses the same bytes after a fresh checkout.
-/src/clustering/build_report.py text eol=lf
-/src/clustering/report_*.py text eol=lf
+/src/clustering/research/build_report.py text eol=lf
+/src/clustering/research/report_*.py text eol=lf
 /outputs/clustering/report/**/*.json text eol=lf
 /outputs/clustering/report/**/*.csv text eol=lf
 
 # Isolated robustness-review source and evidence retain their recorded bytes.
-/src/clustering/robustness_*.py text eol=lf
+/src/clustering/research/robustness_*.py text eol=lf
 /outputs/clustering/robustness_review/**/*.json text eol=lf
 /outputs/clustering/robustness_review/**/*.csv text eol=lf
 
 # Supplementary review provenance remains stable across Windows checkouts.
-/src/clustering/focused_investigation.py text eol=lf
-/src/clustering/investigation_*.py text eol=lf
-/src/clustering/templates/investigation.html text eol=lf
+/src/clustering/research/focused_investigation.py text eol=lf
+/src/clustering/research/investigation_*.py text eol=lf
+/src/clustering/research/templates/investigation.html text eol=lf
 /tests/test_clustering_investigation.py text eol=lf
 /tests/check_clustering_dashboard.cjs text eol=lf
 /docs/clustering/code_walkthrough.html text eol=lf

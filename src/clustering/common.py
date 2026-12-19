@@ -27,7 +27,7 @@ BASELINES = {"kmeans": "kmeans-mixed-4-lloyd-10", "gmm": "gmm-numeric-4-diag-0.0
 
 
 def write_result(path, writer):
-    """Publish only complete output files, including when a run is interrupted."""
+    """Write to a temporary file first and rename it, so a crash never leaves a half-written output."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(mode="w", suffix=".tmp", dir=path.parent, encoding="utf-8", newline="",
                             delete=False) as stage:
@@ -50,6 +50,7 @@ def write_csv(path, data, index=False):
 
 
 def representations():
+    """Return the named feature representations (feature lists, transforms and weights) used in the search."""
     phase1 = json.loads(CONFIG.read_text(encoding="utf-8"))
     options = variants(phase1["baseline"])
     references = {"primary": phase1["reference"], "no_history": no_history_reference(phase1["reference"])}
@@ -70,6 +71,7 @@ def representations():
 
 
 def configuration(algorithm, space, k, covariance="diag", reg=.01, starts=None, solver="lloyd", init=None):
+    """Build one trial: a readable ID (e.g. kmeans-compact-4-lloyd-10) plus the sklearn parameters."""
     if algorithm == "kmeans":
         starts = 10 if starts is None else starts
         init = init or "k-means++"
@@ -90,6 +92,7 @@ def configuration(algorithm, space, k, covariance="diag", reg=.01, starts=None, 
 
 
 def open_population():
+    """Open the saved fit/validation/test membership (built by population.py), or rebuild it."""
     original = POPULATION.parent / "h2-987be5f609f33094"
     try:
         return Population.open(ROOT, original)
@@ -98,13 +101,18 @@ def open_population():
 
 
 def scores(values, labels, ids, space, panel_ids, cached=None):
+    """Silhouette (on the 3,000-booking panel), Davies-Bouldin and Calinski-Harabasz (on all rows)."""
     X = pd.DataFrame(values, index=ids)
     metrics, _ = internal_metrics(X, labels, panel_ids, population=space[0], space=space[1], panel_distances=cached)
     return {metric["metric"]: metric["value"] for metric in metrics}
 
 
 class Comparison:
-    """One ordered scoring population and fixed train-fitted reference geometries."""
+    """Score any set of labels in the same shared reference spaces, so different models are comparable.
+
+    The reference preprocessors are fitted on fitting rows only. Each model is also scored in its own
+    (native) space elsewhere, but only these shared spaces allow comparing different feature sets.
+    """
 
     def __init__(self, raw, references, partition):
         self.raw = raw
@@ -124,6 +132,7 @@ class Comparison:
 
 
 def fit_model(config, matrix):
+    """Fit K-Means or GMM with the trial parameters; return the model, fit seconds and any warnings."""
     model = ESTIMATORS[config["algorithm"]](**config["parameters"])
     begin = perf_counter()
     with warnings.catch_warnings(record=True) as captured:
@@ -133,6 +142,7 @@ def fit_model(config, matrix):
 
 
 def model_details(model, fit, evaluation):
+    """Inertia for K-Means; BIC/AIC, log-likelihood and membership uncertainty for GMM."""
     details = {"iterations": int(model.n_iter_)}
     if hasattr(model, "inertia_"):
         return dict(details, inertia=float(model.inertia_), converged=bool(model.n_iter_ < model.max_iter))
@@ -146,6 +156,7 @@ def model_details(model, fit, evaluation):
 
 
 def assign(pipeline, bookings):
+    """Inference: predict clusters (and GMM probabilities) for new bookings with a saved pipeline."""
     labels = pipeline.predict(bookings)
     results = pd.DataFrame({"cluster": labels}, index=bookings.index)
     if hasattr(pipeline, "predict_proba"):
@@ -167,6 +178,7 @@ def align_labels(assignments, ids):
 
 
 def group_subsample(fit, lineage, seed, fraction=.8):
+    """Keep a random 80% of the duplicate groups (whole groups), for the stability check."""
     groups = lineage.loc[fit.index, "group_id"]
     keys = groups.unique()
     chosen = np.random.default_rng(seed).choice(keys, size=round(len(keys) * fraction), replace=False)
@@ -190,7 +202,7 @@ def cluster_alignment(anchor, other):
 
 
 def cross_partition_collisions(fit, validation):
-    """Count exact native-space matches across partitions with exact equality after hashing."""
+    """Count validation rows whose model inputs exactly equal some fitting row (reduced-feature aliases)."""
     left = fit.drop_duplicates()
     matches = validation.merge(left, how="inner", on=list(fit.columns))
     return int(len(matches))
