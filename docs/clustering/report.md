@@ -1,5 +1,9 @@
 # City Hotel clustering report
 
+The illustrated section for insertion into the team report is available as [editable Word](Member_4_Report.docx) and [matching PDF](Member_4_Report.pdf). It contains 18 report figures, a separate leakage audit, the three-algorithm comparison and an additional same-5,000-booking estimator-fitting-budget experiment. This Markdown file remains the technical implementation reference.
+
+The report supplement is isolated in `outputs/clustering/report/`. Reproduce it with `python -m src.clustering.research.report_experiments` and `python -m src.clustering.research.report_figures`. The edited Word document is the current publication source; export that document to refresh the PDF. The original draft builder requires `python-docx` and `Pillow` and accepts `python -m src.clustering.research.build_report --output path/to/new-draft.docx`; it refuses to overwrite existing documents. Regenerating a draft does not reproduce later manual editorial changes. The experiment keeps the selected main configurations and preprocessing fitting scope fixed.
+
 The submission configuration fits **K-Means with four booking-behaviour groups** and **a two-component Gaussian mixture of booking timing and stay length**. Each final model and baseline assigns every one of the **79,163 eligible H2 bookings**. The course calls for full-data K-Means where practical. The complete GMM fit is a separately justified descriptive choice. [Offline cluster explorer](../../outputs/clustering/completion/index.html) · [Assignment CSV](../../outputs/clustering/completion/assignments.csv) · [Course requirements](#course-requirements)
 
 ## Population and evaluation verdict
@@ -126,12 +130,13 @@ The supplied project description is the authority for course items. Sections 9 a
 | `src/clustering/completion_dashboard.py` | Offline explorer and figure generation |
 | `src/clustering/common.py`, `evaluation.py`, `profiles.py`, `visualizations.py` | Shared fitting, scoring, original-unit profiles, file I/O and rendering |
 | `src/clustering/configs/` | Feature definitions, selected configurations and names |
+| `src/clustering/research/` | Supporting experiment scripts (supplementary investigation, temporal review, report figures); not needed to fit or use the final models |
 | `src/preprocessing/clustering/` | Grouped population, input contract, feature engineering and fitted transforms |
 | `outputs/clustering/completion/` | Current assignments, comparison, metrics, plots, explorer and verification |
 | `outputs/clustering/review_benchmark/` | Compact numerical evidence from the historical benchmark and the original completion freeze |
 | `artifacts/clustering/completion/` | Locally regenerated fitted pipelines, excluded from Git and the submitted ZIP |
 
-The shared Milestone 1 preprocessor and its original baseline entry point remain for existing team consumers. The archived Phase 0-2 reports and the former `final_*` runners can be retrieved from the pinned benchmark commit. The 69-trial completion ledger, its projections, profiles and selected configurations retain their recorded results. The cleanup extracted common helpers, removed superseded runners and duplicate outputs, and consolidated the report. A maintenance entry in the active freeze maps the original freeze to the current implementation fingerprints. The recorded assignment digest and historical selection protocol are retained for comparison after restoring the models.
+The shared Milestone 1 preprocessor and its original baseline entry point remain for existing team consumers. The archived Phase 0-2 reports and the former `final_*` runners can be retrieved from the pinned benchmark commit. The 69-trial completion ledger, its projections, profiles and selected configurations retain their recorded results. The cleanup extracted common helpers, removed superseded runners and duplicate outputs, and consolidated the report. A maintenance entry in the active freeze maps the original freeze to the current implementation fingerprints. The freeze enforces the data and model-defining files; the Python source fingerprints it records are for reference only, and `restore` proves the current code reproduces every published assignment. The recorded assignment digest and historical selection protocol are retained for comparison after restoring the models.
 
 ## Source-field audit reference
 

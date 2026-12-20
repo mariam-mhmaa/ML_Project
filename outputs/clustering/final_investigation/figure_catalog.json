@@ -1,0 +1,74 @@
+[
+  {
+    "file": "kmeans_counts",
+    "title": "K-Means: detail increases, common separation does not",
+    "caption": "Fit: 44,329 bookings · Reused validation: 9,499 · Silhouette: identical 3,000-booking panel\nLloyd · K-Means++ · 10 starts · seed 42. Dashed line marks the approved four groups.",
+    "category": "K-Means"
+  },
+  {
+    "file": "kmeans_initialization",
+    "title": "K-Means: initialization and restart budget",
+    "caption": "Fit: 44,329 bookings · Reused validation: 9,499 · Silhouette: identical 3,000-booking panel\nLloyd only. Twenty starts add little to the approved four-group solution; one start can find a worse local optimum.",
+    "category": "K-Means"
+  },
+  {
+    "file": "gmm_density_counts",
+    "title": "GMM: density fit and segmentation answer different questions",
+    "caption": "Fit: 44,329 bookings · Reused validation: 9,499 · Silhouette: identical 3,000-booking panel\nFixed two-input timing representation · regularization 0.005 · 3 kmeans starts. One-component Silhouette is not applicable.",
+    "category": "GMM"
+  },
+  {
+    "file": "gmm_common_counts",
+    "title": "GMM: two components remain a meaningful segmentation",
+    "caption": "Fit: 44,329 bookings · Reused validation: 9,499 · Silhouette: identical 3,000-booking panel\nRegularization 0.005 · 3 kmeans starts. Full mixed-reference results are available in the experiment table.",
+    "category": "GMM"
+  },
+  {
+    "file": "gmm_regularization",
+    "title": "GMM: regularization sensitivity in shortlisted families",
+    "caption": "Fit: 44,329 bookings · Reused validation: 9,499 · Silhouette: identical 3,000-booking panel\nAll curves use the same two timing inputs, 3 kmeans starts and seed 42. Low BIC alone does not establish useful clusters.",
+    "category": "GMM"
+  },
+  {
+    "file": "weight_sensitivity",
+    "title": "K-Means: one feature weight changes at a time",
+    "caption": "Fit: 44,329 bookings · Reused validation: 9,499 · Silhouette: identical 3,000-booking panel\nFour groups · Lloyd · K-Means++ · 10 starts. Coordinate ×√weight gives squared-distance contribution ×weight. Inertia is not compared across weights.",
+    "category": "Weights"
+  },
+  {
+    "file": "controlled_comparison",
+    "title": "Separate representation effects from estimator tuning",
+    "caption": "Fit: 44,329 bookings · Reused validation: 9,499 · Silhouette: identical 3,000-booking panel\nK-Means review alternative: 20 starts, same weights. GMM review alternative: 2 tied components, regularization 0.01, 3 starts. All scores use common references.",
+    "category": "Comparison"
+  },
+  {
+    "file": "shortlist_stability",
+    "title": "Stability: global agreement can hide a disappearing component",
+    "caption": "Validation predictions against seed-42 anchors · seeds 17, 31, 73 · 80% original-group fitting subsets\nPreprocessing is relearned on each subset. Approved-model stability is reused when exactly matching. No pass/fail thresholds are imposed.",
+    "category": "Stability"
+  },
+  {
+    "file": "candidate_profiles",
+    "title": "Candidate booking profiles in their original units",
+    "caption": "9,499 reused validation bookings · values are cluster means, except booking share\nCluster IDs are local to each model and are not aligned across rows. Colours indicate IDs within a model only.",
+    "category": "Profiles"
+  },
+  {
+    "file": "fit_runtime",
+    "title": "Recorded computation cost of the supplementary search",
+    "caption": "44,329 fitting rows · recorded runs on the same local environment · two BLAS/OpenMP threads\nEstimator-only timings exclude preprocessing/scoring. Search budgets differ; this is not a controlled speed ranking. Reused timings are excluded.",
+    "category": "Runtime"
+  },
+  {
+    "file": "cluster_cancellation",
+    "title": "Post-clustering cancellation rates in approved segments",
+    "caption": "79,163 eligible bookings · published full-cohort assignments · outcome labels joined after candidate review\nDescriptive associations only. Cancellation is never used for fitting, feature selection or hyperparameter selection.",
+    "category": "Cancellation"
+  },
+  {
+    "file": "requests_cancellation",
+    "title": "Recorded requests and cancellation: association with a timing caveat",
+    "caption": "79,163 eligible bookings · recorded reservation snapshot · post-fitting analysis\nRequests may be added later; cancellation can change the opportunity to accumulate requests. Counts 4–5 have little support. No causal effect is estimated.",
+    "category": "Cancellation"
+  }
+]

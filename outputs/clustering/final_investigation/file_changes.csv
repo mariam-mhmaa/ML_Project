@@ -1,0 +1,122 @@
+file,status,bytes,reason
+.gitattributes,modified,2614,Preserve earlier local rules; add stable LF handling for supplementary source and evidence.
+docs/clustering/code_walkthrough.html,added,29647,Student implementation walkthrough or course coverage checklist; final Word unchanged.
+docs/clustering/requirements_coverage.md,added,8191,Student implementation walkthrough or course coverage checklist; final Word unchanged.
+outputs/clustering/completion/index.html,modified,2256341,"Only add the supplementary review navigation link; preserve scripts, payload and figures."
+outputs/clustering/final_investigation/automated_tests.txt,added,12870,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/candidate_review.json,added,5741,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/controlled_comparison.csv,added,9030,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/dashboard_checks.json,added,883,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/executions.csv,added,8731,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/executions.json,added,19649,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/experiment_manifest.json,added,8864,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/figure_catalog.json,added,4596,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/figures/candidate_profiles.png,added,424665,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/candidate_profiles.svg,added,226821,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/cluster_cancellation.png,added,254414,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/cluster_cancellation.svg,added,100083,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/controlled_comparison.png,added,346033,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/controlled_comparison.svg,added,120850,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/fit_runtime.png,added,196337,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/fit_runtime.svg,added,91944,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/gmm_common_counts.png,added,437202,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/gmm_common_counts.svg,added,113232,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/gmm_density_counts.png,added,485455,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/gmm_density_counts.svg,added,147479,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/gmm_regularization.png,added,369364,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/gmm_regularization.svg,added,154259,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/kmeans_counts.png,added,421155,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/kmeans_counts.svg,added,131517,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/kmeans_initialization.png,added,249626,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/kmeans_initialization.svg,added,90471,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/requests_cancellation.png,added,208048,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/requests_cancellation.svg,added,91472,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/shortlist_stability.png,added,334850,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/shortlist_stability.svg,added,128305,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/weight_sensitivity.png,added,258049,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/figures/weight_sensitivity.svg,added,94007,New report-ready supplementary figure; approved figures retained.
+outputs/clustering/final_investigation/file_changes.csv,added,19662,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/index.html,added,219898,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/inference_example.json,added,1484,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/post_fit_descriptions/cluster_cancellation.csv,added,639,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/post_fit_descriptions/interpretation.json,added,1069,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/post_fit_descriptions/overall.csv,added,138,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/post_fit_descriptions/requests_by_outcome.csv,added,78,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/post_fit_descriptions/requests_cancellation.csv,added,319,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/preservation_audit.json,added,1724,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/protocol.json,added,21512,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/regression_checks.json,added,1881,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/review.md,added,17517,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/run_summary.json,added,1934,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/search.csv,added,30806,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/search_coverage.csv,added,17714,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/shortlist.json,added,491,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/shortlist_profiles.csv,added,3713,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/stability.csv,added,5364,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/stage_rationale.json,added,711,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/trials.json,added,223312,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/weight_partition_changes.csv,added,281,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/final_investigation/weight_profiles.csv,added,2471,"Supplementary experimental evidence, analysis, verification or file inventory."
+outputs/clustering/robustness_review/historical_test_audit.json,preserved pre-existing local work,6839,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/metrics.csv,preserved pre-existing local work,10307,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/original_reused_validation/assignments.csv,preserved pre-existing local work,294511,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/original_reused_validation/compact_preprocessing.json,preserved pre-existing local work,7008,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/original_reused_validation/gmm_optimized_diagnostics.json,preserved pre-existing local work,766,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/original_reused_validation/kmeans_optimized_diagnostics.json,preserved pre-existing local work,771,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/original_reused_validation/partition.json,preserved pre-existing local work,640,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/original_reused_validation/timing_preprocessing.json,preserved pre-existing local work,2746,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/pattern_overlap.csv,preserved pre-existing local work,4075,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/profiles.csv,preserved pre-existing local work,7614,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/protocol.json,preserved pre-existing local work,15336,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/review.md,preserved pre-existing local work,7561,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/review_checks.json,preserved pre-existing local work,316,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/seed_stability.csv,preserved pre-existing local work,1077,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/seen_unseen_patterns.png,preserved pre-existing local work,166053,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70/assignments.csv,preserved pre-existing local work,566791,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70/compact_preprocessing.json,preserved pre-existing local work,7008,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70/gmm_optimized_diagnostics.json,preserved pre-existing local work,771,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70/kmeans_optimized_diagnostics.json,preserved pre-existing local work,774,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70/mixed_preprocessing.json,preserved pre-existing local work,40939,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70/numeric_preprocessing.json,preserved pre-existing local work,6837,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70/partition.json,preserved pre-existing local work,645,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70/timing_preprocessing.json,preserved pre-existing local work,2746,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70_dates.csv,preserved pre-existing local work,2704761,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70_group_purged/assignments.csv,preserved pre-existing local work,566791,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70_group_purged/compact_preprocessing.json,preserved pre-existing local work,7008,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70_group_purged/gmm_optimized_diagnostics.json,preserved pre-existing local work,769,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70_group_purged/kmeans_optimized_diagnostics.json,preserved pre-existing local work,768,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70_group_purged/mixed_preprocessing.json,preserved pre-existing local work,40939,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70_group_purged/numeric_preprocessing.json,preserved pre-existing local work,6837,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70_group_purged/partition.json,preserved pre-existing local work,642,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_70_group_purged/timing_preprocessing.json,preserved pre-existing local work,2746,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80/assignments.csv,preserved pre-existing local work,377161,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80/compact_preprocessing.json,preserved pre-existing local work,7008,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80/gmm_optimized_diagnostics.json,preserved pre-existing local work,771,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80/kmeans_optimized_diagnostics.json,preserved pre-existing local work,774,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80/mixed_preprocessing.json,preserved pre-existing local work,40939,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80/numeric_preprocessing.json,preserved pre-existing local work,6837,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80/partition.json,preserved pre-existing local work,645,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80/timing_preprocessing.json,preserved pre-existing local work,2746,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80_dates.csv,preserved pre-existing local work,2717119,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80_group_purged/assignments.csv,preserved pre-existing local work,377161,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80_group_purged/compact_preprocessing.json,preserved pre-existing local work,7008,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80_group_purged/gmm_optimized_diagnostics.json,preserved pre-existing local work,767,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80_group_purged/kmeans_optimized_diagnostics.json,preserved pre-existing local work,771,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80_group_purged/mixed_preprocessing.json,preserved pre-existing local work,40939,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80_group_purged/numeric_preprocessing.json,preserved pre-existing local work,6837,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80_group_purged/partition.json,preserved pre-existing local work,642,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_80_group_purged/timing_preprocessing.json,preserved pre-existing local work,2746,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/temporal_quality.png,preserved pre-existing local work,366766,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+outputs/clustering/robustness_review/verification.json,preserved pre-existing local work,708,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+src/clustering/focused_investigation.py,added,19875,"Separate, readable supplementary investigation/rendering entry point or HTML template."
+src/clustering/investigation_figures.py,added,19046,"Separate, readable supplementary investigation/rendering entry point or HTML template."
+src/clustering/investigation_navigation.py,added,962,"Separate, readable supplementary investigation/rendering entry point or HTML template."
+src/clustering/investigation_outcomes.py,added,4511,"Separate, readable supplementary investigation/rendering entry point or HTML template."
+src/clustering/investigation_reproduce.py,added,1311,"Separate, readable supplementary investigation/rendering entry point or HTML template."
+src/clustering/investigation_review.py,added,5817,"Separate, readable supplementary investigation/rendering entry point or HTML template."
+src/clustering/investigation_walkthrough.py,added,25265,"Separate, readable supplementary investigation/rendering entry point or HTML template."
+src/clustering/robustness_review.py,preserved pre-existing local work,14118,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+src/clustering/robustness_review_summary.py,preserved pre-existing local work,10991,Pre-existing uncommitted temporal review; preserved byte-for-byte.
+src/clustering/templates/investigation.html,added,20004,"Separate, readable supplementary investigation/rendering entry point or HTML template."
+tests/check_clustering_dashboard.cjs,added,4845,Scientific contract or actual-script dashboard control test.
+tests/test_clustering_investigation.py,added,7712,Scientific contract or actual-script dashboard control test.

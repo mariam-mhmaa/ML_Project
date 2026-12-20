@@ -1,0 +1,147 @@
+{
+  "stage": "Outcome-blind model-selection review; awaiting user decision",
+  "approved_models_replaced": false,
+  "supervised_outcomes_consulted": false,
+  "kmeans": {
+    "approved": "kmeans-compact-4-lloyd-10",
+    "recommendation": "Retain the four-group model and ten starts",
+    "reasoning": [
+      "Two groups have higher common Silhouette but collapse party and service distinctions and are less stable under fitting-group subsampling.",
+      "Four groups retain a large-party segment, a request-bearing segment, a zero-request segment and a short-lead segment.",
+      "Twenty starts improve behaviour Silhouette by only about 0.00021; the four-group profiles are nearly identical. Keeping ten is defensible after systematic optimization.",
+      "A request weight of 1 improves behaviour Silhouette modestly (about 0.0044). It remains a credible optional alternative, not a demonstrated universal optimum.",
+      "The agreed request weight of 0.65 can be retained for continuity. Its superiority over weight 1 is not established by these results."
+    ],
+    "optional_weight_candidate": "kmeans-compact-4-lloyd-20-TotalOfSpecialRequests-1"
+  },
+  "gmm": {
+    "approved": "gmm-timing-2-diag-0.005-3",
+    "proposed": "gmm-timing-2-tied-0.01-3",
+    "recommendation": "Recommend reviewing the two-component tied-covariance model at regularization 0.01",
+    "reasoning": [
+      "Both common Silhouettes and common Davies–Bouldin indices improve, with two intelligible lead-time regimes.",
+      "The smallest component contains 14.2% of validation bookings, versus 20.0% for approved diagonal covariance; its mean lead time is 4.3 versus 7.6 days.",
+      "Seed ARI is 1.0; the weakest fitting-subset ARI is 0.9863. These support repeatability without defining a pass/fail threshold.",
+      "Behaviour Calinski–Harabasz, BIC and validation log-likelihood favor the approved diagonal model over this tied candidate. The recommendation prioritizes interpretable segmentation, not density fit alone.",
+      "The best-BIC eight-component model mostly isolates integer stay lengths and zero-lead bookings. Its common Silhouettes are near zero/negative and some matched components have zero Jaccard under perturbation, despite high overall ARI.",
+      "Regularization 0.01 has only a small advantage over 0.005 within tied covariance. Reused validation cannot establish a uniquely optimal setting."
+    ]
+  },
+  "evidence_limits": [
+    "All supplementary selection scores reuse the existing validation set. They are not fresh independent test performance.",
+    "Original fifteen-feature grouping prevents identical original input signatures crossing development partitions; it does not prevent different bookings sharing a reduced-feature vector.",
+    "Repeated reduced vectors are not themselves proof of leaked booking IDs. Recorded input timing remains unresolved; requests may be added later.",
+    "No temporal study of the new tied-covariance candidate was conducted. Existing temporal evidence applies to the approved models only.",
+    "Full-cohort assignments and post-fitting outcome summaries are descriptive, not generalization estimates."
+  ],
+  "stability_minima": [
+    {
+      "id": "gmm-timing-2-diag-0.005-3",
+      "kind": "sample",
+      "ari": 0.974863786,
+      "min_jaccard": 0.97268907563
+    },
+    {
+      "id": "gmm-timing-2-diag-0.005-3",
+      "kind": "seed",
+      "ari": 1.0,
+      "min_jaccard": 1.0
+    },
+    {
+      "id": "gmm-timing-2-full-0.0001-3",
+      "kind": "sample",
+      "ari": 0.965408221054,
+      "min_jaccard": 0.967136150235
+    },
+    {
+      "id": "gmm-timing-2-full-0.0001-3",
+      "kind": "seed",
+      "ari": 0.989999473395,
+      "min_jaccard": 0.990304098722
+    },
+    {
+      "id": "gmm-timing-2-tied-0.01-3",
+      "kind": "sample",
+      "ari": 0.986256228732,
+      "min_jaccard": 0.982209043736
+    },
+    {
+      "id": "gmm-timing-2-tied-0.01-3",
+      "kind": "seed",
+      "ari": 1.0,
+      "min_jaccard": 1.0
+    },
+    {
+      "id": "gmm-timing-8-diag-0.0001-3",
+      "kind": "sample",
+      "ari": 0.969267151535,
+      "min_jaccard": 0.0
+    },
+    {
+      "id": "gmm-timing-8-diag-0.0001-3",
+      "kind": "seed",
+      "ari": 0.893164478614,
+      "min_jaccard": 0.0
+    },
+    {
+      "id": "kmeans-compact-2-lloyd-10",
+      "kind": "sample",
+      "ari": 0.926454311177,
+      "min_jaccard": 0.932552504039
+    },
+    {
+      "id": "kmeans-compact-2-lloyd-10",
+      "kind": "seed",
+      "ari": 0.999097018671,
+      "min_jaccard": 0.999141630901
+    },
+    {
+      "id": "kmeans-compact-3-lloyd-1",
+      "kind": "sample",
+      "ari": 0.966782065902,
+      "min_jaccard": 0.976300578035
+    },
+    {
+      "id": "kmeans-compact-3-lloyd-1",
+      "kind": "seed",
+      "ari": 0.967629985345,
+      "min_jaccard": 0.974300399772
+    },
+    {
+      "id": "kmeans-compact-4-lloyd-10",
+      "kind": "sample",
+      "ari": 0.993339783633,
+      "min_jaccard": 0.985611510791
+    },
+    {
+      "id": "kmeans-compact-4-lloyd-10",
+      "kind": "seed",
+      "ari": 0.999565923685,
+      "min_jaccard": 0.998691099476
+    },
+    {
+      "id": "kmeans-compact-4-lloyd-20",
+      "kind": "sample",
+      "ari": 0.993479802151,
+      "min_jaccard": 0.988196721311
+    },
+    {
+      "id": "kmeans-compact-4-lloyd-20",
+      "kind": "seed",
+      "ari": 0.999565962454,
+      "min_jaccard": 0.99868938401
+    },
+    {
+      "id": "kmeans-compact-4-lloyd-20-TotalOfSpecialRequests-1",
+      "kind": "sample",
+      "ari": 0.991053876762,
+      "min_jaccard": 0.974193548387
+    },
+    {
+      "id": "kmeans-compact-4-lloyd-20-TotalOfSpecialRequests-1",
+      "kind": "seed",
+      "ari": 0.998321286778,
+      "min_jaccard": 0.992867332382
+    }
+  ]
+}

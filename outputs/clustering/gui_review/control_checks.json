@@ -1,0 +1,27 @@
+{
+  "method": "Actual integrated application JavaScript with a DOM test double and live local evidence API",
+  "real_browser": false,
+  "screenshots_captured": false,
+  "passed": 19,
+  "checks": [
+    "Original comparison is still the default clustering view",
+    "Clustering keeps the three original tabs and adds one evidence tab",
+    "Original comparison population control still switches to validation",
+    "Original K-Means/GMM gallery retains all nine figure choices",
+    "Hierarchical view retains profiles, dendrograms and four figures",
+    "Evidence opens with the final retained models",
+    "Supplementary figure gallery has all 12 figures",
+    "Original report gallery exposes all 18 existing figures",
+    "Temporal gallery exposes both preserved review figures",
+    "Behaviour-space controls display recorded metrics",
+    "Common-space selector updates controls and weights",
+    "Trial algorithm filter excludes K-Means and preserves unavailable one-component scores",
+    "Cancellation rates and support counts match the published tables",
+    "Original clustering tuning links to the evidence tab",
+    "Late evidence responses do not overwrite another page",
+    "Existing classification comparison renders its saved metrics",
+    "Existing regression tab renders its saved comparisons",
+    "Unavailable evidence has an accessible error and Retry control",
+    "Retry restores the recorded evidence"
+  ]
+}

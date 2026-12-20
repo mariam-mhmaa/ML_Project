@@ -1,0 +1,972 @@
+{
+  "baseline_git_commit": "ed3bc46ac6a6c911fdd1fdd8ef6c9c49f44ee483",
+  "freeze_sha256": "267a2abcd653eb0825fc2903ce78c2411028efeac6ec91bdd41965b1f97197b6",
+  "fit_rows": 44329,
+  "validation_rows": 9499,
+  "panel": {
+    "method": "uniform_without_replacement",
+    "seed": 42,
+    "requested": 3000,
+    "rows": 3000,
+    "parent_rows": 9499,
+    "parent_ordered_ids_sha256": "e142d419002b1233343d432d62a2b7d7b190bd320e1645628ce088d0ff3f13fe",
+    "ordered_ids_sha256": "fc76496fe403b539138987a965643db53c5e5203e176c3a45940cd1469d53fdc"
+  },
+  "representations": {
+    "mixed": {
+      "name": "mixed_initial",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "MarketSegment"
+        },
+        {
+          "name": "CustomerType"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "WeekendRatio"
+        },
+        {
+          "name": "TotalGuests",
+          "scaler": "standard"
+        },
+        {
+          "name": "HasChildren"
+        },
+        {
+          "name": "IsRepeatedGuest"
+        },
+        {
+          "name": "TotalPreviousBookings",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "HistoricalCancellationRatio"
+        },
+        {
+          "name": "Meal"
+        },
+        {
+          "name": "ReservedRoomType"
+        },
+        {
+          "name": "HasParkingRequest"
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "scaler": "standard"
+        }
+      ]
+    },
+    "history_none": {
+      "name": "history_none",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "MarketSegment"
+        },
+        {
+          "name": "CustomerType"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "WeekendRatio"
+        },
+        {
+          "name": "TotalGuests",
+          "scaler": "standard"
+        },
+        {
+          "name": "HasChildren"
+        },
+        {
+          "name": "Meal"
+        },
+        {
+          "name": "ReservedRoomType"
+        },
+        {
+          "name": "HasParkingRequest"
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "scaler": "standard"
+        }
+      ]
+    },
+    "history_bounded": {
+      "name": "history_bounded",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "MarketSegment"
+        },
+        {
+          "name": "CustomerType"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "WeekendRatio"
+        },
+        {
+          "name": "TotalGuests",
+          "scaler": "standard"
+        },
+        {
+          "name": "HasChildren"
+        },
+        {
+          "name": "IsRepeatedGuest"
+        },
+        {
+          "name": "HistoricalCancellationRatio"
+        },
+        {
+          "name": "Meal"
+        },
+        {
+          "name": "ReservedRoomType"
+        },
+        {
+          "name": "HasParkingRequest"
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalPreviousBookings",
+          "scaler": "bounded",
+          "transform": "log1p",
+          "upper_quantile": 0.99
+        }
+      ]
+    },
+    "lead_raw": {
+      "name": "lead_raw",
+      "features": [
+        {
+          "name": "MarketSegment"
+        },
+        {
+          "name": "CustomerType"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "WeekendRatio"
+        },
+        {
+          "name": "TotalGuests",
+          "scaler": "standard"
+        },
+        {
+          "name": "HasChildren"
+        },
+        {
+          "name": "IsRepeatedGuest"
+        },
+        {
+          "name": "TotalPreviousBookings",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "HistoricalCancellationRatio"
+        },
+        {
+          "name": "Meal"
+        },
+        {
+          "name": "ReservedRoomType"
+        },
+        {
+          "name": "HasParkingRequest"
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "scaler": "standard"
+        },
+        {
+          "name": "LeadTime",
+          "scaler": "standard",
+          "transform": "identity"
+        }
+      ]
+    },
+    "bounded": {
+      "name": "bounded",
+      "group_weights": {
+        "booking": 0.25,
+        "stay": 0.25,
+        "guests": 0.25,
+        "service": 0.25
+      },
+      "features": [
+        {
+          "name": "LeadTime",
+          "weight": 0.3333333333333333,
+          "transform": "log1p",
+          "scaler": "bounded",
+          "upper_quantile": 0.99
+        },
+        {
+          "name": "MarketSegment",
+          "weight": 0.3333333333333333,
+          "normalize_onehot": true,
+          "missing": "indicator",
+          "unseen": "indicator"
+        },
+        {
+          "name": "CustomerType",
+          "weight": 0.3333333333333333,
+          "normalize_onehot": true,
+          "missing": "indicator",
+          "unseen": "indicator"
+        },
+        {
+          "name": "TotalNights",
+          "weight": 0.5,
+          "transform": "log1p",
+          "scaler": "bounded",
+          "upper_quantile": 0.99
+        },
+        {
+          "name": "WeekendRatio",
+          "weight": 0.5
+        },
+        {
+          "name": "TotalGuests",
+          "weight": 0.5,
+          "transform": "identity",
+          "scaler": "bounded",
+          "upper_quantile": 0.99
+        },
+        {
+          "name": "HasChildren",
+          "weight": 0.5
+        },
+        {
+          "name": "Meal",
+          "weight": 0.25,
+          "normalize_onehot": true,
+          "missing": "indicator",
+          "unseen": "indicator"
+        },
+        {
+          "name": "ReservedRoomType",
+          "weight": 0.25,
+          "normalize_onehot": true,
+          "missing": "indicator",
+          "unseen": "indicator"
+        },
+        {
+          "name": "HasParkingRequest",
+          "weight": 0.25
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "weight": 0.25,
+          "transform": "identity",
+          "scaler": "bounded",
+          "upper_quantile": 0.99
+        }
+      ]
+    },
+    "seasonal": {
+      "name": "seasonal",
+      "group_weights": {
+        "booking": 0.25,
+        "stay": 0.25,
+        "guests": 0.25,
+        "service": 0.25
+      },
+      "features": [
+        {
+          "name": "LeadTime",
+          "weight": 0.25,
+          "transform": "log1p",
+          "scaler": "bounded",
+          "upper_quantile": 0.99
+        },
+        {
+          "name": "MarketSegment",
+          "weight": 0.25,
+          "normalize_onehot": true,
+          "missing": "indicator",
+          "unseen": "indicator"
+        },
+        {
+          "name": "CustomerType",
+          "weight": 0.25,
+          "normalize_onehot": true,
+          "missing": "indicator",
+          "unseen": "indicator"
+        },
+        {
+          "name": "TotalNights",
+          "weight": 0.5,
+          "transform": "log1p",
+          "scaler": "bounded",
+          "upper_quantile": 0.99
+        },
+        {
+          "name": "WeekendRatio",
+          "weight": 0.5
+        },
+        {
+          "name": "TotalGuests",
+          "weight": 0.5,
+          "transform": "identity",
+          "scaler": "bounded",
+          "upper_quantile": 0.99
+        },
+        {
+          "name": "HasChildren",
+          "weight": 0.5
+        },
+        {
+          "name": "Meal",
+          "weight": 0.25,
+          "normalize_onehot": true,
+          "missing": "indicator",
+          "unseen": "indicator"
+        },
+        {
+          "name": "ReservedRoomType",
+          "weight": 0.25,
+          "normalize_onehot": true,
+          "missing": "indicator",
+          "unseen": "indicator"
+        },
+        {
+          "name": "HasParkingRequest",
+          "weight": 0.25
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "weight": 0.25,
+          "transform": "identity",
+          "scaler": "bounded",
+          "upper_quantile": 0.99
+        },
+        {
+          "name": "ArrivalMonth",
+          "weight": 0.25,
+          "normalize_cycle": true
+        }
+      ]
+    },
+    "pca90": {
+      "name": "pca90",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "MarketSegment"
+        },
+        {
+          "name": "CustomerType"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "WeekendRatio"
+        },
+        {
+          "name": "TotalGuests",
+          "scaler": "standard"
+        },
+        {
+          "name": "HasChildren"
+        },
+        {
+          "name": "Meal"
+        },
+        {
+          "name": "ReservedRoomType"
+        },
+        {
+          "name": "HasParkingRequest"
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "scaler": "standard"
+        }
+      ],
+      "drop_constants": true,
+      "pca": {
+        "n_components": 0.9
+      }
+    },
+    "numeric": {
+      "name": "compact_numeric_gmm_smoke",
+      "drop_constants": true,
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "WeekendRatio"
+        },
+        {
+          "name": "TotalGuests",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "scaler": "standard"
+        }
+      ]
+    },
+    "behaviour": {
+      "name": "behaviour",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalGuests",
+          "transform": "identity",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "transform": "sqrt",
+          "scaler": "standard",
+          "weight": 0.65
+        },
+        {
+          "name": "WeekendRatio",
+          "transform": "identity",
+          "scaler": "none",
+          "weight": 0.65
+        },
+        {
+          "name": "HasChildren",
+          "weight": 0.3
+        }
+      ]
+    },
+    "compact": {
+      "name": "compact",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalGuests",
+          "transform": "identity",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "transform": "sqrt",
+          "scaler": "standard",
+          "weight": 0.65
+        },
+        {
+          "name": "WeekendRatio",
+          "transform": "identity",
+          "scaler": "none",
+          "weight": 0.65
+        }
+      ]
+    },
+    "compact_mixed": {
+      "name": "compact_mixed",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalGuests",
+          "transform": "identity",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "transform": "sqrt",
+          "scaler": "standard",
+          "weight": 0.65
+        },
+        {
+          "name": "WeekendRatio",
+          "transform": "identity",
+          "scaler": "none",
+          "weight": 0.65
+        },
+        {
+          "name": "HasChildren",
+          "weight": 0.3
+        },
+        {
+          "name": "MarketSegment",
+          "normalize_onehot": true,
+          "rare_threshold": 0.01,
+          "weight": 0.5,
+          "missing": "indicator",
+          "unseen": "rare"
+        }
+      ]
+    },
+    "bounded_numeric": {
+      "name": "bounded_numeric",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "bounded",
+          "upper_quantile": 0.995
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "bounded",
+          "upper_quantile": 0.995
+        },
+        {
+          "name": "TotalGuests",
+          "transform": "identity",
+          "scaler": "bounded",
+          "upper_quantile": 0.995,
+          "weight": 0.5
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "transform": "sqrt",
+          "scaler": "bounded",
+          "upper_quantile": 0.995,
+          "weight": 0.65
+        },
+        {
+          "name": "WeekendRatio",
+          "transform": "identity",
+          "scaler": "none",
+          "weight": 0.25
+        },
+        {
+          "name": "HasChildren",
+          "weight": 0.12
+        }
+      ]
+    },
+    "timing": {
+      "name": "timing",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "standard"
+        }
+      ]
+    },
+    "timing_party": {
+      "name": "timing_party",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalGuests",
+          "transform": "identity",
+          "scaler": "standard"
+        }
+      ]
+    },
+    "timing_requests": {
+      "name": "timing_requests",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "transform": "sqrt",
+          "scaler": "standard",
+          "weight": 0.65
+        }
+      ]
+    },
+    "timing_linear": {
+      "name": "timing_linear",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "sqrt",
+          "scaler": "standard"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "sqrt",
+          "scaler": "standard"
+        }
+      ]
+    },
+    "pca3": {
+      "name": "pca3",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "MarketSegment"
+        },
+        {
+          "name": "CustomerType"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "WeekendRatio"
+        },
+        {
+          "name": "TotalGuests",
+          "scaler": "standard"
+        },
+        {
+          "name": "HasChildren"
+        },
+        {
+          "name": "Meal"
+        },
+        {
+          "name": "ReservedRoomType"
+        },
+        {
+          "name": "HasParkingRequest"
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "scaler": "standard"
+        }
+      ],
+      "pca": {
+        "n_components": 3
+      },
+      "drop_constants": true
+    },
+    "pca5": {
+      "name": "pca5",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "MarketSegment"
+        },
+        {
+          "name": "CustomerType"
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "standard"
+        },
+        {
+          "name": "WeekendRatio"
+        },
+        {
+          "name": "TotalGuests",
+          "scaler": "standard"
+        },
+        {
+          "name": "HasChildren"
+        },
+        {
+          "name": "Meal"
+        },
+        {
+          "name": "ReservedRoomType"
+        },
+        {
+          "name": "HasParkingRequest"
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "scaler": "standard"
+        }
+      ],
+      "pca": {
+        "n_components": 5
+      },
+      "drop_constants": true
+    }
+  },
+  "references": {
+    "behaviour_reference": {
+      "name": "behaviour_reference",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "bounded",
+          "weight": 0.25
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "bounded",
+          "weight": 0.2
+        },
+        {
+          "name": "WeekendRatio",
+          "weight": 0.1
+        },
+        {
+          "name": "TotalGuests",
+          "transform": "identity",
+          "scaler": "bounded",
+          "weight": 0.15
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "transform": "identity",
+          "scaler": "bounded",
+          "weight": 0.15
+        },
+        {
+          "name": "HasChildren",
+          "weight": 0.1
+        },
+        {
+          "name": "HasParkingRequest",
+          "weight": 0.05
+        }
+      ]
+    },
+    "mixed_reference": {
+      "name": "mixed_reference",
+      "features": [
+        {
+          "name": "LeadTime",
+          "transform": "log1p",
+          "scaler": "bounded",
+          "weight": 0.1875
+        },
+        {
+          "name": "TotalNights",
+          "transform": "log1p",
+          "scaler": "bounded",
+          "weight": 0.15000000000000002
+        },
+        {
+          "name": "WeekendRatio",
+          "weight": 0.07500000000000001
+        },
+        {
+          "name": "TotalGuests",
+          "transform": "identity",
+          "scaler": "bounded",
+          "weight": 0.11249999999999999
+        },
+        {
+          "name": "TotalOfSpecialRequests",
+          "transform": "identity",
+          "scaler": "bounded",
+          "weight": 0.11249999999999999
+        },
+        {
+          "name": "HasChildren",
+          "weight": 0.07500000000000001
+        },
+        {
+          "name": "HasParkingRequest",
+          "weight": 0.037500000000000006
+        },
+        {
+          "name": "MarketSegment",
+          "normalize_onehot": true,
+          "rare_threshold": 0.01,
+          "weight": 0.1,
+          "missing": "indicator",
+          "unseen": "rare"
+        },
+        {
+          "name": "CustomerType",
+          "normalize_onehot": true,
+          "rare_threshold": 0.01,
+          "weight": 0.065,
+          "missing": "indicator",
+          "unseen": "rare"
+        },
+        {
+          "name": "ReservedRoomType",
+          "normalize_onehot": true,
+          "rare_threshold": 0.01,
+          "weight": 0.055,
+          "missing": "indicator",
+          "unseen": "rare"
+        },
+        {
+          "name": "Meal",
+          "normalize_onehot": true,
+          "rare_threshold": 0.01,
+          "weight": 0.03,
+          "missing": "indicator",
+          "unseen": "rare"
+        }
+      ]
+    }
+  },
+  "kmeans_space": {
+    "n_clusters": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "init": [
+      "k-means++",
+      "random"
+    ],
+    "n_init": [
+      1,
+      10,
+      20
+    ],
+    "algorithm": [
+      "lloyd"
+    ],
+    "max_iter": 300,
+    "tol": 0.0001,
+    "random_state": 42
+  },
+  "gmm_space": {
+    "n_components": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "covariance_type": [
+      "full",
+      "diag",
+      "tied",
+      "spherical"
+    ],
+    "reg_covar": [
+      0.0001,
+      0.001,
+      0.005,
+      0.01
+    ],
+    "n_init": [
+      3
+    ],
+    "init_params": [
+      "kmeans"
+    ],
+    "max_iter": 200,
+    "tol": 0.001,
+    "random_state": 42
+  },
+  "stages": [
+    "Cluster/component counts at approved remaining settings",
+    "K-Means initialization on justified coarse and approved counts; GMM regularization on interpretable and metric-extreme tuples",
+    "One-factor weight controls",
+    "Small shortlisted seed/group-subsample checks"
+  ],
+  "outcome_information_used": false,
+  "approved_models_replaced": false,
+  "metric_note": "Reused validation only. Native metrics and density criteria compare compatible representations. One-component clustering metrics are not applicable.",
+  "weight_note": "Weights are squared-distance contributions; coordinates multiply by sqrt(weight)."
+}

@@ -1,0 +1,92 @@
+{
+  "trial_roles": 77,
+  "distinct_configurations": 76,
+  "newly_fitted_trial_roles": 63,
+  "reused_trial_roles": 14,
+  "coverage": [
+    {
+      "algorithm": "gmm",
+      "sum": 44,
+      "count": 128
+    },
+    {
+      "algorithm": "kmeans",
+      "sum": 24,
+      "count": 54
+    }
+  ],
+  "all_main_trials_converged": true,
+  "actual_supplementary_fits": 119,
+  "execution_breakdown": [
+    {
+      "stage": "B_same_feature_baseline",
+      "fits": 1,
+      "fit_seconds": 0.616938099993
+    },
+    {
+      "stage": "gmm_count_covariance",
+      "fits": 26,
+      "fit_seconds": 31.6303235000203
+    },
+    {
+      "stage": "gmm_regularization",
+      "fits": 12,
+      "fit_seconds": 7.955515500013
+    },
+    {
+      "stage": "kmeans_count",
+      "fits": 4,
+      "fit_seconds": 2.033639600006
+    },
+    {
+      "stage": "kmeans_initialization",
+      "fits": 15,
+      "fit_seconds": 1.5166367999917
+    },
+    {
+      "stage": "shortlist_profiles_and_anchor",
+      "fits": 9,
+      "fit_seconds": 3.7847208000004002
+    },
+    {
+      "stage": "stability_sample",
+      "fits": 21,
+      "fit_seconds": 6.1585539999977
+    },
+    {
+      "stage": "stability_seed",
+      "fits": 21,
+      "fit_seconds": 7.8337872000218
+    },
+    {
+      "stage": "weight_estimator_interaction",
+      "fits": 1,
+      "fit_seconds": 0.259607400018
+    },
+    {
+      "stage": "weight_one_factor",
+      "fits": 4,
+      "fit_seconds": 0.560542500024
+    },
+    {
+      "stage": "weight_profile_refit",
+      "fits": 5,
+      "fit_seconds": 0.728354199992
+    }
+  ],
+  "stability_records": 54,
+  "newly_fitted_stability_records": 42,
+  "directly_reused_stability_records": 12,
+  "figures": 12,
+  "figure_formats": [
+    "300-DPI PNG",
+    "SVG"
+  ],
+  "python_tests": 78,
+  "passed": 77,
+  "skipped": 1,
+  "dashboard_control_checks": 12,
+  "outcome_labels_used_in_selection": false,
+  "approved_models_replaced": false,
+  "pushed": false
+}

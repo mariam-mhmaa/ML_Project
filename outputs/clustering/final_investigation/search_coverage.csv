@@ -1,0 +1,183 @@
+algorithm,id,investigated,stages,parameter_n_clusters,parameter_n_init,parameter_init,parameter_algorithm,parameter_max_iter,parameter_tol,parameter_random_state,parameter_n_components,parameter_covariance_type,parameter_reg_covar,parameter_init_params
+kmeans,kmeans-compact-2-lloyd-1,True,kmeans_initialization,2,1,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-2-lloyd-10,True,kmeans_count | kmeans_initialization,2,10,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-2-lloyd-20,True,kmeans_initialization,2,20,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-2-lloyd-1-random,True,kmeans_initialization,2,1,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-2-lloyd-10-random,True,kmeans_initialization,2,10,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-2-lloyd-20-random,True,kmeans_initialization,2,20,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-3-lloyd-1,True,kmeans_initialization,3,1,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-3-lloyd-10,True,kmeans_count | kmeans_initialization,3,10,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-3-lloyd-20,True,kmeans_initialization,3,20,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-3-lloyd-1-random,True,kmeans_initialization,3,1,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-3-lloyd-10-random,True,kmeans_initialization,3,10,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-3-lloyd-20-random,True,kmeans_initialization,3,20,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-4-lloyd-1,True,kmeans_initialization,4,1,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-4-lloyd-10,True,kmeans_count | kmeans_initialization,4,10,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-4-lloyd-20,True,kmeans_initialization,4,20,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-4-lloyd-1-random,True,kmeans_initialization,4,1,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-4-lloyd-10-random,True,kmeans_initialization,4,10,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-4-lloyd-20-random,True,kmeans_initialization,4,20,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-5-lloyd-1,False,Not investigated,5,1,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-5-lloyd-10,True,kmeans_count,5,10,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-5-lloyd-20,False,Not investigated,5,20,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-5-lloyd-1-random,False,Not investigated,5,1,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-5-lloyd-10-random,False,Not investigated,5,10,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-5-lloyd-20-random,False,Not investigated,5,20,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-6-lloyd-1,False,Not investigated,6,1,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-6-lloyd-10,True,kmeans_count,6,10,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-6-lloyd-20,False,Not investigated,6,20,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-6-lloyd-1-random,False,Not investigated,6,1,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-6-lloyd-10-random,False,Not investigated,6,10,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-6-lloyd-20-random,False,Not investigated,6,20,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-7-lloyd-1,False,Not investigated,7,1,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-7-lloyd-10,True,kmeans_count,7,10,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-7-lloyd-20,False,Not investigated,7,20,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-7-lloyd-1-random,False,Not investigated,7,1,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-7-lloyd-10-random,False,Not investigated,7,10,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-7-lloyd-20-random,False,Not investigated,7,20,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-8-lloyd-1,False,Not investigated,8,1,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-8-lloyd-10,True,kmeans_count,8,10,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-8-lloyd-20,False,Not investigated,8,20,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-8-lloyd-1-random,False,Not investigated,8,1,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-8-lloyd-10-random,False,Not investigated,8,10,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-8-lloyd-20-random,False,Not investigated,8,20,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-9-lloyd-1,False,Not investigated,9,1,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-9-lloyd-10,True,kmeans_count,9,10,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-9-lloyd-20,False,Not investigated,9,20,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-9-lloyd-1-random,False,Not investigated,9,1,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-9-lloyd-10-random,False,Not investigated,9,10,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-9-lloyd-20-random,False,Not investigated,9,20,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-10-lloyd-1,False,Not investigated,10,1,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-10-lloyd-10,True,kmeans_count,10,10,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-10-lloyd-20,False,Not investigated,10,20,k-means++,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-10-lloyd-1-random,False,Not investigated,10,1,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-10-lloyd-10-random,False,Not investigated,10,10,random,lloyd,300,0.0001,42,,,,
+kmeans,kmeans-compact-10-lloyd-20-random,False,Not investigated,10,20,random,lloyd,300,0.0001,42,,,,
+gmm,gmm-timing-1-spherical-0.0001-3,False,Not investigated,,3,,,200,0.001,42,1,spherical,0.0001,kmeans
+gmm,gmm-timing-1-spherical-0.001-3,False,Not investigated,,3,,,200,0.001,42,1,spherical,0.001,kmeans
+gmm,gmm-timing-1-spherical-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,1,spherical,0.005,kmeans
+gmm,gmm-timing-1-spherical-0.01-3,False,Not investigated,,3,,,200,0.001,42,1,spherical,0.01,kmeans
+gmm,gmm-timing-1-diag-0.0001-3,False,Not investigated,,3,,,200,0.001,42,1,diag,0.0001,kmeans
+gmm,gmm-timing-1-diag-0.001-3,False,Not investigated,,3,,,200,0.001,42,1,diag,0.001,kmeans
+gmm,gmm-timing-1-diag-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,1,diag,0.005,kmeans
+gmm,gmm-timing-1-diag-0.01-3,False,Not investigated,,3,,,200,0.001,42,1,diag,0.01,kmeans
+gmm,gmm-timing-1-tied-0.0001-3,False,Not investigated,,3,,,200,0.001,42,1,tied,0.0001,kmeans
+gmm,gmm-timing-1-tied-0.001-3,False,Not investigated,,3,,,200,0.001,42,1,tied,0.001,kmeans
+gmm,gmm-timing-1-tied-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,1,tied,0.005,kmeans
+gmm,gmm-timing-1-tied-0.01-3,False,Not investigated,,3,,,200,0.001,42,1,tied,0.01,kmeans
+gmm,gmm-timing-1-full-0.0001-3,False,Not investigated,,3,,,200,0.001,42,1,full,0.0001,kmeans
+gmm,gmm-timing-1-full-0.001-3,False,Not investigated,,3,,,200,0.001,42,1,full,0.001,kmeans
+gmm,gmm-timing-1-full-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,1,full,0.005,kmeans
+gmm,gmm-timing-1-full-0.01-3,False,Not investigated,,3,,,200,0.001,42,1,full,0.01,kmeans
+gmm,gmm-timing-2-spherical-0.0001-3,False,Not investigated,,3,,,200,0.001,42,2,spherical,0.0001,kmeans
+gmm,gmm-timing-2-spherical-0.001-3,False,Not investigated,,3,,,200,0.001,42,2,spherical,0.001,kmeans
+gmm,gmm-timing-2-spherical-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,2,spherical,0.005,kmeans
+gmm,gmm-timing-2-spherical-0.01-3,False,Not investigated,,3,,,200,0.001,42,2,spherical,0.01,kmeans
+gmm,gmm-timing-2-diag-0.0001-3,True,gmm_regularization,,3,,,200,0.001,42,2,diag,0.0001,kmeans
+gmm,gmm-timing-2-diag-0.001-3,True,gmm_regularization,,3,,,200,0.001,42,2,diag,0.001,kmeans
+gmm,gmm-timing-2-diag-0.005-3,True,gmm_count_covariance | gmm_regularization,,3,,,200,0.001,42,2,diag,0.005,kmeans
+gmm,gmm-timing-2-diag-0.01-3,True,gmm_regularization,,3,,,200,0.001,42,2,diag,0.01,kmeans
+gmm,gmm-timing-2-tied-0.0001-3,True,gmm_regularization,,3,,,200,0.001,42,2,tied,0.0001,kmeans
+gmm,gmm-timing-2-tied-0.001-3,True,gmm_regularization,,3,,,200,0.001,42,2,tied,0.001,kmeans
+gmm,gmm-timing-2-tied-0.005-3,True,gmm_count_covariance | gmm_regularization,,3,,,200,0.001,42,2,tied,0.005,kmeans
+gmm,gmm-timing-2-tied-0.01-3,True,gmm_regularization,,3,,,200,0.001,42,2,tied,0.01,kmeans
+gmm,gmm-timing-2-full-0.0001-3,True,gmm_regularization,,3,,,200,0.001,42,2,full,0.0001,kmeans
+gmm,gmm-timing-2-full-0.001-3,True,gmm_regularization,,3,,,200,0.001,42,2,full,0.001,kmeans
+gmm,gmm-timing-2-full-0.005-3,True,gmm_count_covariance | gmm_regularization,,3,,,200,0.001,42,2,full,0.005,kmeans
+gmm,gmm-timing-2-full-0.01-3,True,gmm_regularization,,3,,,200,0.001,42,2,full,0.01,kmeans
+gmm,gmm-timing-3-spherical-0.0001-3,False,Not investigated,,3,,,200,0.001,42,3,spherical,0.0001,kmeans
+gmm,gmm-timing-3-spherical-0.001-3,False,Not investigated,,3,,,200,0.001,42,3,spherical,0.001,kmeans
+gmm,gmm-timing-3-spherical-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,3,spherical,0.005,kmeans
+gmm,gmm-timing-3-spherical-0.01-3,False,Not investigated,,3,,,200,0.001,42,3,spherical,0.01,kmeans
+gmm,gmm-timing-3-diag-0.0001-3,False,Not investigated,,3,,,200,0.001,42,3,diag,0.0001,kmeans
+gmm,gmm-timing-3-diag-0.001-3,False,Not investigated,,3,,,200,0.001,42,3,diag,0.001,kmeans
+gmm,gmm-timing-3-diag-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,3,diag,0.005,kmeans
+gmm,gmm-timing-3-diag-0.01-3,False,Not investigated,,3,,,200,0.001,42,3,diag,0.01,kmeans
+gmm,gmm-timing-3-tied-0.0001-3,False,Not investigated,,3,,,200,0.001,42,3,tied,0.0001,kmeans
+gmm,gmm-timing-3-tied-0.001-3,False,Not investigated,,3,,,200,0.001,42,3,tied,0.001,kmeans
+gmm,gmm-timing-3-tied-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,3,tied,0.005,kmeans
+gmm,gmm-timing-3-tied-0.01-3,False,Not investigated,,3,,,200,0.001,42,3,tied,0.01,kmeans
+gmm,gmm-timing-3-full-0.0001-3,False,Not investigated,,3,,,200,0.001,42,3,full,0.0001,kmeans
+gmm,gmm-timing-3-full-0.001-3,False,Not investigated,,3,,,200,0.001,42,3,full,0.001,kmeans
+gmm,gmm-timing-3-full-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,3,full,0.005,kmeans
+gmm,gmm-timing-3-full-0.01-3,False,Not investigated,,3,,,200,0.001,42,3,full,0.01,kmeans
+gmm,gmm-timing-4-spherical-0.0001-3,False,Not investigated,,3,,,200,0.001,42,4,spherical,0.0001,kmeans
+gmm,gmm-timing-4-spherical-0.001-3,False,Not investigated,,3,,,200,0.001,42,4,spherical,0.001,kmeans
+gmm,gmm-timing-4-spherical-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,4,spherical,0.005,kmeans
+gmm,gmm-timing-4-spherical-0.01-3,False,Not investigated,,3,,,200,0.001,42,4,spherical,0.01,kmeans
+gmm,gmm-timing-4-diag-0.0001-3,False,Not investigated,,3,,,200,0.001,42,4,diag,0.0001,kmeans
+gmm,gmm-timing-4-diag-0.001-3,False,Not investigated,,3,,,200,0.001,42,4,diag,0.001,kmeans
+gmm,gmm-timing-4-diag-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,4,diag,0.005,kmeans
+gmm,gmm-timing-4-diag-0.01-3,False,Not investigated,,3,,,200,0.001,42,4,diag,0.01,kmeans
+gmm,gmm-timing-4-tied-0.0001-3,False,Not investigated,,3,,,200,0.001,42,4,tied,0.0001,kmeans
+gmm,gmm-timing-4-tied-0.001-3,False,Not investigated,,3,,,200,0.001,42,4,tied,0.001,kmeans
+gmm,gmm-timing-4-tied-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,4,tied,0.005,kmeans
+gmm,gmm-timing-4-tied-0.01-3,False,Not investigated,,3,,,200,0.001,42,4,tied,0.01,kmeans
+gmm,gmm-timing-4-full-0.0001-3,False,Not investigated,,3,,,200,0.001,42,4,full,0.0001,kmeans
+gmm,gmm-timing-4-full-0.001-3,False,Not investigated,,3,,,200,0.001,42,4,full,0.001,kmeans
+gmm,gmm-timing-4-full-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,4,full,0.005,kmeans
+gmm,gmm-timing-4-full-0.01-3,False,Not investigated,,3,,,200,0.001,42,4,full,0.01,kmeans
+gmm,gmm-timing-5-spherical-0.0001-3,False,Not investigated,,3,,,200,0.001,42,5,spherical,0.0001,kmeans
+gmm,gmm-timing-5-spherical-0.001-3,False,Not investigated,,3,,,200,0.001,42,5,spherical,0.001,kmeans
+gmm,gmm-timing-5-spherical-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,5,spherical,0.005,kmeans
+gmm,gmm-timing-5-spherical-0.01-3,False,Not investigated,,3,,,200,0.001,42,5,spherical,0.01,kmeans
+gmm,gmm-timing-5-diag-0.0001-3,False,Not investigated,,3,,,200,0.001,42,5,diag,0.0001,kmeans
+gmm,gmm-timing-5-diag-0.001-3,False,Not investigated,,3,,,200,0.001,42,5,diag,0.001,kmeans
+gmm,gmm-timing-5-diag-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,5,diag,0.005,kmeans
+gmm,gmm-timing-5-diag-0.01-3,False,Not investigated,,3,,,200,0.001,42,5,diag,0.01,kmeans
+gmm,gmm-timing-5-tied-0.0001-3,False,Not investigated,,3,,,200,0.001,42,5,tied,0.0001,kmeans
+gmm,gmm-timing-5-tied-0.001-3,False,Not investigated,,3,,,200,0.001,42,5,tied,0.001,kmeans
+gmm,gmm-timing-5-tied-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,5,tied,0.005,kmeans
+gmm,gmm-timing-5-tied-0.01-3,False,Not investigated,,3,,,200,0.001,42,5,tied,0.01,kmeans
+gmm,gmm-timing-5-full-0.0001-3,False,Not investigated,,3,,,200,0.001,42,5,full,0.0001,kmeans
+gmm,gmm-timing-5-full-0.001-3,False,Not investigated,,3,,,200,0.001,42,5,full,0.001,kmeans
+gmm,gmm-timing-5-full-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,5,full,0.005,kmeans
+gmm,gmm-timing-5-full-0.01-3,False,Not investigated,,3,,,200,0.001,42,5,full,0.01,kmeans
+gmm,gmm-timing-6-spherical-0.0001-3,False,Not investigated,,3,,,200,0.001,42,6,spherical,0.0001,kmeans
+gmm,gmm-timing-6-spherical-0.001-3,False,Not investigated,,3,,,200,0.001,42,6,spherical,0.001,kmeans
+gmm,gmm-timing-6-spherical-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,6,spherical,0.005,kmeans
+gmm,gmm-timing-6-spherical-0.01-3,False,Not investigated,,3,,,200,0.001,42,6,spherical,0.01,kmeans
+gmm,gmm-timing-6-diag-0.0001-3,False,Not investigated,,3,,,200,0.001,42,6,diag,0.0001,kmeans
+gmm,gmm-timing-6-diag-0.001-3,False,Not investigated,,3,,,200,0.001,42,6,diag,0.001,kmeans
+gmm,gmm-timing-6-diag-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,6,diag,0.005,kmeans
+gmm,gmm-timing-6-diag-0.01-3,False,Not investigated,,3,,,200,0.001,42,6,diag,0.01,kmeans
+gmm,gmm-timing-6-tied-0.0001-3,False,Not investigated,,3,,,200,0.001,42,6,tied,0.0001,kmeans
+gmm,gmm-timing-6-tied-0.001-3,False,Not investigated,,3,,,200,0.001,42,6,tied,0.001,kmeans
+gmm,gmm-timing-6-tied-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,6,tied,0.005,kmeans
+gmm,gmm-timing-6-tied-0.01-3,False,Not investigated,,3,,,200,0.001,42,6,tied,0.01,kmeans
+gmm,gmm-timing-6-full-0.0001-3,False,Not investigated,,3,,,200,0.001,42,6,full,0.0001,kmeans
+gmm,gmm-timing-6-full-0.001-3,False,Not investigated,,3,,,200,0.001,42,6,full,0.001,kmeans
+gmm,gmm-timing-6-full-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,6,full,0.005,kmeans
+gmm,gmm-timing-6-full-0.01-3,False,Not investigated,,3,,,200,0.001,42,6,full,0.01,kmeans
+gmm,gmm-timing-7-spherical-0.0001-3,False,Not investigated,,3,,,200,0.001,42,7,spherical,0.0001,kmeans
+gmm,gmm-timing-7-spherical-0.001-3,False,Not investigated,,3,,,200,0.001,42,7,spherical,0.001,kmeans
+gmm,gmm-timing-7-spherical-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,7,spherical,0.005,kmeans
+gmm,gmm-timing-7-spherical-0.01-3,False,Not investigated,,3,,,200,0.001,42,7,spherical,0.01,kmeans
+gmm,gmm-timing-7-diag-0.0001-3,False,Not investigated,,3,,,200,0.001,42,7,diag,0.0001,kmeans
+gmm,gmm-timing-7-diag-0.001-3,False,Not investigated,,3,,,200,0.001,42,7,diag,0.001,kmeans
+gmm,gmm-timing-7-diag-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,7,diag,0.005,kmeans
+gmm,gmm-timing-7-diag-0.01-3,False,Not investigated,,3,,,200,0.001,42,7,diag,0.01,kmeans
+gmm,gmm-timing-7-tied-0.0001-3,False,Not investigated,,3,,,200,0.001,42,7,tied,0.0001,kmeans
+gmm,gmm-timing-7-tied-0.001-3,False,Not investigated,,3,,,200,0.001,42,7,tied,0.001,kmeans
+gmm,gmm-timing-7-tied-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,7,tied,0.005,kmeans
+gmm,gmm-timing-7-tied-0.01-3,False,Not investigated,,3,,,200,0.001,42,7,tied,0.01,kmeans
+gmm,gmm-timing-7-full-0.0001-3,False,Not investigated,,3,,,200,0.001,42,7,full,0.0001,kmeans
+gmm,gmm-timing-7-full-0.001-3,False,Not investigated,,3,,,200,0.001,42,7,full,0.001,kmeans
+gmm,gmm-timing-7-full-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,7,full,0.005,kmeans
+gmm,gmm-timing-7-full-0.01-3,False,Not investigated,,3,,,200,0.001,42,7,full,0.01,kmeans
+gmm,gmm-timing-8-spherical-0.0001-3,False,Not investigated,,3,,,200,0.001,42,8,spherical,0.0001,kmeans
+gmm,gmm-timing-8-spherical-0.001-3,False,Not investigated,,3,,,200,0.001,42,8,spherical,0.001,kmeans
+gmm,gmm-timing-8-spherical-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,8,spherical,0.005,kmeans
+gmm,gmm-timing-8-spherical-0.01-3,False,Not investigated,,3,,,200,0.001,42,8,spherical,0.01,kmeans
+gmm,gmm-timing-8-diag-0.0001-3,True,gmm_regularization,,3,,,200,0.001,42,8,diag,0.0001,kmeans
+gmm,gmm-timing-8-diag-0.001-3,True,gmm_regularization,,3,,,200,0.001,42,8,diag,0.001,kmeans
+gmm,gmm-timing-8-diag-0.005-3,True,gmm_count_covariance | gmm_regularization,,3,,,200,0.001,42,8,diag,0.005,kmeans
+gmm,gmm-timing-8-diag-0.01-3,True,gmm_regularization,,3,,,200,0.001,42,8,diag,0.01,kmeans
+gmm,gmm-timing-8-tied-0.0001-3,False,Not investigated,,3,,,200,0.001,42,8,tied,0.0001,kmeans
+gmm,gmm-timing-8-tied-0.001-3,False,Not investigated,,3,,,200,0.001,42,8,tied,0.001,kmeans
+gmm,gmm-timing-8-tied-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,8,tied,0.005,kmeans
+gmm,gmm-timing-8-tied-0.01-3,False,Not investigated,,3,,,200,0.001,42,8,tied,0.01,kmeans
+gmm,gmm-timing-8-full-0.0001-3,False,Not investigated,,3,,,200,0.001,42,8,full,0.0001,kmeans
+gmm,gmm-timing-8-full-0.001-3,False,Not investigated,,3,,,200,0.001,42,8,full,0.001,kmeans
+gmm,gmm-timing-8-full-0.005-3,True,gmm_count_covariance,,3,,,200,0.001,42,8,full,0.005,kmeans
+gmm,gmm-timing-8-full-0.01-3,False,Not investigated,,3,,,200,0.001,42,8,full,0.01,kmeans

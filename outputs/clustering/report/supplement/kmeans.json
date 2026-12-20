@@ -1,0 +1,52 @@
+{
+  "configuration": "kmeans-compact-4-lloyd-10",
+  "parameters": {
+    "n_clusters": 4,
+    "n_init": 10,
+    "init": "k-means++",
+    "algorithm": "lloyd",
+    "max_iter": 300,
+    "tol": 0.0001,
+    "random_state": 42
+  },
+  "warnings": [],
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 4216,
+      "share": 0.44383619328350354
+    },
+    {
+      "cluster": 1,
+      "count": 1530,
+      "share": 0.1610695862722392
+    },
+    {
+      "cluster": 2,
+      "count": 2686,
+      "share": 0.2827666070112643
+    },
+    {
+      "cluster": 3,
+      "count": 1067,
+      "share": 0.11232761343299294
+    }
+  ],
+  "metrics": {
+    "behaviour_reference": {
+      "silhouette": 0.2001704464533965,
+      "davies_bouldin": 1.7316220244744263,
+      "calinski_harabasz": 1827.063123860481
+    },
+    "mixed_reference": {
+      "silhouette": 0.10121657662731579,
+      "davies_bouldin": 2.523387160636253,
+      "calinski_harabasz": 800.8951875411691
+    },
+    "native": {
+      "silhouette": 0.27573749860396396,
+      "davies_bouldin": 1.3220932458210002,
+      "calinski_harabasz": 2654.004342241877
+    }
+  }
+}

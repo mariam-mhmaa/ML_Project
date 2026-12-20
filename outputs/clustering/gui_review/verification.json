@@ -1,0 +1,121 @@
+{
+  "checked_utc": "2026-12-19T15:24:47.626972+00:00",
+  "baseline_git_head": "ed3bc46ac6a6c911fdd1fdd8ef6c9c49f44ee483",
+  "existing_files_checked": 683,
+  "existing_files_unchanged": 672,
+  "modified_existing_files": [
+    ".gitattributes",
+    "README.md",
+    "gui/demo.css",
+    "gui/index.html",
+    "gui/results.js",
+    "main.py",
+    "outputs/clustering/final_investigation/experiment_manifest.json",
+    "outputs/clustering/final_investigation/index.html",
+    "src/clustering/investigation_figures.py",
+    "src/clustering/templates/investigation.html",
+    "tests/check_clustering_dashboard.cjs"
+  ],
+  "missing_files": [],
+  "added_files": [
+    "gui/clustering-evidence.js",
+    "gui/clustering_evidence.py",
+    "outputs/clustering/gui_review/automated_tests.txt",
+    "outputs/clustering/gui_review/control_checks.json",
+    "outputs/clustering/gui_review/dashboard_checks.json",
+    "outputs/clustering/gui_review/review.md",
+    "outputs/clustering/gui_review/verification.json",
+    "tests/check_clustering_gui.cjs",
+    "tests/test_clustering_gui.py"
+  ],
+  "existing_png_svg_files_preserved": 160,
+  "saved_joblib_files_preserved": 30,
+  "scientific_tables_figures_and_final_assignments_unchanged": true,
+  "archived_candidate_review_and_cancellation_lineage_unchanged": true,
+  "frozen_core_verified": true,
+  "main_existing_functions_ast_unchanged": true,
+  "original_chart_gallery_and_hierarchy_branch_unchanged": true,
+  "supervised_source_reports_and_hierarchy_evidence_unchanged": true,
+  "css_original_prefix_preserved": true,
+  "original_index_script_order_preserved": true,
+  "word_report_checks": {
+    "docs/clustering/Member_4_Report.docx": {
+      "metadata_unchanged": true,
+      "byte_hash_available": false,
+      "note": "Open in Word; no edits or regeneration, metadata checked instead of locked contents."
+    }
+  },
+  "word_report_edited": false,
+  "full_cohort_rows": 79163,
+  "excluded_rows": 167,
+  "approved_inference": {
+    "kmeans_baseline": {
+      "published_labels_equal": true,
+      "before_labels_equal": true,
+      "transformed_sample_equal": true,
+      "probabilities_equal": false
+    },
+    "kmeans_optimized": {
+      "published_labels_equal": true,
+      "before_labels_equal": true,
+      "transformed_sample_equal": true,
+      "probabilities_equal": false
+    },
+    "gmm_baseline": {
+      "published_labels_equal": true,
+      "before_labels_equal": true,
+      "transformed_sample_equal": true,
+      "probabilities_equal": true
+    },
+    "gmm_optimized": {
+      "published_labels_equal": true,
+      "before_labels_equal": true,
+      "transformed_sample_equal": true,
+      "probabilities_equal": true
+    }
+  },
+  "live_http": {
+    "all_64_clustering_image_urls": 64,
+    "all_image_bodies_equal_recorded_files": true,
+    "detail_dashboard_links_verified": 27,
+    "application_scripts_styles_verified": 13,
+    "live_api_matches_recorded_evidence": true,
+    "url": "http://127.0.0.1:8382"
+  },
+  "tests": {
+    "total": 86,
+    "passed": 85,
+    "skipped": 1,
+    "integrated_javascript_checks": 19,
+    "detailed_dashboard_checks": 12
+  },
+  "browser_verification": {
+    "completed": false,
+    "screenshots_captured": 0,
+    "browser_host": "unavailable",
+    "native_errors": [
+      "Computer Use was not approved to use Microsoft Edge",
+      "Computer Use was not approved to use Google Chrome"
+    ],
+    "incomplete": [
+      "Real-browser layout",
+      "Native interactive controls",
+      "GUI screenshots",
+      "Expanded chart visual behavior"
+    ]
+  },
+  "supervised_inference": {
+    "loaded": [],
+    "combined_prediction_http_status": 503,
+    "available": false,
+    "reason": "Previously approved artifacts/gui/regression.joblib and classification.joblib are absent locally.",
+    "retrained": false,
+    "restored_or_substituted": false
+  },
+  "approved_models_retrained": false,
+  "approved_models_replaced": false,
+  "additional_experiments": false,
+  "commits_created": 0,
+  "pushed": false,
+  "files_removed": 0
+}

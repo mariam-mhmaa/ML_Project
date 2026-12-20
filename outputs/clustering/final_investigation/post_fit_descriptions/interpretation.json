@@ -1,0 +1,12 @@
+{
+  "analysis": "Post-fitting descriptive association in the recorded reservation snapshot",
+  "pearson_request_count_cancellation": -0.2942503131433049,
+  "spearman_request_count_cancellation": -0.324736194382334,
+  "cancellation_used_for_fitting": false,
+  "cancellation_used_for_selection": false,
+  "approved_assignments_sha256": "cc7f2634d18673e1f36a16300f17bffdfc55e1fb6df77b749f9e923cba64b881",
+  "outcome_blind_candidate_review_sha256": "89cde57e23f438a41e02f944149a0d68d5bbeb5c68159520d79886c6ba2f7bc6",
+  "timing_caveat": "Requests may be added after booking creation; cancellation can affect the opportunity to accumulate requests. No request timestamps or causal identification are available.",
+  "retention_rationale": "Recorded service requirements are retained by agreement. BookingChanges explicitly counts lifecycle amendments; this distinction does not prove requests are timing-leakage-free.",
+  "inference": "Observed association only. Cluster names and cancellation rates are not cancellation classifiers or evidence of a causal service effect."
+}

@@ -51,6 +51,10 @@ python main.py
 
 Open **http://127.0.0.1:8382/** if the browser does not open automatically. Keep the backend running while using the browser. In **Test a booking**, select **Load example** or enter booking fields, then select **Predict booking**. No CSV upload is needed. The form uses the dataset years 2015-2017 and requires at least one guest and one night.
 
+In **Clustering → Supplementary evidence**, inspect the completed count/covariance searches, controlled A/B/C comparisons, feature-weight sensitivity, cancellation descriptions and preserved report/temporal figures. Both original approved clustering models and weights of 0.65 were retained. The original Comparison, K-Means & GMM and Hierarchical tabs remain available. The K-Means/GMM entries in **Tuning** also link to this evidence; the detailed dashboard opens separately without replacing the cluster explorer.
+
+To review the current GUI without fitting anything, run `.\.venv\Scripts\python.exe main.py` from this repository. Startup loads existing artifacts. If the two previously approved supervised pipelines are absent from `artifacts/gui/`, their booking predictions remain unavailable until those artifacts are restored; evidence browsing and clustering model loading still work. Do not run the setup/training commands above as part of a GUI-only review.
+
 The package versions are pinned in [requirements.txt](requirements.txt). The Windows application setup documents Python 3.13; the recorded final supervised evaluation used Python 3.14.0. Exact evaluation replay checks the recorded software versions, so an environment that runs the GUI is not automatically interchangeable with a historical evaluation environment. Each teammate creates their own environment and local artifacts.
 
 ## Dataset and preprocessing decisions

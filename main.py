@@ -18,6 +18,7 @@ import pandas as pd
 import uvicorn
 
 from prepare_gui import ROOT, STORE, leaders, reg
+from gui.clustering_evidence import router as clustering_evidence_router
 from src.preprocessing.classification.preprocessing import PREDICTOR_COLUMNS
 
 # One manual booking supplies all predictors except date parts derived below.
@@ -137,7 +138,8 @@ def explorer():
     return FileResponse(ROOT / "outputs/clustering/completion/index.html")
 
 
-for folder in ("figures", "supervised_comparison", "clustering/completion/figures"):
+app.include_router(clustering_evidence_router)
+for folder in ("figures", "supervised_comparison", "clustering/completion/figures", "clustering/report/figures"):
     app.mount("/outputs/" + folder, StaticFiles(directory=ROOT / "outputs" / folder))
 app.mount("/", StaticFiles(directory=ROOT / "gui", html=True))
 

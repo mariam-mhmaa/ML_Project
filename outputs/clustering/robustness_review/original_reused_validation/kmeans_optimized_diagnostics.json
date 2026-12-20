@@ -1,0 +1,39 @@
+{
+  "configuration": "kmeans-compact-4-lloyd-10",
+  "parameters": {
+    "n_clusters": 4,
+    "n_init": 10,
+    "init": "k-means++",
+    "algorithm": "lloyd",
+    "max_iter": 300,
+    "tol": 0.0001,
+    "random_state": 42
+  },
+  "convergence": true,
+  "warnings": [],
+  "fit_validation_share_total_variation": 0.034426554779387185,
+  "original_group_overlap_rows": 0,
+  "encoded_overlap_rows": 5558,
+  "sizes": [
+    {
+      "cluster": 0,
+      "count": 2700,
+      "share": 0.284240446362775
+    },
+    {
+      "cluster": 1,
+      "count": 4204,
+      "share": 0.44257290241078007
+    },
+    {
+      "cluster": 2,
+      "count": 1067,
+      "share": 0.11232761343299294
+    },
+    {
+      "cluster": 3,
+      "count": 1528,
+      "share": 0.16085903779345195
+    }
+  ]
+}

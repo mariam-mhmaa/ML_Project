@@ -1,0 +1,3 @@
+population,bookings,cancelled,cancellation_rate
+Raw H2,79330,33102,0.417269633178
+Eligible segmentation cohort,79163,33079,0.417859353486
