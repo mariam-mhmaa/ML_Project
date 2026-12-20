@@ -151,6 +151,7 @@ def run_experiment(X, y, cv, fold_numbers, output_dir=OUTPUT, artifact_dir=ARTIF
                    *, param_grid=None, n_jobs=2):
     """Evaluate one model family; final holdout selection/evaluation is separate."""
     start = perf_counter()
+    # clean the predictors, verify the existing five folds, recoords experiment settings and file fingerprints, and builds the tree pipeline.
     X = BookingCleanup().fit_transform(X)  # Fixed rules only; no learned statistics.
     y, fold_numbers = np.asarray(y), np.asarray(fold_numbers)
     groups = validate_folds(X, y, cv, fold_numbers)
@@ -182,10 +183,12 @@ def run_experiment(X, y, cv, fold_numbers, output_dir=OUTPUT, artifact_dir=ARTIF
                   "predictor_group": groups, "fold": fold_numbers}).to_csv(output / "fold_assignments.csv", index=False)
     print(f"Classification training rows: {len(X):,}; folds: 5; test set is not used.", flush=True)
     pipeline = build_tree_pipeline()
+    # Evaluate the baseline pipeline with default hyperparameters: Train and validate, calculate metrics, fit the baseline on all development data.
     baseline = evaluation.evaluate_cv(
         pipeline, X, y, cv, fold_numbers, output / "baseline", artifacts / "dt_baseline.joblib",
         "Decision Tree baseline", "decision_tree", "original", "baseline")
 
+    # Tune hyperparameters using GridSearchCV with F1 scoring, and evaluate the best model. Save results, configurations, and reports.
     print(f"Tuning {len(ParameterGrid(grid))} settings using cancellation-class F1.", flush=True)
     search = GridSearchCV(pipeline, grid, scoring="f1", cv=cv, n_jobs=n_jobs,
                           refit=False, return_train_score=True, error_score="raise", verbose=2)
@@ -202,12 +205,16 @@ def run_experiment(X, y, cv, fold_numbers, output_dir=OUTPUT, artifact_dir=ARTIF
                    "best_cv_f1": float(search.best_score_), "search_seconds": search_seconds, "seed": SEED}
     evaluation.json_write(tuned_folder / "search_summary.json", search_meta)
     best = clone(pipeline).set_params(**search.best_params_)
+    #Creates a fresh pipeline with the winning parameters and calls evaluate_cv() again to produce detailed results and save dt_tuned.joblib
     tuned = evaluation.evaluate_cv(
         best, X, y, cv, fold_numbers, tuned_folder, artifacts / "dt_tuned.joblib",
         "Decision Tree tuned", "decision_tree", "original", "tuned", search_meta)
     if not np.isclose(tuned["val_f1_mean"], search.best_score_, rtol=0, atol=1e-12):
         raise RuntimeError("Selected-configuration evaluation disagrees with the tuning score")
 
+    # Checks that both saved pipelines handle raw booking inputs correctly.
+    # Saves the best parameters, metrics, inference checks and figures.
+    # Verifies that the relevant source code has not changed during training.
     results = pd.DataFrame([baseline, tuned])
     results.to_csv(output / "results.csv", index=False)
     checks, configurations = {}, {}
@@ -233,6 +240,7 @@ def run_experiment(X, y, cv, fold_numbers, output_dir=OUTPUT, artifact_dir=ARTIF
     columns = ["status", "val_accuracy_mean", "val_precision_mean", "val_recall_mean", "val_f1_mean", "val_f1_std", "val_roc_auc_mean", "val_average_precision_mean"]
     print(results[columns].to_string(index=False), flush=True)
     print(f"Reports: {output}\nPipelines: {artifacts}\nReserved test set was not opened.", flush=True)
+    # Returns: A DataFrame containing the baseline and tuned evaluation results.
     return results
 
 

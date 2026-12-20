@@ -140,10 +140,14 @@ def run_experiment(raw, output_dir=OUTPUT, artifact_dir=ARTIFACTS, *,
                    input_description="Supplied training DataFrame"):
     """Run only on supplied training rows; CLI supplies the existing shared train.csv."""
     start = perf_counter()
+    # Prepare the regression data, separate the predictors from ADR, and create the folds.
+    # Zero-night bookings are excluded; missing Children stay missing until pipeline fitting.
     frame, exclusions = prepare_training_frame(raw)
     X, y = frame[PREDICTOR_COLUMNS], frame[TARGET_COLUMN]
     groups, folds = make_folds(X, y, n_splits)
     grid = PARAM_GRID if param_grid is None else param_grid
+    # Create the output folders and save which fold each booking belongs to.
+    # Also save the excluded bookings and their reasons so we can inspect them later.
     output_dir, artifact_dir = Path(output_dir), Path(artifact_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     artifact_dir.mkdir(parents=True, exist_ok=True)
@@ -156,12 +160,17 @@ def run_experiment(raw, output_dir=OUTPUT, artifact_dir=ARTIFACTS, *,
     }).to_csv(output_dir / "fold_assignments.csv", index=False)
     exclusions.to_csv(output_dir / "preparation_exclusions.csv", index=False)
 
+    # Prepare containers for the scores, predictions, fitted pipelines and reload checks.
     results, fold_tables, prediction_tables, diagnostics = [], [], [], []
     fitted_models, best_parameters, reload_checks = {}, {}, {}
     print(f"Training rows: {len(X):,}; groups: {len(np.unique(groups)):,}; folds: {n_splits}", flush=True)
+    # Run twice: the baseline uses default tree settings (an empty grid is one candidate).
+    # The tuned run tries the parameter combinations in the grid. Both use the same folds.
     for status, settings in (("baseline", {}), ("tuned", grid)):
         pipeline = build_modeling_pipeline(DecisionTreeRegressor(random_state=RANDOM_STATE))
         print(f"{status}: {len(ParameterGrid(settings))} setting(s), ranked by mean validation RMSE", flush=True)
+        # Train and validate each candidate, then select the one with the lowest mean RMSE.
+        # refit="rmse" also fits the winning pipeline on all supplied development rows.
         search = GridSearchCV(
             pipeline, settings, scoring=SCORING, refit="rmse", cv=folds,
             n_jobs=n_jobs, error_score="raise", return_train_score=True,
@@ -170,6 +179,7 @@ def run_experiment(raw, output_dir=OUTPUT, artifact_dir=ARTIFACTS, *,
         search.fit(X, y)
         search_seconds = perf_counter() - search_start
         pd.DataFrame(search.cv_results_).to_csv(output_dir / f"{status}_tuning_results.csv", index=False)
+        # Read the winning candidate's settings, timings and scores from the search results.
         i, cv = search.best_index_, search.cv_results_
         row = {
             "task": "regression", "model": "decision_tree", "status": status,
@@ -177,6 +187,8 @@ def run_experiment(raw, output_dir=OUTPUT, artifact_dir=ARTIFACTS, *,
             "search_seconds": search_seconds,
             "settings": json.dumps(search.best_params_, sort_keys=True),
         }
+        # sklearn stores error scores as negative numbers so higher search scores are better.
+        # Convert MAE, MSE and RMSE back to positive errors; leave R2 unchanged.
         for metric in SCORING:
             sign = 1 if metric == "r2" else -1
             row[metric] = float(sign * cv[f"mean_test_{metric}"][i])
@@ -184,6 +196,8 @@ def run_experiment(raw, output_dir=OUTPUT, artifact_dir=ARTIFACTS, *,
             row[f"train_{metric}"] = float(sign * cv[f"mean_train_{metric}"][i])
         results.append(row)
         print(f"  Mean validation RMSE: {row['rmse']:.4f}; settings: {search.best_params_}", flush=True)
+        # Repeat the winning settings on the same folds to save detailed scores and predictions.
+        # Check that these validation scores agree with the search; this is not a new test set.
         diagnostic_start = perf_counter()
         fold_table, predictions = evaluate_folds(search.best_estimator_, X, y, folds, status)
         diagnostic_seconds = perf_counter() - diagnostic_start
@@ -191,6 +205,8 @@ def run_experiment(raw, output_dir=OUTPUT, artifact_dir=ARTIFACTS, *,
             measured = fold_table.loc[fold_table["split"].eq("validation"), metric].mean()
             if not np.isclose(measured, row[metric], rtol=1e-10, atol=1e-10):
                 raise RuntimeError(f"Diagnostic and search scores disagree for {status} {metric}")
+        # Combine all validation-fold predictions into one diagnostic score per metric.
+        # Keep these pooled scores separate from the main averages of the five fold scores.
         diagnostics.append({
             "status": status, "summary": "pooled_out_of_fold_selection_diagnostic",
             "diagnostic_seconds": diagnostic_seconds,
@@ -198,6 +214,7 @@ def run_experiment(raw, output_dir=OUTPUT, artifact_dir=ARTIFACTS, *,
         })
         fold_tables.append(fold_table)
         prediction_tables.append(predictions)
+        # Keep the full-development fitted pipeline and record its settings and tree size.
         fitted_models[status] = search.best_estimator_
         tree = search.best_estimator_.named_steps["model"]
         best_parameters[status] = {
@@ -206,8 +223,10 @@ def run_experiment(raw, output_dir=OUTPUT, artifact_dir=ARTIFACTS, *,
             "fitted_depth": int(tree.get_depth()), "fitted_leaves": int(tree.get_n_leaves()),
             "full_training_refit_seconds": float(search.refit_time_),
         }
+        # Save the complete pipeline: input cleanup, fitted preprocessing and the trained tree.
         artifact = artifact_dir / f"decision_tree_{status}_pipeline.joblib"
         joblib.dump(search.best_estimator_, artifact, compress=3)
+        # Reload it and confirm that predictions match exactly, including examples with missing fields.
         # Ordinary input fields only: no ADR or eventual outcome is needed to predict.
         missing_positions = np.flatnonzero(X["Children"].isna() | X["Country"].isna())
         positions = np.unique(np.concatenate([np.arange(min(20, len(X))), missing_positions]))
@@ -217,6 +236,7 @@ def run_experiment(raw, output_dir=OUTPUT, artifact_dir=ARTIFACTS, *,
         np.testing.assert_allclose(actual, expected, rtol=0, atol=0)
         reload_checks[status] = {"artifact": str(artifact), "checked_rows": len(example), "predictions_match": True}
 
+    # Save the baseline/tuned summary, individual fold scores, validation predictions and best settings.
     table = pd.DataFrame(results)
     predictions = pd.concat(prediction_tables, ignore_index=True)
     table.to_csv(output_dir / "results.csv", index=False)
@@ -224,8 +244,11 @@ def run_experiment(raw, output_dir=OUTPUT, artifact_dir=ARTIFACTS, *,
     predictions.to_csv(output_dir / "validation_predictions.csv", index=False)
     pd.DataFrame(diagnostics).to_csv(output_dir / "oof_diagnostics.csv", index=False)
     (output_dir / "best_parameters.json").write_text(json.dumps(best_parameters, indent=2), encoding="utf-8")
+    # Optionally plot the RMSE comparison, validation prediction errors and first levels of the tuned tree.
     if make_plots:
         save_figures(table, predictions, fitted_models["tuned"], output_dir / "figures")
+    # Record how the experiment was run: data counts, features, folds, search grid and package versions.
+    # File fingerprints identify the source version; reload checks show the saved pipelines worked.
     source_paths = [Path(__file__), PROJECT_ROOT / "src/preprocessing/regression/preprocessing.py",
                     PROJECT_ROOT / "src/preprocessing/shared.py"]
     metadata = {
@@ -245,6 +268,7 @@ def run_experiment(raw, output_dir=OUTPUT, artifact_dir=ARTIFACTS, *,
         "total_seconds": perf_counter() - start,
     }
     (output_dir / "experiment_metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    # Display the main results and output locations, then return the baseline/tuned results table.
     print(table[["status", "mae", "rmse", "rmse_std", "r2"]].to_string(index=False), flush=True)
     print(f"Reports: {output_dir}\nPipelines: {artifact_dir}\nReserved test set was not used.", flush=True)
     return table
