@@ -1,0 +1,3 @@
+configuration,linkage,metric,k,silhouette,davies_bouldin,calinski_harabasz,min_share,stability_ari,tree_fit_seconds,eligible
+baseline,ward,euclidean,4,0.43689144924746215,0.8016127161361783,1121.0807187262265,0.0176,1.0,1.1728157000034116,True
+optimized,ward,euclidean,2,0.6948419216338654,0.8843119095374905,1159.4922605322026,0.0212,1.0,1.1728157000034116,True
