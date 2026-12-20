@@ -9,6 +9,7 @@ from src.preprocessing.clustering.population import digest_json
 
 
 def prepared_frame(values, ids, columns=None):
+    # Not used by the current pipeline (Attempt 1 leftover): wrap a matrix as a checked table.
     matrix = np.asarray(values, dtype=float)
     index = pd.Index(ids, name="booking_id")
     if matrix.ndim != 2 or matrix.shape[0] != len(index) or not np.isfinite(matrix).all():
@@ -19,11 +20,13 @@ def prepared_frame(values, ids, columns=None):
 
 
 def _aligned(index, observations):
+    # Safety check: labels must belong to the same bookings, in the same order.
     if not index.is_unique or index.hasnans or not index.equals(observations.index):
         raise ValueError("Use identical, ordered booking IDs")
 
 
 def cluster_sizes(labels):
+    # Count and share of bookings in each cluster.
     if len(labels) == 0 or labels.isna().any() or not labels.index.is_unique or labels.index.hasnans:
         raise ValueError("Cluster assignments require unique booking IDs and present labels")
     counts = labels.value_counts().sort_index()
@@ -32,6 +35,7 @@ def cluster_sizes(labels):
 
 
 def _metric(value, name, index, population, space, reason=None):
+    # Package one score with where it was measured (rows, view, booking-ID hash).
     score = None if value is None else float(value)
     if score is not None and not np.isfinite(score):
         raise ValueError(f"Nonfinite metric {name}")
@@ -40,6 +44,7 @@ def _metric(value, name, index, population, space, reason=None):
 
 
 def internal_metrics(matrix, labels, panel_ids, *, population, space, panel_distances=None):
+    # Silhouette (3,000-booking panel), Davies-Bouldin and Calinski-Harabasz (all rows) for one labelling.
     _aligned(matrix.index, labels)
     cluster_sizes(labels)
     panel_index = pd.Index(panel_ids)
@@ -75,6 +80,7 @@ def internal_metrics(matrix, labels, panel_ids, *, population, space, panel_dist
 
 
 def model_metrics(model, algorithm, fit, evaluation, *, fit_population, evaluation_population, space):
+    # Not used by the current pipeline (Attempt 1 leftover): inertia / AIC, BIC, log-likelihood.
     if algorithm == "kmeans":
         return [_metric(model.inertia_, "inertia", fit.index, fit_population, space)]
     if algorithm != "gmm":
@@ -91,6 +97,7 @@ def model_metrics(model, algorithm, fit, evaluation, *, fit_population, evaluati
 
 def compare_values(first, second):
     """Only compare like metric definitions, ordered populations and fitted spaces."""
+    # Not used by the current pipeline (Attempt 1 leftover).
     for key in ("metric", "population", "space", "rows", "ids_sha256"):
         if first[key] != second[key]:
             raise ValueError(f"Incompatible comparison: {key} differs")
@@ -100,6 +107,7 @@ def compare_values(first, second):
 
 
 def partition_agreement(first, second):
+    # Not used by the current pipeline (Attempt 1 leftover): ARI between two labellings.
     _aligned(first.index, second)
     cluster_sizes(first)
     cluster_sizes(second)
@@ -107,6 +115,8 @@ def partition_agreement(first, second):
 
 
 def validate_probabilities(probabilities, labels=None):
+    # Check GMM probabilities: each row between 0 and 1, summing to 1, matching the hard label.
+    # Validate GMM membership probabilities and, if supplied, check that labels select the highest-probability component.
     values = probabilities.to_numpy(dtype=float)
     if (not len(probabilities) or probabilities.shape[1] < 2 or probabilities.columns.has_duplicates
             or not probabilities.index.is_unique or probabilities.index.hasnans
@@ -120,6 +130,9 @@ def validate_probabilities(probabilities, labels=None):
 
 
 def membership_uncertainty(probabilities):
+    # How sure the GMM is per booking: top probability, margin to 2nd, entropy.
+    #margin=highest/second-highest, normalized-entropy---> 0=completely sure 1=completely unsure 50/50
+    #This is the information a cutoff can't give
     validate_probabilities(probabilities)
     values = probabilities.to_numpy()
     p_log_p = np.zeros_like(values, dtype=float)
@@ -138,6 +151,7 @@ def membership_uncertainty(probabilities):
 
 
 def runtime_details(model, algorithm, fit_seconds, score_seconds):
+    # Not used anywhere anymore (Attempt 1 leftover): fit time, iterations, convergence.
     details = {"fit_seconds": fit_seconds, "score_seconds": score_seconds, "iterations": int(model.n_iter_)}
     if algorithm == "gmm":
         details["converged"] = bool(model.converged_)
@@ -149,6 +163,7 @@ def runtime_details(model, algorithm, fit_seconds, score_seconds):
 
 def distance_contributions(matrix, output_columns, pairs=10_000, seed=42):
     """Estimate typical contributions from reproducible random distinct-row pairs."""
+    # Not used by the current pipeline (Attempt 1 leftover): which feature groups dominate distances.
     if len(matrix) < 2 or pairs < 1:
         raise ValueError("At least two rows and one sampled pair are required")
     if list(matrix.columns) != [column["name"] for column in output_columns]:

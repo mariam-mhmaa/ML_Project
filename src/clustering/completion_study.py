@@ -30,12 +30,15 @@ THREADS = 2
 
 
 def anchors():
+    # The 4 Attempt 1 models (2 baselines + 2 old winners), re-scored as competitors.
     return [configuration("kmeans", "mixed", 4), configuration("kmeans", "bounded", 8),
             configuration("gmm", "numeric", 4, "diag", .001), configuration("gmm", "pca90", 3, "tied", .005, 4)]
 
 
 def candidates():
+    # All 69 trial settings of the search (33 K-Means + 36 GMM, including the 4 anchors).
     yield from anchors()
+    #product means every combination 
     for name, k in product(("behaviour", "bounded_numeric", "compact", "compact_mixed", "pca3", "pca5"), range(2, 7)):
         yield configuration("kmeans", name, k)
     yield configuration("kmeans", "behaviour", 1)
@@ -48,6 +51,7 @@ def candidates():
 
 
 def category_dependence(raw, labels):
+    # Cramer's V: how strongly clusters line up with market, customer type, meal, room (0 = not, 1 = fully).
     fields = ("MarketSegment", "CustomerType", "Meal", "ReservedRoomType")
     values = {}
     for field in fields:
@@ -63,6 +67,7 @@ def fit_prepared(fit_bookings, other_bookings, feature_spec):
     scalers on fitting rows only keeps validation and full-cohort rows out of preprocessing.
     """
     start = perf_counter()
+    #preprocessing-leakage protection: .fit() only ever sees the fit rows.
     preprocessor = BookingPreprocessor(feature_spec).fit(fit_bookings)
     return (preprocessor, preprocessor.transform(fit_bookings), preprocessor.transform(other_bookings),
             perf_counter() - start)
@@ -81,6 +86,7 @@ class Study:
     """
 
     def __init__(self):
+        # Load fit/validation rows, the feature sets and the shared scoring views.
         self.population = open_population()
         self.fit = self.population.load_development("fit")
         self.validation = self.population.load_development("validation")
@@ -102,6 +108,7 @@ class Study:
         self.key = digest_json(self.protocol)
 
     def run(self):
+        # The screen: fit every candidate on fit rows, score it on validation, collect one row each.
         write_json(OUTPUT / "protocol.json", self.protocol)
         ledger = []
         last_name = None
@@ -133,6 +140,7 @@ class Study:
         self.export(ledger)
 
     def export(self, ledger):
+        # Save search.csv/json, the simple-rule controls and the PCA loadings.
         write_json(OUTPUT / "search.json", {"study_key": self.key, "runs": ledger})
         write_csv(OUTPUT / "search.csv", pd.DataFrame([
             {**{k: v for k, v in row.items() if k not in {"metrics", "parameters", "sizes", "category_cramers_v"}},
@@ -194,6 +202,7 @@ class Study:
 
 
 def main(argv=None):
+    # Command line: screen | stability <ids> | export.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("screen", "stability", "export"))
     parser.add_argument("ids", nargs="*")

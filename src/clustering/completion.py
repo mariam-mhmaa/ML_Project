@@ -37,6 +37,7 @@ HISTOGRAMS = {"LeadTime": [0, 7, 30, 90, 180, 365, np.inf], "TotalNights": [0, 1
 
 
 def freeze():
+    # Lock the chosen models' settings + evidence file hashes into freeze.json (done once).
     if FREEZE.exists():
         return verify_freeze()
     protocol = read_json(OUTPUT / "protocol.json")
@@ -93,6 +94,7 @@ def verify_freeze():
 
 
 def projected_geometry(model, projection):
+    # Centres (and GMM spreads) projected onto the 2-D PCA view, for the plots.
     if hasattr(model, "cluster_centers_"):
         return {"centers": projection.transform(model.cluster_centers_).tolist(), "covariances": None}
     projected_covariances = []
@@ -110,6 +112,7 @@ def projected_geometry(model, projection):
 
 
 def distributions(profile, labels):
+    # Histogram counts per cluster (lead time, nights, guests, requests) for the plots/GUI.
     result = {}
     for name, bins in HISTOGRAMS.items():
         values = profile[name]
@@ -317,6 +320,7 @@ def write_cohort_outputs(frozen, assignments, excluded, comparison_rows, summari
 
 
 def load_descriptive_model(algorithm, role="optimized"):
+    # Load a saved pipeline (.joblib) after checking it matches the freeze.
     meta = read_json(ARTIFACTS / "manifest.json")
     name = f"{algorithm}_{role}"
     path = ARTIFACTS / f"{name}.joblib"
@@ -326,6 +330,7 @@ def load_descriptive_model(algorithm, role="optimized"):
 
 
 def compare_hierarchical(csv, partition):
+    # Score a teammate's labels CSV in the same shared views as our models.
     from src.clustering.common import align_labels
 
     frozen = verify_freeze()
@@ -341,6 +346,7 @@ def compare_hierarchical(csv, partition):
 
 
 def main(argv=None):
+    # Command line: freeze | full | restore | assign | compare-hierarchical.
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="stage", required=True)
     for stage in ("freeze", "full", "restore"):
