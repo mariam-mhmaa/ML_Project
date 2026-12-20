@@ -1,4 +1,6 @@
 /* A small architectural illustration composed from repeating bays. */
+// --- Draw the hotel and repeat the windows ---
+//We draw the hotel with SVG shapes and reuse the same pieces for repeated windows and floors
 function hotel(){
  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
  const use=(id,x,y,s=1)=>'<use href="#'+id+'" transform="translate('+x+' '+y+') scale('+s+')"/>'

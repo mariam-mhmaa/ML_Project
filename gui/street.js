@@ -1,4 +1,6 @@
 const city=document.querySelector('#city')
+// --- Draw the street and tram ---
+//We put the hotel and the rest of the street together in the same drawing
 function streetScene(){
  const row=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
  const use=(id,x,y,s=1)=>`<use href="#${id}" transform="translate(${x} ${y}) scale(${s})"/>`
@@ -39,6 +41,8 @@ function streetScene(){
  </svg>`
 }
 city.innerHTML=streetScene()+'<div class="rain"></div>'
+// --- Turn the rain on or off ---
+//The weather button switches the rain effect on and off
 const weather=document.querySelector('#weather')
 weather.onclick=()=>{
  const on=city.classList.toggle('wet')

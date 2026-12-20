@@ -1,3 +1,5 @@
+/* --- Page colours and fonts --- */
+/*We keep our colours and font here so we can use them throughout the GUI*/
 :root{--ink:#3a2119;--clay:#957662;--bisque:#ebcdb7;--ice:#d2e2ec;--blue:#79a3c3;--rule:#e5dcd3;--serif:Georgia,serif}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:#fbf8f3;font:15px/1.5 'Segoe UI',sans-serif}
@@ -5,6 +7,7 @@ body{margin:0;color:var(--ink);background:#fbf8f3;font:15px/1.5 'Segoe UI',sans-
 .top,nav,.brand,.row,.stat,footer,.primary,.legend,.period,.tabs{display:flex;align-items:center}
 .top,.row,footer{justify-content:space-between}
 header{border-bottom:1px solid var(--rule)}
+/* --- Header and navigation --- */
 .top{height:82px}
 a{text-decoration:none;color:inherit}
 .brand{font:27px var(--serif);gap:10px;letter-spacing:-1px}
@@ -15,6 +18,7 @@ button,select,.primary{cursor:pointer;font:500 14px 'Segoe UI',sans-serif;backgr
 #help{border-color:var(--clay);border-radius:24px}
 .primary span{margin-left:12px;font-size:18px}
 main.wrap{padding:32px 0 55px;min-height:80vh}
+/* --- Hotel scene and welcome text --- */
 .hero{position:relative;background:linear-gradient(115deg,#e2edf2,var(--ice) 60%,#b7d2e5);border-radius:23px;overflow:hidden}
 
 
@@ -34,10 +38,12 @@ h2{font-size:32px}
 select{background:#fffdf9;color:var(--ink);padding:9px 13px}
 .stats,.charts{display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
 .stat,.panel{background:#fffdfa;border:1px solid var(--rule);border-radius:17px}
+/* --- Booking totals --- */
 .stat{padding:25px 7%;gap:7%;font-size:14px;color:#695347}
 .stat svg{width:clamp(46px,4.5vw,68px);padding:12px;border-radius:50%;background:var(--ice);color:#405e77}
 .stat:nth-child(even) svg{background:#f5e3d4;color:#835b44}
 strong{display:block;font-size:clamp(26px,2.5vw,38px);color:var(--ink);margin-top:4px}
+/* --- Charts and labels --- */
 .charts{grid-template-columns:2fr 1fr;margin-top:20px}
 .panel{padding:26px 30px;min-width:0}
 .panel h2{font-size:26px}
@@ -57,6 +63,7 @@ strong{display:block;font-size:clamp(26px,2.5vw,38px);color:var(--ink);margin-to
 .legend:before{content:'';background:var(--blue);width:11px;height:11px;border-radius:50%;margin-right:10px}
 .legend:last-child:before{background:var(--bisque)}
 footer{color:#796358;padding:20px 0;border-top:1px solid var(--rule);font-size:13px}
+/* --- Tables and tabs --- */
 .scroll{overflow:auto}
 table{border-collapse:collapse;width:100%;white-space:nowrap}
 td,th{padding:14px;text-align:right;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
@@ -72,9 +79,12 @@ dialog button{float:right}
 dialog::backdrop{background:#3a211970}
 .flag{transform-origin:453px 15px;animation:wave 4s ease-in-out infinite alternate}
 @keyframes wave{to{transform:skewY(-7deg) scaleX(.9)}}
+/* --- Motion and small screen settings --- */
+/*We limit movement for users who prefer fewer animations*/
 @media(prefers-reduced-motion:reduce){.flag{animation:none}}
 @media(max-width:970px){
 .stats{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.copy{width:53%}.stat{padding:16px}.top{flex-wrap:wrap;height:auto;padding:14px 0;gap:10px}nav{order:3;width:100%;justify-content:center}}
+/*We adjust the layout for narrow screens*/
 @media(max-width:680px){
 .wrap{width:93%}.top{gap:7px;padding-bottom:4px}.brand{font-size:23px}nav{justify-content:space-between;font-size:14px;gap:4px}#help{padding:7px 11px;font-size:13px}
 main.wrap{padding-top:15px}.copy{width:100%;padding:25px 7% 52%}.copy p{margin:10px 0 15px;font-size:14px}.copy h1{font-size:48px;margin:10px 0}.primary{padding:10px 16px}.heading{margin:22px 0 14px}.period{font-size:0;gap:0}.stat{padding:13px;align-items:start;flex-direction:column;gap:6px;font-size:13px}.stat svg{width:36px;padding:7px}.stats,.charts{gap:9px}.panel{padding:17px 13px}.panel h2{font-size:22px}.row{gap:8px;flex-wrap:wrap}select{font-size:13px;padding:7px}.axis span{font-size:10px}.plot{height:150px}.bar:nth-child(n+6):nth-child(-n+9):after{left:0;transform:none}.bar:nth-last-child(-n+5):after{left:auto;right:0;transform:none}footer{font-size:10px}.tabs button{padding:10px}h2{font-size:27px}.scroll{padding:5px}}
@@ -91,6 +101,7 @@ main.wrap{padding-top:15px}.copy{width:100%;padding:25px 7% 52%}.copy p{margin:1
 .evening .copy,.evening .copy p{color:#fffaf2}
 .evening .copy em{color:#ffd296}
 .evening .primary{background:#ebcdb7;color:#3a2119}
+/* --- Day and weather buttons --- */
 .sky-controls{position:absolute;top:5%;right:2.4%;display:flex;gap:6px}
 .sky-controls button{background:#fffaf2db;border:1px solid #ffffff91;border-radius:32px;display:flex;align-items:center;gap:7px;font-size:13px;padding:8px 13px}
 .sky-controls svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
@@ -98,6 +109,7 @@ main.wrap{padding-top:15px}.copy{width:100%;padding:25px 7% 52%}.copy p{margin:1
 .dashboard.wrap{padding-top:0;min-height:0}
 .sign:hover rect,.sign:focus rect{fill:#476987}
 .sign:hover,.sign:focus{filter:drop-shadow(0 0 8px #ffc685)}
+/* --- Tram and rain animation --- */
 .tram{animation:ride 24s linear infinite;animation-delay:-7s}
 @keyframes ride{0%{transform:translateX(-320px)}29%,42%{transform:translateX(300px)}100%{transform:translateX(1500px)}}
 .rain{pointer-events:none;display:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='200'%3E%3Cpath stroke='%23ffffff' stroke-opacity='.64' d='M11 22l-4 16m58-11-2 8m46 32-3 12m51 4-6 24M43 128l-5 20m41 19-3 12m86-27-2 8'/%3E%3C/svg%3E");animation:shower .55s linear infinite}

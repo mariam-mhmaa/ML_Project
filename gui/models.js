@@ -1,24 +1,33 @@
 (()=>{
+// --- Read and format the saved results ---
 // The saved validation rankings and the pre-test selection flags have separate roles.
+//We get the saved team results from reports.js which gui/build.py prepares
 const study=reports.study
 const pct=(x,d=2)=>fixed(100*x,d)+'%'
+//A change from 80 percent to 85 percent is a gain of 5 percentage points
 const pp=x=>fixed(100*x,2)+' pp'
 const seconds=x=>+x>0?fixed(x,2)+' s':'—'
 const minutes=x=>+x>0?fixed(x/60,2)+' min':'—'
 const byId=(rows,id)=>rows.find(r=>r.id===id)
+//We use the model chosen during validation even if another model did better on the test data
 const selected=rows=>rows.find(r=>r.selected)
 const clsFields=['accuracy','precision','recall','f1','roc_auc','average_precision']
 const regFields=['mae','mse','rmse','r2']
 const namesFor=cls=>cls?['Accuracy','Precision','Recall','F1','ROC-AUC','Avg. precision']:['MAE (€)','MSE (€²)','RMSE (€)','R²']
 const fieldsFor=cls=>cls?clsFields:regFields
+//We use the right column for each metric and can also show how much it varied across folds
 const cvKey=(cls,m,sd=false)=>cls?'val_'+m+(sd?'_std':'_mean'):m+(sd?'_std':'')
 const metricText=(cls,m,v,sd=false)=>cls?(sd?pp(v):pct(v)):fixed(v,m==='r2'?4:2)
 const fold=(title,body)=>`<details><summary>${title}</summary>${body}</details>`
 const block=(heading,body)=>`<section class="study-section"><h2>${heading}</h2>${body}</section>`
+// --- Label each model ---
+//We turn the saved model details into a readable label
 function modelLabel(r){
  const [family,variant]=r.id.split('_')
  return `<span class="family ${family}">${r.configuration.replace(/ (baseline|tuned|\+ PCA|\+ LDA)$/,'')}</span> <span class="variant ${variant}">${['pca','lda'].includes(variant)?variant.toUpperCase():variant}</span>`
 }
+// --- Build the score table ---
+//We use one table for both tasks and change the columns to match the task
 function scoreTable(rows,cls,test=false,sd=false){
  const fields=fieldsFor(cls)
  const values=rows.map(r=>fields.map(m=>+(test?r.test['test_'+m]:r[cvKey(cls,m,sd)])))
@@ -28,6 +37,8 @@ function scoreTable(rows,cls,test=false,sd=false){
  fields.map((m,i)=>`<td data-value="${values[j][i]}" class="${!sd&&best[i]===values[j][i]?'leading':''}">${metricText(cls,m,values[j][i],sd)}</td>`).join('')+'</tr>').join('')
  return `<div class="panel scroll"><table class="scores"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`
 }
+// --- Sort by a score ---
+//Clicking a heading changes the order on screen without changing the saved rankings
 function sortScores(btn){
  const t=btn.closest('table'),body=t.tBodies[0],i=+btn.dataset.column
  const order=btn.parentNode.getAttribute('aria-sort')==='ascending'?-1:btn.parentNode.hasAttribute('aria-sort')?1:+btn.dataset.order
@@ -36,6 +47,8 @@ function sortScores(btn){
  t.querySelectorAll('th').forEach(h=>h.removeAttribute('aria-sort'))
  btn.parentNode.setAttribute('aria-sort',order>0?'ascending':'descending')
 }
+// --- Pick the graphs for this task ---
+//We pick the graphs for the task and the set of bookings being viewed
 function galleryFor(cls,test,numbers){
  const taskName=cls?'classification':'regression'
  const folder=test?'plots/'+taskName+'_':'../outputs/supervised_comparison/'+taskName+'/'
@@ -62,6 +75,8 @@ function galleryFor(cls,test,numbers){
  ['06_pca_tradeoff','Ridge with PCA','Compare model size, error and fitting time.']]
  return figures(numbers.map(i=>{const [file,title,note]=entries[i-1];chartHints[title]=note;return [title,folder+file+'.svg']}))
 }
+// --- Count correct and incorrect predictions ---
+//For cancellation we count correct decisions, false alarms and missed cancellations
 function confusion(rows,test){
  const key=test?'':'oof_'
  const data=rows.map(r=>['tn','fp','fn','tp'].map(k=>+(test?r.test[k]:r[key+k])))
@@ -72,6 +87,8 @@ function confusion(rows,test){
  <p>True negatives are correctly predicted stays. False positives are stays flagged as cancellations. False negatives are missed cancellations. True positives are correctly predicted cancellations.</p>`+
  galleryFor(true,test,[4]))
 }
+// --- Show the confusion matrix ---
+//We can view all the counts together or inspect a single model
 function showMatrix(rows,test){
  const val=app.querySelector('#errors').value
  const values=r=>['tn','fp','fn','tp'].map(k=>fmt(+(test?r.test[k]:r['oof_'+k])))
@@ -82,12 +99,18 @@ function showMatrix(rows,test){
   matrix.innerHTML=table(['Actual outcome','Predicted stay','Predicted cancellation'],[['Stayed','TN · '+tn,'FP · '+fp],['Canceled','FN · '+fn,'TP · '+tp]])
  }
 }
+// --- Compare cancellation cutoffs ---
+//The curves show how the results change when we change the cutoff for predicting cancellation
 function curves(test){
  return block('Threshold analysis','<p>ROC compares detection and false alarm rates across thresholds. Precision–recall shows how many cancellation alerts are correct as detection increases. Average precision weights precision by recall increments. Trapezoidal PR-AUC instead interpolates between points.</p><div class="curve-pair">'+galleryFor(true,test,[5])+galleryFor(true,test,[6])+'</div>')
 }
+// --- Show the model settings ---
+//We display the settings used in the saved experiment
 function settings(r){
  return Object.entries(r.params).map(([key,v])=>safe(key.replace(/^.*__/,'')+' = '+(v??'None'))).join(' · ')
 }
+// --- Compare each model before and after tuning ---
+//We match each model with its own baseline to see what tuning changed
 function changes(rows,cls){
  const families=rows.filter(r=>r.id.endsWith('baseline')).map(b=>[b,byId(rows,b.id.replace('baseline','tuned'))])
  const body=cls?table(['Family','Baseline F1','Tuned F1','Gain','Baseline gap','Tuned gap'],families.map(([b,t])=>
@@ -100,6 +123,8 @@ function changes(rows,cls){
  table(['Decision Tree','Training RMSE','Validation RMSE','Gap'],rows.filter(r=>r.train_rmse!=='').map(r=>[modelLabel(r),money(r.train_rmse),money(r.rmse),money(r.rmse_gap)]))+
  '<p>The tuned tree fits training bookings less closely, but its error on validation bookings falls. That narrows the generalization gap.</p>'+galleryFor(false,false,[3,4])))
 }
+// --- Compare search times ---
+//We show how much time the search took alongside the change in score
 function cost(rows,cls){
  const tuned=rows.filter(r=>!r.id.endsWith('baseline'))
  const summary=cls?`<label>Search <select id="method"><option value="">All searches</option>${tuned.map(r=>`<option value="${r.id}">${r.configuration}</option>`).join('')}</select></label><div id="methods"></div>`:
@@ -108,11 +133,15 @@ function cost(rows,cls){
  fold('Selected hyperparameters',table(['Configuration','Settings'],tuned.map(r=>[modelLabel(r),settings(r)])))+
  '<p>Training times vary by hardware. A dash means no recorded search. <a href="#tuning">Inspect individual trials ↗</a></p>'+galleryFor(cls,false,[cls?7:5]))
 }
+// --- Show the search methods ---
+//We organize the tuning methods and settings by model
 function methodRows(rows){
  const id=app.querySelector('#method').value
  app.querySelector('#methods').innerHTML=table(['Configuration','Candidates','Search','Criterion','Best CV F1','Duration'],rows.filter(r=>r.method&&(!id||r.id===id)).map(r=>[modelLabel(r),r.candidates,r.method==='grid'?'GridSearchCV':'RandomizedSearchCV','F1',pct(r.val_f1_mean),minutes(r.search_seconds)]))+
   (id?'<p class="search-settings"><b>Selected settings</b> '+settings(byId(rows,id))+'</p>':'')
 }
+// --- Compare results with fewer features ---
+//We compare the original inputs with fewer features to see how the scores changed
 function reduction(cls){
  const rows=cls?study.lr:study.ridge
  const dims=rows.map(r=>+(cls?r.model_input_features:r.model_input_dimensions))
@@ -144,12 +173,16 @@ function reduction(cls){
  fold('Best Logistic Regression settings',table(['Setting',...labels],[...['C','l1_ratio','class_weight'].map(key=>[key.replace('_',' '),...rows.map(r=>byId(study.classification,r.id).params['model__'+key])]),['Components','—',...dims.slice(1)]]))):
  block('Computational cost',table(['Configuration','Mean CV fit','Search'],rows.map(r=>[r.configuration,seconds(r.fit_seconds),minutes(r.search_seconds)]))))
 }
+// --- Explain the model choice ---
+//We explain why the team picked this model using validation results
 function decision(cls,test){
  const r=selected(cls?study.classification:study.regression)
  const val=cls?pct(r.val_f1_mean)+' F1':money(r.rmse)+' RMSE'
  const final=cls?pct(r.test.test_f1)+' F1':money(r.test.test_rmse)+' RMSE'
  return `<div class="panel decision"><small>${cls?'Cancellation':'Nightly rate'} · CV selection</small><h2>${r.configuration}</h2><div>${cls?'Highest mean CV F1':'Lowest mean CV RMSE'} <b>${val}</b></div>${test?'<div>Final test <b>'+final+'</b></div>':'<a href="#booking">Test a booking ↗</a>'}</div>`
 }
+// --- Show validation or test results ---
+//We keep validation and final test scores separate so the test results do not decide the winner
 function evaluation(cls,test){
  const rows=cls?study.classification:study.regression
  const notes=cls?'Tuned Random Forest leads on F1. Baseline Random Forest has the highest precision, while tuned Decision Tree detects the largest share of cancellations.':
@@ -164,6 +197,8 @@ function evaluation(cls,test){
  (test?'':changes(rows,cls))+(cls?confusion(rows,test)+curves(test):'')+(test?'':cost(rows,cls))
 }
 let studyPage=0,studyTask=0
+// --- Build the Models page ---
+//This is where the Models page chooses which comparison to show
 function models(){
  const test=studyPage===3,reduced=studyPage===2
  const cls=test||reduced?studyTask===0:studyPage===0
@@ -184,5 +219,6 @@ function models(){
  }
 }
 
+//We make models available to route in app.js
 window.models=models
 })()

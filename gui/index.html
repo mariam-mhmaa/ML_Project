@@ -1,24 +1,35 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>City Hotel · Booking Explorer</title><link rel="stylesheet" href="day.css"><link rel="stylesheet" href="demo.css"></head>
+<!-- Hotel header and navigation -->
 <body class="day"><header><div class="wrap top">
 <a class="brand" href="#overview"><svg width="42" height="38" viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 32a19 19 0 0 1 38 0z" fill="#ebcdb7"/><path d="M12 26q1-6 8-8" stroke="white" stroke-width="3"/><path d="M24 13V7m-5 0h10M3 36h42l1 4H2z" stroke-linejoin="round"/></svg>City Hotel</a>
+<!--Each link changes the part after # so app.js knows which page to show-->
 <nav><a href="#overview">Overview</a><a href="#data">Dataset</a><a href="#models">Models</a><a href="#segments">Clustering</a><a href="#tuning">Tuning</a><a class="booking-link" href="#booking">Test a booking</a></nav>
 <button id="help" aria-haspopup="dialog" title="Ring for the study guide"><svg width="35" height="32" viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 32a19 19 0 0 1 38 0z" fill="#ebcdb7"/><path d="M12 26q1-6 8-8" stroke="white" stroke-width="3"/><path d="M24 13V7m-5 0h10M3 36h42l1 4H2z" stroke-linejoin="round"/></svg>Ring for help</button>
 </div></header>
+<!-- Home page illustration -->
+<!--This section holds the hotel and the tram on the home page-->
 <section class="hero wrap" id="street">
 <div id="city"></div>
 <div class="copy"><small>CSE382 &nbsp; / &nbsp; Machine Learning</small>
 <h1>Booking <em>Explorer</em></h1>
 <p>Explore hotel stays, nightly rates and cancellations across 79,330 city hotel bookings.</p>
 <a href="#data" class="primary">Explore dataset <span>→</span></a></div>
+<!-- Day and weather buttons -->
 <div class="sky-controls">
 <button id="time" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg><span>Dusk</span></button>
 <button id="weather" aria-pressed="false"><svg viewBox="0 0 28 28"><path d="M5 16C-1 13 2 6 7 7C11-1 21 3 21 9C29 9 27 16 23 16ZM10 19l-3 6m9-6-3 6m9-6-3 6"/></svg><span>Make it rain</span></button>
 </div>
 </section>
+<!-- Space for the selected page -->
+<!--We put the selected page inside this main area-->
 <main id="app" class="wrap"></main>
 <footer class="wrap">City Hotel &nbsp; ✧ &nbsp; CSE382 <span>Hotel Booking Demand &middot; H2</span></footer>
+<!-- Help box -->
+<!--The help bell opens this dialog-->
 <dialog><form method="dialog"><button aria-label="Close">×</button></form><small>City Hotel · CSE382</small><h2>Study guide</h2><p>Choose a year to explore the original H2 reservations by scheduled arrival month. Rates include canceled bookings.</p><p>Use the navigation at the top to explore the monthly dataset, compare development scores or examine booking clusters. On Test a booking, enter one reservation manually or load an example. Predict uses two saved pipelines on this computer. Your input is separate from the experimental holdout.</p></dialog>
+<!-- Load the data and page scripts -->
+<!--We load the saved data and page functions before app.js chooses the first page-->
 <script src="months.js"></script><script src="hotel.js"></script><script src="street.js"></script><script src="day.js"></script><script src="bell.js"></script><script src="reports.js"></script><script src="results.js"></script><script src="clustering-explorer.js"></script><script src="models.js"></script><script src="booking.js"></script><script src="app.js"></script>
 </body></html>

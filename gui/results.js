@@ -1,6 +1,10 @@
+// --- Format numbers and text for the page ---
+//We round numbers for display and show a dash for a missing score
 const fixed=(v,n=3)=>v===''||v==null?'—':Number(v).toFixed(n)
 const money=v=>'€'+fixed(v,2)
+//We escape special characters so text from the results stays text on the page
 const safe=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+// --- Notes for each chart ---
 const chartNotes={
  baseline_comparison:['Baseline vs. optimized','Read across each row. A higher silhouette and a lower Davies–Bouldin score indicate better separation.'],
  cluster_sizes:['Group sizes','Compare how bookings are distributed across the groups in each model.'],
@@ -28,6 +32,8 @@ const chartHints={
  'PCA trade-off':'Compare prediction errors before and after reducing the number of features.',
  'Training times':'Compare the computational cost of fitting the different models.'
 }
+// --- Build the gallery ---
+//We pass the chart names and paths to the same gallery for each set of figures
 function figures(items){
  return '<hotel-charts class="plate" aria-label="Chart gallery">'+items.map(([label,path],i)=>{
   const key=path.split('/').pop().split('.')[0]
@@ -36,6 +42,8 @@ function figures(items){
  }).join('')+'</hotel-charts>'
 }
 customElements.define('hotel-charts',class extends HTMLElement{
+ // --- Set up the gallery controls ---
+ //This runs when a gallery is added to the page
  connectedCallback(){
   if(this.querySelector('figure'))return
   const choices=[...this.children]
@@ -45,6 +53,8 @@ customElements.define('hotel-charts',class extends HTMLElement{
    <dialog class="viewer" aria-label="Expanded chart"><header><b></b><button class="zoom">Zoom in</button><button class="close">Close ×</button></header><div><img></div></dialog>`
   const find=s=>this.querySelector(s),rail=find('aside div'),box=find('dialog'),pic=find('figure img'),big=find('dialog img')
   rail.append(...choices)
+  // --- Show the selected picture ---
+  //We update the main picture when the user selects a chart
   function show(btn){
    choices.forEach(b=>b.setAttribute('aria-pressed',b===btn))
    const title=btn.querySelector('b').textContent
@@ -55,6 +65,8 @@ customElements.define('hotel-charts',class extends HTMLElement{
   }
   choices.forEach(btn=>btn.onclick=()=>show(btn))
   show(choices[0])
+  // --- Enlarge the picture ---
+  //Zoom lets us read small labels without changing the original image
   function zoom(on){
    box.classList.toggle('magnified',on)
    find('.zoom').textContent=on?'Fit chart':'Zoom in'
@@ -66,20 +78,27 @@ customElements.define('hotel-charts',class extends HTMLElement{
   box.onclick=e=>{if(e.target===box)box.close()}
  }
 })
+// --- Show the dataset charts ---
+//We collect the charts used to explain the hotel data
 function analysisFigures(){
  return figures([['Distributions of numeric fields','../outputs/figures/fig03_numeric_distributions.png'],
  ['Booking categories','../outputs/figures/fig04_categorical_distributions.png'],
  ['Skew and long tails','../outputs/figures/fig11_skewed_variables.png'],
  ['Outliers by field','../outputs/figures/fig12_outlier_boxplots.png']])
 }
+// --- Explore the tuning results ---
+//The tuning page reads the saved trials so we can inspect them without training again
 function tuning(){
  const names=Object.keys(reports.searches)
  app.innerHTML=`<small>04 / Parameter search</small><h1>Tuning results</h1>
  <div class="row heading"><label for="search">Experiment</label><select id="search">${names.map(n=>'<option>'+n+'</option>').join('')}</select></div><section id="trials"></section>`
  const selector=app.querySelector('#search')
+ // --- Show the trials for one model ---
+ //We update the table when we pick another model
  function show(){
   const name=selector.value,rows=reports.searches[name]
   const hierarchy=name==='Hierarchical',cluster=hierarchy||['K-Means','GMM'].includes(name)
+  //We look up the selected clustering settings because the winning trial may be anywhere in the file
   const chosen=cluster?rows.find(r=>hierarchy?r[0]===reports.clusters.find(c=>c.model==='hierarchical_optimized').configuration:r[4]===reports.selection[name==='GMM'?'gmm':'kmeans']):rows[0]
   const criterion=hierarchy?'Maximize the lower validation silhouette across both shared views, requiring at least 1% in every group. Break ties by lower worst Davies-Bouldin then fewer groups. One tree fit per set of cuts.':
    cluster?'Validation in the behaviour reference. Single groups have no separation score. '+reports.rationale[name==='GMM'?'gmm':'kmeans']:
@@ -107,8 +126,10 @@ function clusterComparisonSettings(row){
  const [features,linkage,distance,groups]=row.configuration.split(' ')
  return groups+' groups · '+(linkage==='ward'?'Ward':'Average')+' linkage · '+(distance==='euclidean'?'Euclidean':distance)+' distance'
 }
+// --- Compare the booking groups ---
 function segments(){
  app.innerHTML='<small>03 / Booking profiles</small><h1>Guest segments</h1>'
+ //We can compare all 3 methods or open the results for each member separately
  tabs(['Comparison','K-Means & GMM','Hierarchical'],algorithm,i=>{algorithm=i;segments()})
  const add=html=>app.insertAdjacentHTML('beforeend',html)
  if(algorithm===0){
@@ -116,9 +137,13 @@ function segments(){
    <select id="scope"><option value="complete_descriptive_in_sample">79,163 · Descriptive</option><option value="reused_validation">9,499 · Reused validation</option></select></div>
    <section id="compare"></section>`)
   const scope=app.querySelector('#scope')
+  // --- Switch between validation and all bookings ---
+  //We rebuild the tables when we switch between validation and the complete dataset
   scope.onchange=()=>{
    const full=scope.selectedIndex===0
+   //We only compare scores for the same set of bookings
    const rows=reports.clusters.filter(r=>r.scope===scope.value).sort((a,b)=>a.model.localeCompare(b.model))
+   //We put behavioural and mixed scores in separate tables because they use different features
    const scores=space=>table(['Model','Groups','Fit rows','Fit (s)','Silhouette ↑','Davies–Bouldin ↓','Calinski–Harabasz ↑'],
     rows.filter(r=>r.space===space).map(r=>[r.model.replace('kmeans','K-Means').replace('gmm','GMM').replace('hierarchical','Hierarchical').replace('_',' · '),
     r.k,fmt(+r.fit_rows),fixed(r.fit_seconds),fixed(r.silhouette,4),fixed(r.davies_bouldin),fixed(r.calinski_harabasz,1)]))
@@ -130,6 +155,7 @@ function segments(){
     <p>On the full cohort, GMM leads on Calinski–Harabasz in both views. Hierarchical leads on silhouette and Davies–Bouldin.</p></div>
     <details><summary>Native metrics and model settings</summary><p>Each model uses its own feature space here. Avoid ranking these scores across spaces.</p>${scores('native')}${table(['Model','Configuration'],rows.filter(r=>r.space==='native').map(r=>[clusterComparisonName(r.model),clusterComparisonSettings(r)]))}</details>`
   }
+  //We run the same update once to fill the page before the first click
   scope.onchange()
  }else if(algorithm===1){
   add('<section class="cluster-explorer" id="cluster-explorer"></section><section class="cluster-configuration" id="cluster-configuration"><h2>Final model configuration</h2></section>'+

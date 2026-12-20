@@ -1,4 +1,5 @@
 nav{gap:clamp(12px,2vw,32px)}
+/* --- Booking shortcut --- */
 .booking-link{border-radius:30px;padding:10px 17px;background:var(--ice);border:0}
 .booking-link:hover,.booking-link.active{background:var(--ink);color:var(--paper,#fffaf2)}
 .sheet h1{font-size:clamp(40px,4.4vw,66px)}
@@ -13,6 +14,8 @@ summary{font-size:16px;color:#405e77;font-weight:600;cursor:pointer}
 details img{display:block;max-width:100%;margin:18px auto 0;max-height:620px}
 .tabs,.sheet .row,.form-top{flex-wrap:wrap;gap:12px}
 .tabs [aria-pressed=true]{color:white;background:var(--ink)}
+/* --- Group profiles --- */
+/*We arrange the booking profiles in a grid*/
 .profiles{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
 .profiles h2{text-transform:capitalize}
 #search{max-width:100%;width:min(100%,400px)}
@@ -23,6 +26,8 @@ details img{display:block;max-width:100%;margin:18px auto 0;max-height:620px}
 .sheet .scroll{padding:0}
 .sheet td,.sheet th{padding:15px}
 .sheet .scroll table{font-size:14px}
+/* --- Booking form --- */
+/*We leave space between the heading and the booking form controls*/
 .form-top{display:flex;align-items:center;margin:24px 0 18px}
 #service{color:#385e56;font-weight:500;margin-left:auto}
 .booking-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,32%);gap:24px;align-items:start}
@@ -31,6 +36,7 @@ details img{display:block;max-width:100%;margin:18px auto 0;max-height:620px}
 .fields label{font-weight:500;font-size:14px;color:#655044;min-width:0}
 .fields input,.fields select{display:block;border-radius:9px;background:#fff;border:1px solid #d5cabe;color:var(--ink);width:100%;height:44px;font:16px 'Segoe UI',sans-serif;margin-top:6px;padding:8px 10px;max-width:none}
 .fields :focus{outline:2px solid #547d9d;outline-offset:2px}
+/* --- Prediction card --- */
 .receipt{position:sticky;top:16px;background:linear-gradient(155deg,#d2e2ec,#eff4f5);border-color:#becfd8}
 .receipt .primary{width:100%;justify-content:center;margin:18px 0}
 .receipt strong{font-size:44px}
@@ -39,6 +45,7 @@ details img{display:block;max-width:100%;margin:18px auto 0;max-height:620px}
 .receipt details{border-top:1px dashed #9caeb8;border-bottom:0}
 .receipt button:disabled{opacity:.55;cursor:wait}
 #problem{color:#882c22;font-weight:600}
+/* --- Form layout on smaller screens --- */
 @media(max-width:1120px){
  .fields{grid-template-columns:1fr 1fr}
  .top{flex-wrap:wrap;height:auto;padding:12px 0;gap:12px}
@@ -61,7 +68,9 @@ details img{display:block;max-width:100%;margin:18px auto 0;max-height:620px}
 }
 @media(max-width:370px){.fields{grid-template-columns:1fr}nav{font-size:12px}}
 
+/* --- Space between results sections --- */
 /* Keep a larger gap between topics than between a heading and its table. */
+/*We use the same spacing between sections so tables and headings stay apart*/
 .sheet{--section-gap:clamp(32px,3.6vw,52px);--block-gap:clamp(18px,2vw,26px)}
 .sheet h1{margin:14px 0 22px;line-height:1.06}
 .sheet h2{letter-spacing:-.025em;line-height:1.18}
@@ -101,6 +110,7 @@ details img{display:block;max-width:100%;margin:18px auto 0;max-height:620px}
  #compare > h2{margin-bottom:14px}
 }
 
+/* --- Chart gallery --- */
 /* Printed figure and its index */
 .plate{display:grid;grid-template-columns:clamp(225px,21vw,290px) minmax(0,1fr);margin:34px 0 42px;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:#fffdfa}
 .plate aside{padding:26px 14px;background:#f2ebe3;border-right:1px solid var(--rule);min-width:0}
@@ -124,6 +134,7 @@ details img{display:block;max-width:100%;margin:18px auto 0;max-height:620px}
 .viewer img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 .viewer.magnified img{width:max(165%,1200px);max-width:none;height:auto;cursor:zoom-out}
 body:has(.viewer[open]){overflow:hidden}
+/*We change the chart layout on smaller screens*/
 @media(max-width:850px){
  .plate{display:block}
  .plate aside{padding:16px 0 10px;border-right:0;border-bottom:1px solid var(--rule)}
@@ -138,6 +149,7 @@ body:has(.viewer[open]){overflow:hidden}
  .viewer header b{width:100%}
 }
 
+/* --- Model comparisons --- */
 /* Supervised comparisons */
 .study{--forest:#246555;--tree:#924d29;--linear:#365f85;min-width:0}
 .study-section{margin:40px 0 54px}
@@ -171,6 +183,7 @@ body:has(.viewer[open]){overflow:hidden}
 .switches button[aria-pressed=true]{border-color:#39759d;color:#2b5677;font-weight:700}
 .switches button:hover{background:#e4eff5;color:var(--ink)}
 .dimension-flow,.branches{display:flex;align-items:center;justify-content:space-evenly;gap:14px;flex-wrap:wrap}
+/* --- Feature reduction diagram --- */
 .dimension-flow{background:#f2ebe3;border-radius:16px;padding:24px;margin:20px 0;text-align:center}
 .dimension-flow span{color:#775a49;font-size:14px}
 .dimension-flow small{letter-spacing:1px}

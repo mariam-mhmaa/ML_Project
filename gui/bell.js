@@ -1,9 +1,14 @@
 const bell=document.querySelector('#help')
+// --- Open the help box ---
+//Clicking the bell opens the help box
 bell.onclick=()=>{
  document.querySelector('dialog').showModal()
+ //We skip the bell animation if the user prefers less movement
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
   bell.querySelector('svg').animate([{transform:'rotate(-8deg)'},{transform:'rotate(8deg)'},{transform:'rotate(0)'}],240)
  const Audio=window.AudioContext||window.webkitAudioContext
+ // --- Play the bell sound ---
+ //We create the bell sound in the browser by playing several tones together
  if(Audio){
  const ctx=new Audio()
  for(const hz of [1046,2096,3120]){
